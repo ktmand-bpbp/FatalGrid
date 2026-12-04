@@ -798,9 +798,9 @@
     <div class="k mono">TEST ENV<b>테스트 환경</b></div>
     <p><span class="ln"><span class="wv r5">Gemini</span> <span class="wv r2">4</span> <span class="wv r4">Carbon</span> <span class="wv r6">+</span> <span class="wv r4">Argon</span></span><span class="ln"><span class="wv r4">Gemini</span> <span class="wv r4">Hydrogen</span> <span class="wv r7">+</span> <span class="wv r4">Opus</span> <span class="wv r4">5.5</span> <span class="wv r7">+</span> <span class="wv r5">Opus</span> <span class="wv r4">4.7</span></span><span class="ln"><span class="wv r5">세계관·로어북·NPC</span> <span class="wv r5">지침</span> <span class="wv r4">양이</span> <span class="wv r4">많은</span> <span class="wv r3">편이라</span> <span class="wv r1">고급</span> <span class="wv r0">모델</span> <span class="wv r6">사용</span> <span class="wv r7">추천드립니다.</span></span></p>
   </div>
-  <div class="mdl"><div class="mdl-h"><span class="n">Claude Opus 4.7</span><span class="g best mono">BEST</span></div><div class="bar b5"><i></i></div><p>제일 의도했던 바와 가깝습니다. 능청스럽고 건조하게 개소리하는 남자. 맛있었어요. 파산했지만.</p></div>
-  <div class="mdl"><div class="mdl-h"><span class="n">Gemini 3.1 Pro</span><span class="g good mono">GOOD</span></div><div class="bar b4"><i></i></div><p>이쪽도 좋습니다. 좀더 츤데레?광공?스럽고 가끔 급발진합니다. 중간중간 <b>!지침</b> 으로 머리깡 해주세요.</p></div>
-  <div class="mdl"><div class="mdl-h"><span class="n">GPT-5.4</span><span class="g mono">SO-SO</span></div><div class="bar b3"><i></i></div><p>묘사가 좋습니다. 대사는 그닥... 다만 묘사는 고봉밥으로 나오고 좋아요.<br>출력 양식이 잘 안 먹고 혀가 길어지는 경향이 있어 !대사, !지침 OOC 같이 사용하심을 권장드립니다.</p></div>
+  <div class="mdl"><div class="mdl-h"><span class="n">Gemini 4 Carbon/Argon</span><span class="g best mono">BEST</span></div><div class="bar b5"><i></i></div><p>묘사도 대사도 다 좋습니다! 개인적으로 대사톤은 아르곤이 좀더 깐족대는 느낌, 카본은 침착한 느낌이었어요</p></div>
+  <div class="mdl"><div class="mdl-h"><span class="n">OPUS 5.5</span><span class="g good mono">GOOD</span></div><div class="bar b4"><i></i></div><p>묘사가 좋고 대사 톤이 제미나이계열에 비해 비교적 차분해 원래 생각했던 바에 가깝습니다...만 비쌉니다. 섞어드세요</p></div>
+  <div class="mdl"><div class="mdl-h"><span class="n">Gemini Hydrogen</span><span class="g mono">SO-SO</span></div><div class="bar b3"><i></i></div><p>가격대비 좋습니다.<br>다만 플래시 모델 특징인지 사건이 조금 늘어지는 경향이 있어 중간중간 위 모델들로 환기가 필요합니다.</p></div>
 </section>
 
 <!-- 04 COMMANDS -->
@@ -827,10 +827,10 @@
         <div><b>이름</b><span></span></div>
         <div><b>나이 / 성별</b><span></span></div>
         <div><b>외형</b><span></span></div>
-        <div><b>거주지</b><span>그리드 A / B / C... 혹은 그리드 밖</span></div>
+        <div><b>거주지</b><span>그리드 A / B / C... 혹은 그리드 밖?</span></div>
         <div><b>직업</b><span>글리처 헌터, 브로커, 정비공, 펄스, 하청 노동자, 퓨어본, 민간인 등등..</span></div>
         <div><b>개조 여부</b><span>순정인지, 칩 유무, 신체부위 개조했는지. 없어도무관</span></div>
-        <div><b>세스터스와의 관계</b><span>초면 / 구면 / 동료 / 악연 등</span></div>
+        <div><b>세스터스와의 관계</b><span>초면 / 구면 / 동료 / 악연 / 이웃사람 등</span></div>
         <div><b>외형·기타</b><span>자유</span></div>
       </div>
     </div>
@@ -859,8 +859,11 @@
     <div class="k mono">MEMO<b>메모</b></div>
     <div>
       <h3>대충... SF사이버펑크디스토피아포스트아포칼립스좀비?크리쳐?액션물!! 입니다...</h3>
-      <p class="pf">세스터스는 친해지긴 쉬우나 가까워질수록 방어기제 때문에 벽을 치는 요상한 녀석입니다.<br>벽을 뚫고 드가보세요! 아니면 티격태격 싸우기도 제법 빡치고 재미있습니다.<br>또 최근 플레이해보면서 느낀 건데, 그리드 밖에서 왔다는 설정도 제법 괜찮은 것 같아요.</p>
-      <p class="pf">첫 제작이라 부족한 점이 많은데, 모쪼록 잘 부탁드립니다!</p>
+      <p class="pf">첫 제작캐라 여러모로 애정 가는 친구인데 이번에 이식하게 되었습니다!</p>
+      <p class="pf">티격태격하기가 제법 빡치고 재미있어요. 정말 무슨 말을 해도 받아치는 은근 기존쎄남자...입니다.<br>
+            그래서 딱뚝콱 여자아이로 갔을 때 특히 재미있었는데, 꼭 그런것만은 아니고 두루두루 상성이 좋다고 생각해요!</p>
+      <p class="pf">그렇다고 친해지기가 어렵느냐 하면? 그건 아닙니다.<br></p>
+      <p class="pf">여튼 즐겨주셨으면 좋겠습니다. 감사합니다!</p>
     </div>
   </div>
 </section>
