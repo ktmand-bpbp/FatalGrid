@@ -808,9 +808,11 @@
   <hr class="rule">
   <div class="sec-head mono"><span class="no">(P.3)</span><span class="lb ty"><span class="t">COMMANDS</span></span><span>기능</span></div>
   <h2 class="tt en t-en sec-title sv"><span class="m"><span class="gx" data-t="Commands">Commands</span></span><span class="m i2"><span class="sf gx" data-t="in-chat keys">in-chat keys</span></span><span class="kr-sub">기능</span></h2>
-  <div class="cmd"><span class="c"><i>!</i>사건</span><p>전개가 막혔을 때 사건 발생용.<br><code>!사건 일상</code> <code>!사건 소동</code> <code>!사건 위험</code> 세가지로 나뉩니다. 그냥 !사건 만 치셔도 알아서 나옵니다.</p></div>
-  <div class="cmd"><span class="c"><i>!</i>대사</span><p>영어 대사 병기가 안 될 때, 대사 형식이 무너졌을 때 사용해주세요.</p></div>
-  <div class="cmd"><span class="c"><i>!</i>지침</span><p>이 녀석 뭔가 엇나가고 있는데..? 혹은 캐해가 이거 맞나? 싶을 때 <b>머리깡</b> 용도입니다. 문체 + 캐릭터 설정 둘 다 교정됩니다.</p></div>
+  <div class="cmd"><span class="c"><i>/</i>사건</span><p>전개가 막혔을 때 사건 발생용.<br><code>!사건 일상</code> <code>!사건 소동</code> <code>!사건 위험</code> 세가지로 나뉩니다. 그냥 !사건 만 치셔도 알아서 나옵니다.</p></div>
+  <div class="cmd"><span class="c"><i>/</i>임무</span><p>지금 받을 수 있는 의뢰 목록을 출력합니다.</p></div>
+  <div class="cmd"><span class="c"><i>/</i>스킵</span><p>현재 진행 중인 사건이 너무 늘어질 때 스킵하고 얼추 마무리된 이후로 이동합니다.</p></div>
+  <div class="cmd"><span class="c"><i>/</i>뭐라는거야</span><p>문체 <b>머리깡</b> 용도입니다.</p></div>
+  <div class="cmd"><span class="c"><i>/</i>정신차려</span><p>캐해 <b>머리깡</b> 용도입니다.</p></div>
 </section>
 
 <!-- 05 PERSONA -->
@@ -827,8 +829,7 @@
         <div><b>외형</b><span></span></div>
         <div><b>거주지</b><span>그리드 A / B / C... 혹은 그리드 밖</span></div>
         <div><b>직업</b><span>글리처 헌터, 브로커, 정비공, 펄스, 하청 노동자, 퓨어본, 민간인 등등..</span></div>
-        <div><b>개조 여부</b><span>순정인지, 신체부위 개조했는지. 없어도무관</span></div>
-        <div><b>감각 구독</b><span>결제 중 / 연체 중</span></div>
+        <div><b>개조 여부</b><span>순정인지, 칩 유무, 신체부위 개조했는지. 없어도무관</span></div>
         <div><b>세스터스와의 관계</b><span>초면 / 구면 / 동료 / 악연 등</span></div>
         <div><b>외형·기타</b><span>자유</span></div>
       </div>
@@ -843,8 +844,8 @@
 <!-- 06 NOTE -->
 <section class="sec">
   <hr class="rule">
-  <div class="sec-head mono"><span class="no">(EOF)</span><span class="lb ty"><span class="t">CREATOR'S NOTE</span></span><span>코멘트</span></div>
-  <h2 class="tt en t-en sec-title sv"><span class="m"><span class="gx" data-t="Notes">Notes</span></span><span class="m i2"><span class="sf gx" data-t="from the creator">from the creator</span></span><span class="kr-sub">코멘트</span></h2>
+  <div class="sec-head mono"><span class="no">(EOF)</span><span class="lb ty"><span class="t">NOTE</span></span><span>코멘트</span></div>
+  <h2 class="tt en t-en sec-title sv"><span class="m"><span class="gx" data-t="Note">Note</span></span><span class="kr-sub">코멘트</span></h2>
   <div class="grid2">
     <div class="k mono">PLAYLIST<b>BGM</b></div>
     <div class="list">
@@ -855,7 +856,7 @@
     </div>
   </div>
   <div class="grid2">
-    <div class="k mono">MEMO<b>제작자</b></div>
+    <div class="k mono">MEMO<b>메모</b></div>
     <div>
       <h3>대충... SF사이버펑크디스토피아포스트아포칼립스좀비?크리쳐?액션물!! 입니다...</h3>
       <p class="pf">세스터스는 친해지긴 쉬우나 가까워질수록 방어기제 때문에 벽을 치는 요상한 녀석입니다.<br>벽을 뚫고 드가보세요! 아니면 티격태격 싸우기도 제법 빡치고 재미있습니다.<br>또 최근 플레이해보면서 느낀 건데, 그리드 밖에서 왔다는 설정도 제법 괜찮은 것 같아요.</p>
