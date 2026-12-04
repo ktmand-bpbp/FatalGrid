@@ -264,8 +264,11 @@
 .trk:hover .tt1{color:var(--acc);transform:translateX(4px)}
 .trk:hover .sw small{transform:translateY(-100%)}
 .trk:hover .ic{color:var(--acc);transform:translate(3px,-3px)}
-.grid2 .list>:first-child::before,.grid2 .form>:first-child::before{display:none}
-.grid2 .list>:first-child,.grid2 .form>:first-child{padding-top:0}
+.list.mt54{margin-top:40px}
+.nt{margin-top:16px;font-size:14px;line-height:2;color:var(--ink)}
+.nt .lv{display:inline-block;min-width:5.2em;margin-right:12px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--dim)}
+.grid2>.list>:first-child::before,.grid2>div>.form:first-child>:first-child::before{display:none}
+.grid2>.list>:first-child,.grid2>div>.form:first-child>:first-child{padding-top:0}
 .list>div,.list>li{position:relative;display:grid;grid-template-columns:34px 1fr;gap:0 12px;padding:16px 0}
 .list>div::before,.list>li::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--rule)}
 .list{list-style:none;margin:0;padding:0}
@@ -327,7 +330,10 @@
 .wtitle .sub{display:flex;justify-content:space-between;margin-top:40px;color:var(--dim)}
 .wtitle .sub span:first-child{color:var(--ink)}
 .whero{position:relative;overflow:hidden;margin:0 26px}
-.whero .img{overflow:hidden}
+.whero .img{overflow:hidden;background:radial-gradient(ellipse at 50% 120%,rgba(242,241,238,.07),transparent 60%),linear-gradient(rgba(242,241,238,.05) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(242,241,238,.05) 1px,transparent 1px) 0 0/40px 40px,#0d0d0e}
+.fg img{color:transparent;font-size:0}
+.fg img.broken{visibility:hidden}
+.hero-frame{background:radial-gradient(ellipse at 50% 40%,rgba(242,241,238,.06),transparent 65%),#0d0d0e}
 .whero img{width:100%;height:440px;object-fit:cover;display:block;filter:grayscale(.2)}
 .whero-cap{display:flex;justify-content:space-between;padding:12px 0 0;color:var(--dim)}
 .whero-cap em{font-style:normal;color:var(--acc)}
@@ -515,7 +521,7 @@
 <!-- ════════ PART 01 · CHARACTER ════════ -->
 
 <div class="hero">
-  <div class="hero-frame"><img src="https://i.postimg.cc/PrGg5GKG/head.jpg" alt="CESTUS"></div>
+  <div class="hero-frame"><img src="https://i.postimg.cc/PrGg5GKG/head.jpg" alt="" aria-hidden="true"></div>
   <div class="hero-shade"></div>
   <div class="hero-txt">
     <h1 class="tt en t-hero"><span class="m"><span class="ca gx gt" data-t="CESTUS">Cestus</span></span><span class="m i2"><span class="sf gx" data-t="Fixer">Fixer</span></span></h1>
@@ -540,7 +546,7 @@
 </div>
 
 <!-- STATEMENT : 고정 씬 -->
-<div class="band" aria-hidden="true"><div class="tr"><span><b>FIXER</b><i>/</i>VINTAGE MIX<i>/</i><b>GRID-B</b><i>/</i>NOVA STREET<i>/</i><b>CESTUS</b><i>/</i></span><span><b>FIXER</b><i>/</i>VINTAGE MIX<i>/</i><b>GRID-B</b><i>/</i>NOVA STREET<i>/</i><b>CESTUS</b><i>/</i></span></div></div>
+<div class="band" aria-hidden="true"><div class="tr"><span><b>FIXER FOR HIRE</b><i>/</i>NO REFUNDS<i>/</i><b>WARRANTY EXPIRED</b><i>/</i>STILL WORKS SOMEHOW<i>/</i></span><span><b>FIXER FOR HIRE</b><i>/</i>NO REFUNDS<i>/</i><b>WARRANTY EXPIRED</b><i>/</i>STILL WORKS SOMEHOW<i>/</i></span></div></div>
 <div class="scene stmt">
   <div class="pin">
     <div class="stmt-in">
@@ -594,7 +600,7 @@
 <div class="foot mono"><span>FATAL GRID, CHARACTER FILE. CESTUS</span></div>
 
 <!-- ════════ PART 02 · WORLD ════════ -->
-<div class="band rev" aria-hidden="true"><div class="tr"><span>FREAIKIN' SURVIVAL<i>/</i><b>IS A SUBSCRIPTION</b><i>/</i>PAYMENT PENDING<i>/</i><i>/</i></span><span>FREAKIN' SURVIVAL<i>/</i><b>IS A SUBSCRIPTION</b><i>/</i>PAYMENT PENDING<i>/</i><b>FATAL GRID</b><i>/</i></span></div></div>
+<div class="band rev" aria-hidden="true"><div class="tr"><span>LIFE IS A <b>FREAKIN'</b> SUBSCRIPTION<i>/</i>LIFE IS A <b>FREAKIN'</b> SUBSCRIPTION<i>/</i></span><span>LIFE IS A <b>FREAKIN'</b> SUBSCRIPTION<i>/</i>LIFE IS A <b>FREAKIN'</b> SUBSCRIPTION<i>/</i></span></div></div>
 
 <div class="switch">
   <div class="boot-ring">
@@ -614,7 +620,7 @@
 </div>
 
 <div class="whero holo">
-  <div class="img"><img src="https://i.postimg.cc/5NbMmdzH/back.png" alt="FATAL GRID"></div>
+  <div class="img"><img src="https://i.postimg.cc/5NbMmdzH/back.png" alt="" aria-hidden="true"></div>
   <div class="whero-cap mono"><span><i></i>PAYMENT STATUS : <em>PENDING</em></span></div>
 </div>
 
@@ -737,7 +743,7 @@
 
 <div class="wlink">
   <a href="https://fatalgrid.com" target="_blank" rel="noopener"><span>세계관 문서 열람</span><span>↗</span></a>
-  <p>세계관 문서라곤 하나 사실 그냥 자기만족용으로 만든 사이트라 위 내용 정도만 아셔도 플레이에 지장 없습니다.</p>
+  <p>세계관 문서라곤 하나 사실 그냥 자기만족용으로 만든 사이트라 안읽으셔도 플레이에 지장 없습니다.</p>
 </div>
 
 
@@ -757,7 +763,7 @@
     <div>
       <h3 class="ep-h">Grid-B, <em>Null Street</em></h3>
       <p><span class="ln"><span class="wv r3">당신이</span> <span class="wv r3">소중히</span> <span class="wv r2">여겼거나,</span> <span class="wv r2">갖고</span> <span class="wv r0">싶었던</span> <span class="wv r1">물건이</span> <span class="wv r4">경매에</span> <span class="wv r7">올라옵니다.</span></span><span class="ln"><span class="wv r7">입찰하는</span> <span class="wv r3">사람은</span> <span class="wv r3">당신뿐이었습니다.</span> <span class="wv r6">처음에는요.</span></span><span class="ln"><span class="wv r1">그런데</span> <span class="wv r6">누군가</span> <span class="wv r5">계속</span> <span class="wv r2">입찰하고,</span> <span class="wv r7">결국</span> <span class="wv r5">시작가의</span> <span class="wv r5">여덟</span> <span class="wv r6">배까지</span> <span class="wv r6">가</span> <span class="wv r2">버립니다.</span></span><span class="ln"><span class="wv r1">물건은</span> <span class="wv r4">당신의</span> <span class="wv r0">몫이</span> <span class="wv r5">되지만,</span> <span class="wv r4">경매가</span> <span class="wv r2">끝난</span> <span class="wv r7">뒤</span> <span class="wv r0">아까</span> <span class="wv r4">그</span> <span class="wv r4">사람이</span> <span class="wv r4">따라와</span> <span class="wv r1">그게</span> <span class="wv r6">무엇이냐</span> <span class="wv r6">묻습니다.</span></span></p>
-      <br>ul class="list mt54">
+      <ul class="list mt54">
         <li><span class="n mono">→</span><span class="v">궁금하면 돈 내놓으라 윽박지르기</span></li>
         <li><span class="n mono">→</span><span class="v">너 때문에 비싸게 샀다고 비난하기</span></li>
         <li><span class="n mono">→</span><span class="v">구면 설정 좋습니다.</span></li>
@@ -772,7 +778,7 @@
     <div>
       <h3 class="ep-h">Grid-C, <em>펌프 타운</em></h3>
       <p><span class="ln"><span class="wv r2">당신은</span> <span class="wv r7">모종의</span> <span class="wv r6">이유로</span> <span class="wv r3">Grid-C에</span> <span class="wv r5">와</span> <span class="wv r5">있습니다.</span></span><span class="ln"><span class="wv r4">네비게이션이</span> <span class="wv r3">길을</span> <span class="wv r1">잘못</span> <span class="wv r5">알려줬거나,</span> <span class="wv r7">의뢰</span> <span class="wv r7">때문이거나,</span> <span class="wv r5">볼</span> <span class="wv r5">일이</span> <span class="wv r6">있거나.</span> <span class="wv r1">혹은</span> <span class="wv r3">단순</span> <span class="wv r1">호기심일지도요.</span></span><span class="ln"><span class="wv r4">어쨌건</span> <span class="wv r1">갑자기</span> <span class="wv r2">글리처의</span> <span class="wv r7">공격을</span> <span class="wv r5">받게</span> <span class="wv r3">됩니다.</span> <span class="wv r4">그리고</span> <span class="wv r7">누군가</span> <span class="wv r3">구해줍니다.</span></span></p>
-      <br><ul class="list mt54">
+      <ul class="list mt54">
         <li><span class="n mono">→</span><span class="v">저거 내 사냥감인데? 왜 가로챔? ...또다른 글리처 헌터.</span></li>
         <li><span class="n mono">→</span><span class="v">잉잉너무무서웠어요ㅜㅜ ..."어쩌다" Grid-C에 굴러들어온 Grid-A,B 출신 인물</span></li>
         <li><span class="n mono">→</span><span class="v">세스터스의 동료 글리처 헌터</span></li>
@@ -790,7 +796,7 @@
 
   <div class="grid2">
     <div class="k mono">TEST ENV<b>테스트 환경</b></div>
-    <p><span class="ln"><span class="wv r5">Gemini</span> <span class="wv r2">3.1</span> <span class="wv r4">Pro</span> <span class="wv r6">+</span> <span class="wv r4">Opus</span> <span class="wv r4">4.7,</span> <span class="wv r4">아주</span> <span class="wv r7">가끔</span> <span class="wv r4">전개</span> <span class="wv r4">막힐</span> <span class="wv r7">시</span> <span class="wv r5">Gemini</span> <span class="wv r4">2.5</span> <span class="wv r5">Pro</span></span><span class="ln"><span class="wv r5">세계관·로어북·NPC</span> <span class="wv r4">지침</span> <span class="wv r4">양이</span> <span class="wv r3">많은</span> <span class="wv r1">편이라</span> <span class="wv r0">고급</span> <span class="wv r6">모델</span> <span class="wv r7">사용</span> <span class="wv r5">추천드립니다.</span></span></p>
+    <p><span class="ln"><span class="wv r5">Gemini</span> <span class="wv r2">4</span> <span class="wv r4">Carbon</span> <span class="wv r6">+</span> <span class="wv r4">Argon</span></span><span class="ln"><span class="wv r4">Gemini</span> <span class="wv r4">Hydrogen</span> <span class="wv r7">+</span> <span class="wv r4">Opus</span> <span class="wv r4">5.5</span> <span class="wv r7">+</span> <span class="wv r5">Opus</span> <span class="wv r4">4.7</span></span><span class="ln"><span class="wv r5">세계관·로어북·NPC</span> <span class="wv r5">지침</span> <span class="wv r4">양이</span> <span class="wv r4">많은</span> <span class="wv r3">편이라</span> <span class="wv r1">고급</span> <span class="wv r0">모델</span> <span class="wv r6">사용</span> <span class="wv r7">추천드립니다.</span></span></p>
   </div>
   <div class="mdl"><div class="mdl-h"><span class="n">Claude Opus 4.7</span><span class="g best mono">BEST</span></div><div class="bar b5"><i></i></div><p>제일 의도했던 바와 가깝습니다. 능청스럽고 건조하게 개소리하는 남자. 맛있었어요. 파산했지만.</p></div>
   <div class="mdl"><div class="mdl-h"><span class="n">Gemini 3.1 Pro</span><span class="g good mono">GOOD</span></div><div class="bar b4"><i></i></div><p>이쪽도 좋습니다. 좀더 츤데레?광공?스럽고 가끔 급발진합니다. 중간중간 <b>!지침</b> 으로 머리깡 해주세요.</p></div>
@@ -819,17 +825,18 @@
         <div><b>이름</b><span></span></div>
         <div><b>나이 / 성별</b><span></span></div>
         <div><b>외형</b><span></span></div>
-        <div><b>거주지</b><span>그리드 A / B / C... 혹은 그리드 밖에서 왔다거나?!</span></div>
-        <div><b>직업</b><span>글리처 헌터, 해결사, 용병, 브로커, 정비공, 펄스, 하청 노동자, 퓨어본, 민간인 등등..</span></div>
+        <div><b>거주지</b><span>그리드 A / B / C... 혹은 그리드 밖</span></div>
+        <div><b>직업</b><span>글리처 헌터, 브로커, 정비공, 펄스, 하청 노동자, 퓨어본, 민간인 등등..</span></div>
         <div><b>개조 여부</b><span>순정인지, 신체부위 개조했는지. 없어도무관</span></div>
+        <div><b>감각 구독</b><span>결제 중 / 연체 중</span></div>
         <div><b>세스터스와의 관계</b><span>초면 / 구면 / 동료 / 악연 등</span></div>
         <div><b>외형·기타</b><span>자유</span></div>
       </div>
     </div>
   </div>
   <div class="grid2">
-    <div class="k mono acc">NOTE<b>개조 여부 참고</b></div>
-    <p><span class="ln"><span class="wv r0">뉴럴</span> <span class="wv r7">칩은</span> <span class="wv r6">전</span> <span class="wv r0">시민</span> <span class="wv r4">의무</span> <span class="wv r2">이식입니다.</span></span><span class="ln"><span class="wv r5">"칩</span> <span class="wv r0">없음"을</span> <span class="wv r6">고르시려면</span> <span class="wv r5">순수육체주의자거나,</span> <span class="wv r3">Grid-A</span> <span class="wv r3">출신</span> <span class="wv r7">초!상류층</span> <span class="wv r7">설정을</span> <span class="wv r3">주시면</span> <span class="wv r1">됩니다.</span></span><span class="ln"><span class="wv r2">순수육체주의자의</span> <span class="wv r1">경우</span> <span class="wv r0">난이도가</span> <span class="wv r5">올라갑니다.</span></span></p>
+    <div class="k mono acc">NOTE<b>참고</b></div>
+    <div><p><span class="ln"><span class="wv r5">뉴럴</span> <span class="wv r0">칩은</span> <span class="wv r7">전</span> <span class="wv r6">시민</span> <span class="wv r0">의무</span> <span class="wv r4">이식입니다.</span> <span class="wv r2">"칩</span> <span class="wv r5">없음"을</span> <span class="wv r0">고르시려면</span> <span class="wv r6">순수육체주의자거나,</span> <span class="wv r5">Grid-A</span> <span class="wv r3">출신</span> <span class="wv r3">초!상류층</span> <span class="wv r7">설정을</span> <span class="wv r7">주시면</span> <span class="wv r3">됩니다.</span></span></p><p class="nt"><span class="lv">난이도 상</span>순수육체주의자<br><span class="lv">난이도 하</span>PULSE 전/현직 대원</p></div>
   </div>
 </section>
 
@@ -851,7 +858,7 @@
     <div class="k mono">MEMO<b>제작자</b></div>
     <div>
       <h3>대충... SF사이버펑크디스토피아포스트아포칼립스좀비?크리쳐?액션물!! 입니다...</h3>
-      <p class="pf">이식하면서 어째저째 리뉴얼하게 되었는데 입에 맞으실지 모르겠습니다. 유저사칭이 굉장히 좋네요...<br>그리드 밖에서 왔다는 설정도 제법 괜찮은 것 같아요! </p>
+      <p class="pf">세스터스는 친해지긴 쉬우나 가까워질수록 방어기제 때문에 벽을 치는 요상한 녀석입니다.<br>벽을 뚫고 드가보세요! 아니면 티격태격 싸우기도 제법 빡치고 재미있습니다.<br>또 최근 플레이해보면서 느낀 건데, 그리드 밖에서 왔다는 설정도 제법 괜찮은 것 같아요.</p>
       <p class="pf">첫 제작이라 부족한 점이 많은데, 모쪼록 잘 부탁드립니다!</p>
     </div>
   </div>
@@ -871,6 +878,11 @@ var fine=window.matchMedia&&matchMedia('(pointer:fine)').matches;
 var sda=window.CSS&&CSS.supports&&CSS.supports('animation-timeline: view()');
 function $$(q,el){return Array.prototype.slice.call((el||root).querySelectorAll(q))}
 
+/* 0. 이미지 로드 실패 시 대체 배경만 보이도록 */
+$$('img').forEach(function(im){
+  function bad(){im.classList.add('broken')}
+  if(im.complete&&im.naturalWidth===0)bad();else im.addEventListener('error',bad);
+});
 /* 1. 타이틀 디코딩 */
 var CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&/<>=+_';
 function scramble(el){
