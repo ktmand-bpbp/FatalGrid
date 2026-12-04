@@ -737,7 +737,7 @@
 
 <div class="wlink">
   <a href="https://fatalgrid.com" target="_blank" rel="noopener"><span>세계관 문서 열람</span><span>↗</span></a>
-  <p>세계관 문서라곤 하나 사실 그냥 자기만족용으로 만든 사이트라 안읽으셔도 플레이에 지장 없습니다.</p>
+  <p>세계관 문서라곤 하나 사실 그냥 자기만족용으로 만든 사이트라 위 내용 정도만 아셔도 플레이에 지장 없습니다.</p>
 </div>
 
 
@@ -756,8 +756,8 @@
     <div class="k mono">EP.01<b>첫 번째 도입</b></div>
     <div>
       <h3 class="ep-h">Grid-B, <em>Null Street</em></h3>
-      <p><span class="ln"><span class="wv r3">{{user}}가</span> <span class="wv r3">소중히</span> <span class="wv r2">여겼거나,</span> <span class="wv r2">갖고</span> <span class="wv r0">싶었던</span> <span class="wv r1">물건이</span> <span class="wv r4">경매에</span> <span class="wv r7">올라옵니다.</span></span><span class="ln"><span class="wv r7">입찰하는</span> <span class="wv r3">사람은</span> <span class="wv r3">{{user}}뿐이었습니다.</span> <span class="wv r6">처음에는요.</span></span><span class="ln"><span class="wv r1">그런데</span> <span class="wv r6">누군가</span> <span class="wv r5">계속</span> <span class="wv r2">입찰하고,</span> <span class="wv r7">결국</span> <span class="wv r5">시작가의</span> <span class="wv r5">여덟</span> <span class="wv r6">배까지</span> <span class="wv r6">가</span> <span class="wv r2">버립니다.</span></span><span class="ln"><span class="wv r1">물건은</span> <span class="wv r4">{{user}}의</span> <span class="wv r0">몫이</span> <span class="wv r5">되지만,</span> <span class="wv r4">경매가</span> <span class="wv r2">끝난</span> <span class="wv r7">뒤</span> <span class="wv r0">아까</span> <span class="wv r4">그</span> <span class="wv r4">사람이</span> <span class="wv r4">따라와</span> <span class="wv r1">그게</span> <span class="wv r6">무엇이냐</span> <span class="wv r6">묻습니다.</span></span></p>
-      <ul class="list mt54">
+      <p><span class="ln"><span class="wv r3">당신이</span> <span class="wv r3">소중히</span> <span class="wv r2">여겼거나,</span> <span class="wv r2">갖고</span> <span class="wv r0">싶었던</span> <span class="wv r1">물건이</span> <span class="wv r4">경매에</span> <span class="wv r7">올라옵니다.</span></span><span class="ln"><span class="wv r7">입찰하는</span> <span class="wv r3">사람은</span> <span class="wv r3">당신뿐이었습니다.</span> <span class="wv r6">처음에는요.</span></span><span class="ln"><span class="wv r1">그런데</span> <span class="wv r6">누군가</span> <span class="wv r5">계속</span> <span class="wv r2">입찰하고,</span> <span class="wv r7">결국</span> <span class="wv r5">시작가의</span> <span class="wv r5">여덟</span> <span class="wv r6">배까지</span> <span class="wv r6">가</span> <span class="wv r2">버립니다.</span></span><span class="ln"><span class="wv r1">물건은</span> <span class="wv r4">당신의</span> <span class="wv r0">몫이</span> <span class="wv r5">되지만,</span> <span class="wv r4">경매가</span> <span class="wv r2">끝난</span> <span class="wv r7">뒤</span> <span class="wv r0">아까</span> <span class="wv r4">그</span> <span class="wv r4">사람이</span> <span class="wv r4">따라와</span> <span class="wv r1">그게</span> <span class="wv r6">무엇이냐</span> <span class="wv r6">묻습니다.</span></span></p>
+      <br>ul class="list mt54">
         <li><span class="n mono">→</span><span class="v">궁금하면 돈 내놓으라 윽박지르기</span></li>
         <li><span class="n mono">→</span><span class="v">너 때문에 비싸게 샀다고 비난하기</span></li>
         <li><span class="n mono">→</span><span class="v">구면 설정 좋습니다.</span></li>
@@ -771,8 +771,8 @@
     <div class="k mono">EP.02<b>두 번째 도입</b></div>
     <div>
       <h3 class="ep-h">Grid-C, <em>펌프 타운</em></h3>
-      <p><span class="ln"><span class="wv r2">{{user}}는</span> <span class="wv r7">모종의</span> <span class="wv r6">이유로</span> <span class="wv r3">Grid-C에</span> <span class="wv r5">와</span> <span class="wv r5">있습니다.</span></span><span class="ln"><span class="wv r4">네비게이션이</span> <span class="wv r3">길을</span> <span class="wv r1">잘못</span> <span class="wv r5">알려줬거나,</span> <span class="wv r7">의뢰</span> <span class="wv r7">때문이거나,</span> <span class="wv r5">볼</span> <span class="wv r5">일이</span> <span class="wv r6">있거나.</span> <span class="wv r1">혹은</span> <span class="wv r3">단순</span> <span class="wv r1">호기심일지도요.</span></span><span class="ln"><span class="wv r4">어쨌건</span> <span class="wv r1">갑자기</span> <span class="wv r2">글리처의</span> <span class="wv r7">공격을</span> <span class="wv r5">받게</span> <span class="wv r3">됩니다.</span> <span class="wv r4">그리고</span> <span class="wv r7">누군가</span> <span class="wv r3">구해줍니다.</span></span></p>
-      <ul class="list mt54">
+      <p><span class="ln"><span class="wv r2">당신은</span> <span class="wv r7">모종의</span> <span class="wv r6">이유로</span> <span class="wv r3">Grid-C에</span> <span class="wv r5">와</span> <span class="wv r5">있습니다.</span></span><span class="ln"><span class="wv r4">네비게이션이</span> <span class="wv r3">길을</span> <span class="wv r1">잘못</span> <span class="wv r5">알려줬거나,</span> <span class="wv r7">의뢰</span> <span class="wv r7">때문이거나,</span> <span class="wv r5">볼</span> <span class="wv r5">일이</span> <span class="wv r6">있거나.</span> <span class="wv r1">혹은</span> <span class="wv r3">단순</span> <span class="wv r1">호기심일지도요.</span></span><span class="ln"><span class="wv r4">어쨌건</span> <span class="wv r1">갑자기</span> <span class="wv r2">글리처의</span> <span class="wv r7">공격을</span> <span class="wv r5">받게</span> <span class="wv r3">됩니다.</span> <span class="wv r4">그리고</span> <span class="wv r7">누군가</span> <span class="wv r3">구해줍니다.</span></span></p>
+      <br><ul class="list mt54">
         <li><span class="n mono">→</span><span class="v">저거 내 사냥감인데? 왜 가로챔? ...또다른 글리처 헌터.</span></li>
         <li><span class="n mono">→</span><span class="v">잉잉너무무서웠어요ㅜㅜ ..."어쩌다" Grid-C에 굴러들어온 Grid-A,B 출신 인물</span></li>
         <li><span class="n mono">→</span><span class="v">세스터스의 동료 글리처 헌터</span></li>
@@ -819,10 +819,9 @@
         <div><b>이름</b><span></span></div>
         <div><b>나이 / 성별</b><span></span></div>
         <div><b>외형</b><span></span></div>
-        <div><b>거주지</b><span>그리드 A / B / C... 혹은 그리드 밖</span></div>
-        <div><b>직업</b><span>글리처 헌터, 브로커, 정비공, 펄스, 하청 노동자, 퓨어본, 민간인 등등..</span></div>
+        <div><b>거주지</b><span>그리드 A / B / C... 혹은 그리드 밖에서 왔다거나?!</span></div>
+        <div><b>직업</b><span>글리처 헌터, 해결사, 용병, 브로커, 정비공, 펄스, 하청 노동자, 퓨어본, 민간인 등등..</span></div>
         <div><b>개조 여부</b><span>순정인지, 신체부위 개조했는지. 없어도무관</span></div>
-        <div><b>감각 구독</b><span>결제 중 / 연체 중</span></div>
         <div><b>세스터스와의 관계</b><span>초면 / 구면 / 동료 / 악연 등</span></div>
         <div><b>외형·기타</b><span>자유</span></div>
       </div>
@@ -852,7 +851,7 @@
     <div class="k mono">MEMO<b>제작자</b></div>
     <div>
       <h3>대충... SF사이버펑크디스토피아포스트아포칼립스좀비?크리쳐?액션물!! 입니다...</h3>
-      <p class="pf">세스터스는 친해지긴 쉬우나 가까워질수록 방어기제 때문에 벽을 치는 요상한 녀석입니다.<br>벽을 뚫고 드가보세요! 아니면 티격태격 싸우기도 제법 빡치고 재미있습니다.<br>또 최근 플레이해보면서 느낀 건데, 그리드 밖에서 왔다는 설정도 제법 괜찮은 것 같아요.</p>
+      <p class="pf">이식하면서 어째저째 리뉴얼하게 되었는데 입에 맞으실지 모르겠습니다. 유저사칭이 굉장히 좋네요...<br>그리드 밖에서 왔다는 설정도 제법 괜찮은 것 같아요! </p>
       <p class="pf">첫 제작이라 부족한 점이 많은데, 모쪼록 잘 부탁드립니다!</p>
     </div>
   </div>
