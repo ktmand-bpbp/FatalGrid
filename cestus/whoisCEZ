@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CESTUS — FATAL GRID</title>
+<style>html,body{margin:0;padding:0;background:#0a0a0a}</style>
+</head>
+<body>
+<style>
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Orbitron:wght@400;500;600;700;800;900&family=Noto+Sans+KR:wght@400;500;700;800&display=swap');
+
+@property --p{syntax:'<integer>';inherits:false;initial-value:100}
+
+.fg{
+  --bg:#0a0a0a;--ink:#f2f1ee;--txt:rgba(242,241,238,.64);--dim:rgba(242,241,238,.36);--rule:rgba(242,241,238,.12);
+  --acc:#ff3a2f;--acc-rgb:255,58,47;--gc:#00e5ff;--gr:#ff2a55;--orb:'Orbitron','Pretendard Variable',sans-serif;--disp:'Orbitron','Pretendard Variable',sans-serif;
+  --ease:cubic-bezier(.76,0,.24,1);--out:cubic-bezier(.16,1,.3,1);
+  --sans:'Pretendard Variable','Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --mono:'DM Mono',Consolas,Menlo,monospace;
+  position:relative;max-width:720px;margin:0 auto;overflow:hidden;overflow:clip;background:var(--bg);color:var(--txt);
+  font-family:var(--sans);font-size:15px;line-height:1.9;letter-spacing:-.025em;word-break:keep-all;
+  -webkit-font-smoothing:antialiased;box-sizing:border-box
+}
+.fg *,.fg *::before,.fg *::after{box-sizing:border-box}
+.fg p{margin:0}
+.fg b,.fg .em{color:var(--ink);font-weight:600}
+.fg .acc{color:var(--acc)}
+.mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;font-weight:400}
+
+/* ---------- 타이포 컴포지션 ---------- */
+.tt{margin:0;font-weight:900;color:var(--ink);letter-spacing:-.105em;line-height:.92}
+.tt .m{display:block;overflow:hidden;padding:0 0 .06em;margin-bottom:-.06em}
+.tt .m>span{display:inline-block}
+.tt .i1{padding-left:16%}
+.tt .i2{padding-left:34%}
+.tt .i3{padding-left:52%}
+.tt .r{text-align:right}
+.tt .lt{font-weight:300;letter-spacing:-.085em}
+.tt .orb{font-family:var(--orb);font-weight:900;letter-spacing:.02em;font-size:.74em}
+.tt .acc{color:var(--acc)}
+.t-xl{font-size:clamp(62px,17vw,124px)}
+.t-l{font-size:clamp(48px,12.4vw,90px)}
+.t-m{font-size:clamp(34px,8.4vw,60px)}
+
+/* 타이핑 라벨 (작게만) */
+.ty{position:relative;display:inline-block;white-space:nowrap;vertical-align:top}
+.ty>.t{display:inline-block}
+.ty::after{content:"";position:absolute;top:.15em;bottom:.15em;left:100%;width:.55em;background:var(--ink);opacity:0}
+
+/* 레다크션 */
+.rd{display:inline-block;padding:0 .04em;background:linear-gradient(var(--acc),var(--acc)) no-repeat 0 0/100% 100%;color:var(--bg)}
+
+.ln{display:block}
+.rule{display:block;height:1px;margin:0;border:0;background:var(--rule);transform-origin:left}
+
+
+
+/* ---------- 영문 디스플레이 타이틀 ---------- */
+.tt.en{font-family:var(--disp);font-weight:900;text-transform:uppercase;letter-spacing:.01em;line-height:.98}
+.tt.en .sf{font-family:var(--disp);font-weight:400;letter-spacing:.04em;font-size:.62em;line-height:1.1;white-space:nowrap;color:var(--ink)}
+.tt.en .m.i2{padding-left:0;text-align:right}
+.tt.en .m{padding-bottom:.1em;margin-bottom:-.1em}
+.t-hero{font-size:clamp(56px,16vw,118px)}
+.tt.en.t-hero .sf{font-size:.36em;letter-spacing:.12em}
+.tt.en.t-hero .m.i2{margin-top:.15em}
+.t-en{font-size:clamp(38px,10.6vw,78px)}
+.kr-sub{display:flex;align-items:baseline;gap:14px;margin:26px 0 0;font-size:15px;font-weight:600;letter-spacing:-.04em;color:var(--ink)}
+.kr-sub::before{content:"";width:28px;height:1px;background:var(--acc);flex-shrink:0;transform:translateY(-4px)}
+.kr-sub .acc{color:var(--acc)}
+.sec-title{margin:56px 0 64px}
+.sec-title .kr-sub{font-family:var(--sans);text-transform:none;line-height:1.4}
+/* 에피소드 헤딩 */
+.ep-h{margin:0 0 18px;font-family:var(--disp);font-weight:800;font-size:clamp(20px,4.8vw,30px);line-height:1.15;letter-spacing:.02em;text-transform:uppercase;color:var(--ink)}
+.ep-h em{font-style:normal;font-weight:400;color:var(--txt)}
+
+
+/* ---------- 단어 단위 랜덤 블러 리빌 / 홀로그램 라이즈 ---------- */
+.wv{display:inline-block}
+.holo{will-change:transform,filter}
+/* ---------- 글리치 (색은 여기서만) ---------- */
+.gx{position:relative}
+.gx::before,.gx::after{content:attr(data-t);position:absolute;left:0;top:0;opacity:0;pointer-events:none;mix-blend-mode:screen;white-space:nowrap}
+.gx::before{color:var(--gc)}
+.gx::after{color:var(--gr)}
+.ca{text-shadow:-2px 0 rgba(0,229,255,.55),2px 0 rgba(255,42,85,.55)}
+.gt::before{animation:fgGtA 4.6s steps(1) 3.4s infinite}
+.gt::after{animation:fgGtB 4.6s steps(1) 3.4s infinite}
+
+/* ---------- 진행바 ---------- */
+.pbar{display:none}
+
+/* ---------- 스크롤 밴드 ---------- */
+.band{position:relative;overflow:hidden;padding:26px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:radial-gradient(ellipse at 50% 50%,rgba(0,229,255,.05),transparent 70%)}
+.band::before,.band::after{content:"";position:absolute;top:0;bottom:0;width:60px;z-index:2;pointer-events:none}
+.band::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
+.band::after{right:0;background:linear-gradient(-90deg,var(--bg),transparent)}
+.band .tr{display:inline-flex;white-space:nowrap;animation:fgMarq 26s linear infinite}
+.band.rev .tr{animation-direction:reverse;animation-duration:30s}
+.band .tr>span{display:inline-block;padding-right:.3em;font-weight:900;font-size:clamp(42px,11vw,80px);line-height:1.1;letter-spacing:-.07em;color:transparent;-webkit-text-stroke:1.3px #7ff3ff;filter:drop-shadow(0 0 4px rgba(0,229,255,.85)) drop-shadow(0 0 16px rgba(0,229,255,.4))}
+.band .tr b{color:#fbfbf8;-webkit-text-stroke:0;font-weight:900;text-shadow:0 0 6px rgba(255,255,255,.9),0 0 18px rgba(0,229,255,.55),0 0 40px rgba(0,229,255,.3)}
+.band .tr i{font-style:normal;display:inline-block;margin:0 .3em;color:#ff4a63;-webkit-text-stroke:0;font-weight:300;text-shadow:0 0 6px rgba(255,42,85,.95),0 0 20px rgba(255,42,85,.5)}
+.band .tr b:nth-of-type(2){animation:fgNeonA 5.2s steps(1) infinite}
+.band .tr i:nth-of-type(3){animation:fgNeonB 3.7s steps(1) infinite}
+.band.rev .tr b:nth-of-type(1){animation:fgNeonA 6.1s steps(1) 1.3s infinite}
+
+/* ---------- 고정 씬 ---------- */
+.scene{position:relative}
+.pin{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.stmt .wd{display:inline-block;margin-right:.18em}
+.stmt .wd:last-child{margin-right:0}
+.stmt .m{overflow:visible}
+
+/* 월드 그리드 씬 */
+.wg .pin{align-items:center;text-align:center;padding:60px 20px;background:radial-gradient(ellipse at 50% 70%,rgba(242,241,238,.05),transparent 60%)}
+.floor{position:absolute;left:-80%;right:-80%;bottom:-2%;height:120%;background-image:linear-gradient(rgba(242,241,238,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(242,241,238,.22) 1px,transparent 1px);background-size:56px 56px;transform:perspective(700px) rotateX(68deg);transform-origin:50% 100%;-webkit-mask:linear-gradient(0deg,#000 15%,transparent 85%);mask:linear-gradient(0deg,#000 15%,transparent 85%);animation:fgFloor 3.2s linear infinite;pointer-events:none}
+.wg .kick{color:var(--dim);letter-spacing:.42em;margin-bottom:26px;position:relative}
+.wg .ttl{position:relative;font-family:var(--orb);font-weight:900;font-size:clamp(58px,15.5vw,112px);line-height:.98;letter-spacing:.03em;color:#fff}
+.wg .ttl span{display:block}
+.wg .enter{position:relative;display:inline-block;border-radius:999px;text-decoration:none;z-index:2;transition:background .35s var(--ease),color .35s var(--ease),letter-spacing .35s var(--ease);margin-top:34px;padding:12px 26px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);letter-spacing:.16em}
+.wg .enter:hover{background:transparent;color:var(--ink);letter-spacing:.26em}
+.wg .enter::after{display:none}
+.wg .foot2{position:absolute;left:24px;right:24px;bottom:22px;display:flex;justify-content:space-between;color:var(--dim)}
+
+
+/* ---------- JS 인터랙션 ---------- */
+.fg-cur{position:fixed;left:0;top:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:9999;opacity:0;transition:opacity .3s,width .3s var(--out),height .3s var(--out),margin .3s var(--out)}
+.fg-cur.on{opacity:1}
+.fg-cur.big{width:44px;height:44px;margin:-22px 0 0 -22px}
+.fg-trail{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9998}
+.rings svg{transition:transform .5s var(--out);transform-style:preserve-3d}
+.rg{transition:stroke .35s,stroke-opacity .35s,stroke-width .35s}
+.rings.hl-a .rg-a,.rings.hl-b .rg-b,.rings.hl-c .rg-c,.rings.hl-d .rg-d{stroke:#00e5ff;stroke-opacity:1;stroke-width:1.4}
+.zone{transition:background .35s var(--ease)}
+.zone.on{background:linear-gradient(90deg,rgba(242,241,238,.04),transparent)}
+.zone.on .zl{color:var(--acc)}
+.gx.hov::before{animation:fgHovA .55s steps(1) 1 both!important}
+.gx.hov::after{animation:fgHovB .55s steps(1) 1 both!important}
+@keyframes fgHovA{0%{opacity:.95;transform:translate(-6px,0);clip-path:inset(10% 0 60% 0)}25%{opacity:.95;transform:translate(5px,0);clip-path:inset(55% 0 20% 0)}50%{opacity:.9;transform:translate(-3px,0);clip-path:inset(30% 0 45% 0)}75%,100%{opacity:0}}
+@keyframes fgHovB{0%{opacity:.95;transform:translate(6px,0);clip-path:inset(45% 0 30% 0)}25%{opacity:.95;transform:translate(-5px,0);clip-path:inset(5% 0 72% 0)}50%{opacity:.9;transform:translate(3px,0);clip-path:inset(65% 0 10% 0)}75%,100%{opacity:0}}
+/* 스크롤 타임라인 미지원 → JS 리빌 */
+.no-sda .wv{opacity:0;filter:blur(6px);transform:translateY(8px);transition:opacity .9s ease,filter .9s ease,transform .9s ease}
+.no-sda .wv.on{opacity:1;filter:none;transform:none}
+.no-sda .io{opacity:0;transform:translate3d(28px,0,0);filter:blur(6px);transition:opacity 1.1s var(--out),transform 1.1s var(--out),filter 1.1s var(--out)}
+.no-sda .io.holo{transform:translateY(60px) scale(.965);filter:blur(14px) brightness(1.4);transition:opacity 1.4s var(--out),transform 1.4s var(--out),filter 1.4s var(--out)}
+.no-sda .io.on{opacity:1;transform:none;filter:none}
+.skip{position:relative;padding:64px 26px 70px;text-align:center;border-bottom:1px solid var(--rule)}
+.skip .mono{display:block;color:var(--acc);margin-bottom:16px;letter-spacing:.2em}
+.skip p{font-size:clamp(16px,4vw,20px);font-weight:600;line-height:1.7;letter-spacing:-.04em;color:var(--ink)}
+.part{padding:90px 26px 40px;border-top:1px solid var(--rule)}
+.part .mono{display:flex;justify-content:space-between;color:var(--dim);margin-bottom:40px}
+.part .mono span:first-child{color:var(--acc)}
+.skip-btn{position:relative;display:inline-flex;align-items:center;gap:14px;margin-top:28px;padding:14px 34px;border:1px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font-family:var(--disp);font-weight:800;font-size:13px;letter-spacing:.32em;cursor:pointer;overflow:hidden;isolation:isolate;transition:color .35s var(--ease),letter-spacing .35s var(--ease)}
+.skip-btn::before{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease);z-index:-1}
+.skip-btn:hover{color:var(--bg);letter-spacing:.42em}
+.skip-btn:hover::before{transform:scaleX(1);transform-origin:left}
+.skip-btn i{font-style:normal;font-family:var(--mono);letter-spacing:0;animation:fgSkA 1.2s steps(2) infinite}
+@keyframes fgSkA{50%{opacity:.3}}
+/* SKIP 오버레이 */
+.fg-sk{position:fixed;inset:0;z-index:100000;pointer-events:none;overflow:hidden;font-family:'Orbitron','Pretendard Variable',sans-serif}
+.fg-sk .bg{position:absolute;inset:0;background:#050506;opacity:0;transition:opacity .18s linear}
+.fg-sk.on .bg{opacity:1}
+.fg-sk canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;opacity:0}
+.fg-sk canvas.on{opacity:1}
+.fg-sk .warp{position:absolute;inset:0;opacity:0;transition:opacity .2s}
+.fg-sk.on .warp{opacity:1}
+.fg-sk .warp i{position:absolute;bottom:-40%;width:1px;background:linear-gradient(0deg,transparent,currentColor,transparent);animation:fgWarp linear infinite}
+@keyframes fgWarp{from{transform:translateY(0)}to{transform:translateY(-180vh)}}
+.fg-sk .core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;opacity:0;width:90vw}
+.fg-sk.on .core{opacity:1}
+.fg-sk .big{position:relative;display:inline-block;font-weight:900;font-size:clamp(64px,19vw,180px);line-height:1;color:#fff;letter-spacing:.04em;text-shadow:-4px 0 rgba(0,229,255,.8),4px 0 rgba(255,42,85,.8);animation:fgSkShake .09s steps(2) infinite}
+.fg-sk .big::before,.fg-sk .big::after{content:attr(data-t);position:absolute;left:0;top:0;mix-blend-mode:screen}
+.fg-sk .big::before{color:#00e5ff;animation:fgSkSliceA .22s steps(1) infinite}
+.fg-sk .big::after{color:#ff2a55;animation:fgSkSliceB .26s steps(1) infinite}
+@keyframes fgSkShake{0%{transform:translate(3px,-1px)}50%{transform:translate(-3px,2px) skewX(-6deg)}100%{transform:translate(1px,0)}}
+@keyframes fgSkSliceA{0%{clip-path:inset(8% 0 70% 0);transform:translate(-14px,0)}33%{clip-path:inset(50% 0 30% 0);transform:translate(10px,0)}66%{clip-path:inset(78% 0 4% 0);transform:translate(-6px,0)}}
+@keyframes fgSkSliceB{0%{clip-path:inset(40% 0 42% 0);transform:translate(12px,0)}33%{clip-path:inset(4% 0 80% 0);transform:translate(-10px,0)}66%{clip-path:inset(62% 0 20% 0);transform:translate(7px,0)}}
+.fg-sk .code{margin-top:18px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.24em;color:rgba(255,255,255,.7)}
+.fg-sk .code b{color:#00e5ff;font-weight:400}
+.fg-sk .bar{width:min(320px,70vw);height:2px;margin:16px auto 0;background:rgba(255,255,255,.12);overflow:hidden}
+.fg-sk .bar i{display:block;height:100%;width:0;background:#fff;box-shadow:0 0 10px #00e5ff}
+.fg-sk .flash{position:absolute;inset:0;background:#fff;opacity:0}
+.fg-sk .flash.go{animation:fgSkFlash .35s ease-out}
+@keyframes fgSkFlash{0%{opacity:.85}100%{opacity:0}}
+.fg-sk.out .bg,.fg-sk.out .warp,.fg-sk.out .core{transition:none}
+.fg-sk.out{animation:fgSkOut .55s cubic-bezier(.76,0,.24,1) forwards}
+@keyframes fgSkOut{0%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 100% 0)}}
+.skip .arr{display:inline-block;margin-top:22px;font-family:var(--mono);color:var(--dim);animation:fgBob 1.6s ease-in-out infinite}
+@keyframes fgBob{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
+.mz{margin:0}.mt14{margin-top:14px}.mt20{margin-top:20px}.mt26{margin-top:26px}.mt56{margin-top:56px}.bb{border-bottom:1px solid var(--rule)}
+/* ---------- HERO ---------- */
+.hero{position:relative;overflow:hidden}
+.hero-frame{position:relative;width:100%;padding-top:132%;background:#111}
+.hero-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.15) contrast(1.05);animation:fgImgIn 1.4s var(--ease) 2.05s both}
+.hero-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,0) 18%,rgba(10,10,10,0) 46%,rgba(10,10,10,.9) 78%,#0a0a0a 100%)}
+.hero-top{position:absolute;top:22px;left:26px;right:26px;display:grid;grid-template-columns:1fr 1fr 1fr;color:var(--ink);opacity:0;animation:fgIn .4s linear 2.5s forwards}
+.hero-top span:nth-child(2){text-align:center;color:var(--dim)}
+.hero-top span:nth-child(3){text-align:right}
+.hero-top .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acc);margin-right:8px;vertical-align:1px;animation:fgPulse 2s ease-in-out infinite}
+.hero-txt{position:absolute;left:26px;right:26px;bottom:28px}
+.hero .tt .m>span{animation:fgUpT 1s var(--out) both}
+.hero .tt .m:nth-child(1)>span{animation-delay:2.35s}
+.hero .tt .m:nth-child(2)>span{animation-delay:2.47s}
+.hero-meta{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;margin-top:22px;padding-top:14px;position:relative;color:var(--dim)}
+.hero-meta::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--rule);transform-origin:left;animation:fgRuleT 1s var(--ease) 2.6s both}
+.hero-meta span{opacity:0;animation:fgIn .5s linear forwards}
+.hero-meta span:nth-child(1){animation-delay:2.9s;color:var(--ink)}
+.hero-meta span:nth-child(2){animation-delay:3s;text-align:right}
+.hero-meta span:nth-child(3){animation-delay:3.1s}
+.hero-meta span:nth-child(4){animation-delay:3.2s;text-align:right}
+
+/* 부트 (기존 유지, 모노톤) */
+.boot{position:absolute;inset:0;z-index:10;background:#070707;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink);
+  animation:fgBootCol .2s steps(1) 1.45s forwards,fgBootOut .6s var(--ease) 1.9s forwards}
+.boot-ring{position:relative;width:min(170px,40%);aspect-ratio:1;margin-bottom:34px}
+.boot-ring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.boot-ring .r1{animation:fgSpin 3.2s linear infinite;transform-origin:50% 50%}
+.boot-ring .r2{animation:fgSpin 8s linear infinite reverse;transform-origin:50% 50%}
+.boot-ring .prog{stroke-dasharray:100;stroke-dashoffset:100;animation:fgDash 1.45s cubic-bezier(.45,0,.2,1) .1s forwards}
+.cnt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--sans);font-weight:700;font-size:clamp(26px,6.4vw,38px);letter-spacing:-.06em;counter-reset:p var(--p);animation:fgCount 1.45s cubic-bezier(.45,0,.2,1) .1s both}
+.cnt::after{content:counter(p) "%"}
+.boot-bar{width:min(360px,72%)}
+.boot-bar .h{display:flex;justify-content:space-between;margin-bottom:10px}
+.boot-bar .h span:last-child{color:rgba(242,241,238,.5)}
+.seg{position:relative;height:2px;background:rgba(255,255,255,.12)}
+.seg::after{content:"";position:absolute;inset:0;background:currentColor;transform-origin:left;transform:scaleX(0);animation:fgBar 1.45s cubic-bezier(.45,0,.2,1) .1s forwards}
+.boot-bar .f{display:flex;justify-content:space-between;margin-top:10px;color:rgba(242,241,238,.4)}
+
+/* ---------- STATEMENT (명대사) ---------- */
+.stmt .stmt-in{padding:0 26px}
+.stmt-top{display:flex;justify-content:space-between;margin-bottom:46px;color:var(--dim)}
+.stmt-top span:first-child{color:var(--ink)}
+.stmt-foot{display:flex;justify-content:space-between;margin-top:46px;color:var(--dim)}
+
+/* ---------- SECTION ---------- */
+.sec{position:relative;padding:28px 26px 84px}
+.sec-head{display:grid;grid-template-columns:64px 1fr auto;align-items:baseline;padding:0 0 14px;color:var(--dim)}
+.sec-head .no{color:var(--acc)}
+.sec-head .lb{color:var(--ink)}
+.sec-title{margin:56px 0 64px}
+.grid2{display:grid;grid-template-columns:30% 1fr;gap:0 24px;padding:26px 0;position:relative}
+.grid2::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--rule);transform-origin:left}
+.grid2>.k{color:var(--dim);padding-top:3px}
+.grid2>.k b{display:block;margin-top:4px;font-family:var(--sans);font-size:14px;letter-spacing:-.03em;color:var(--ink);font-weight:600}
+.grid2 h3{margin:0 0 14px;font-weight:700;font-size:22px;line-height:1.38;letter-spacing:-.05em;color:var(--ink)}
+.grid2 h3.acc{color:var(--acc)}
+.grid2 p+p{margin-top:14px}
+.lead{font-size:18px;line-height:1.7;color:var(--ink);font-weight:500;letter-spacing:-.045em}
+
+/* 리스트 */
+.list>div,.list>li{position:relative;display:grid;grid-template-columns:34px 1fr;gap:0 12px;padding:16px 0}
+.list>div::before,.list>li::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--rule)}
+.list{list-style:none;margin:0;padding:0}
+.list .n{color:var(--dim);padding-top:4px}
+.list .v{color:var(--ink)}
+.list .v small{display:block;font-size:14px;color:var(--txt);margin-top:4px}
+.list h4{margin:0 0 4px;font-weight:700;font-size:16.5px;letter-spacing:-.045em;color:var(--ink);line-height:1.5}
+.list p{font-size:14.5px}
+
+.kw-row{display:flex;flex-wrap:wrap;gap:0 18px;margin:0 0 22px;font-weight:700;font-size:clamp(22px,5.4vw,30px);letter-spacing:-.06em;color:var(--ink);line-height:1.35}
+.kw-row span:nth-child(even){color:var(--dim);font-weight:300}
+
+.ep-t{margin:0 0 18px}
+.aside{margin-top:18px;font-size:13.5px;color:var(--dim)}
+
+/* 모델 */
+.mdl{position:relative;padding:22px 0}
+.mdl::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--rule)}
+.mdl-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}
+.mdl-h .n{font-family:var(--disp);font-weight:700;font-size:clamp(16px,4vw,22px);letter-spacing:.02em;text-transform:uppercase;color:var(--ink);line-height:1.3}
+.mdl-h .g{flex-shrink:0;color:var(--dim)}
+.mdl-h .g.best{color:var(--acc)}
+.mdl-h .g.good{color:var(--ink)}
+.mdl .bar{position:relative;height:1px;margin:0 0 12px;background:rgba(242,241,238,.1)}
+.mdl .bar i{position:absolute;left:0;top:-.5px;height:2px;background:var(--ink);transform-origin:left}
+.mdl .bar.b5 i{width:100%;background:var(--acc)}.mdl .bar.b4 i{width:76%}.mdl .bar.b3 i{width:52%;background:rgba(242,241,238,.5)}
+.mdl p{font-size:14.5px}
+
+/* 커맨드 */
+.cmd{position:relative;display:grid;grid-template-columns:30% 1fr;gap:0 24px;padding:22px 0}
+.cmd::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--rule)}
+.cmd .c{font-weight:800;font-size:28px;letter-spacing:-.07em;color:var(--ink);line-height:1.15}
+.cmd .c i{font-style:normal;color:var(--acc)}
+.cmd p{font-size:14.5px}
+.cmd code{font-family:var(--mono);font-size:12px;color:var(--ink);white-space:nowrap}
+
+/* 폼 */
+.form>div{position:relative;display:grid;grid-template-columns:42% 1fr;gap:0 16px;padding:12px 0}
+.form>div::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--rule)}
+.form b{font-weight:600}
+.form span{color:var(--dim);font-size:13.5px}
+
+.foot{padding:40px 26px 46px;display:flex;justify-content:space-between;gap:12px;color:var(--dim);border-top:1px solid var(--rule)}
+.foot span:first-child{color:var(--ink)}
+
+/* ---------- 전환 ---------- */
+.switch{position:relative;padding:90px 26px 80px;display:flex;flex-direction:column;align-items:center;color:var(--ink);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.switch .boot-ring{width:120px;margin-bottom:28px}
+.switch .cnt{font-size:24px}
+.switch .boot-bar{width:min(340px,88%)}
+
+/* ---------- WORLD ---------- */
+.wtitle{padding:70px 26px 60px}
+.wtitle .sub{display:flex;justify-content:space-between;margin-top:40px;color:var(--dim)}
+.wtitle .sub span:first-child{color:var(--ink)}
+.whero{position:relative;overflow:hidden;margin:0 26px}
+.whero .img{overflow:hidden}
+.whero img{width:100%;height:440px;object-fit:cover;display:block;filter:grayscale(.2)}
+.whero-cap{display:flex;justify-content:space-between;padding:12px 0 0;color:var(--dim)}
+.whero-cap em{font-style:normal;color:var(--acc)}
+.whero-cap i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acc);margin-right:8px;vertical-align:1px;animation:fgBlink 1.2s steps(1) infinite}
+.wstory{padding:54px 26px 30px}
+.wstory .tt{margin-bottom:40px}
+
+.wdoc{position:relative;margin-top:18px;max-width:420px;font-size:12.5px;line-height:1.8;color:var(--dim)}
+.wdoc b{display:block;margin-bottom:4px;font-size:13px;font-weight:600;color:var(--ink)}
+.wlink{padding:30px 26px 80px;text-align:center}
+.wlink p{margin-top:16px}
+.wlink a{display:inline-flex;gap:18px;justify-content:space-between;align-items:center;padding:12px 24px;border:1px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;letter-spacing:-.03em;transition:background .35s var(--ease),color .35s}
+.wlink a span:last-child{font-weight:300;transition:transform .45s var(--ease)}
+.wlink a:hover{background:var(--ink);color:var(--bg)}
+.wlink a:hover span:last-child{transform:translateX(-12px)}
+.wlink p{margin-top:14px;font-size:13px;color:var(--dim)}
+
+.chain{display:grid;grid-template-columns:repeat(3,1fr);gap:0 12px;margin:0 0 20px}
+.chain div{position:relative;padding-top:14px}
+.chain div::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--rule)}
+.chain div::after{content:"";position:absolute;top:0;left:0;width:100%;height:1px;background:var(--ink);transform-origin:left}
+.chain .mono{display:block;color:var(--dim)}
+.chain b{display:block;font-weight:700;font-size:clamp(17px,4.4vw,24px);letter-spacing:-.06em;line-height:1.35}
+
+/* 링 */
+.rings{width:min(300px,84%);aspect-ratio:1;margin:20px auto 30px}
+.rings svg{width:100%;height:100%;overflow:visible;display:block}
+.rings .rot{transform-origin:50% 50%;animation:fgSpin 60s linear infinite}
+.rings .rot2{transform-origin:50% 50%;animation:fgSpin 40s linear infinite reverse}
+.rings .sw{transform-origin:50% 50%;animation:fgSpin 7s linear infinite}
+.rings text{font-family:'DM Mono',monospace;font-size:5.6px;letter-spacing:.6px}
+
+.zone{position:relative;display:grid;grid-template-columns:30% 1fr;gap:0 24px;padding:24px 0}
+.zone::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--rule)}
+.zone .zl{font-family:var(--disp);font-weight:900;font-size:58px;line-height:.85;letter-spacing:0;color:var(--ink)}
+.zone .zl small{display:block;margin-top:14px;font-family:var(--mono);font-size:10.5px;font-weight:400;letter-spacing:.04em;color:var(--dim)}
+.zone.d .zl{color:var(--dim)}
+.zone p{font-size:14.5px}
+
+.cache{margin-top:22px;padding:18px 0 0;border-top:1px solid rgba(var(--acc-rgb),.5)}
+.cache .mono{color:var(--acc);display:block;margin-bottom:8px}
+
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:0 12px;margin:4px 0 24px;position:relative}
+.flow div{position:relative;padding-top:16px}
+.flow div::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--rule)}
+.flow div::after{content:"";position:absolute;top:-3px;left:0;width:7px;height:7px;border-radius:50%;background:var(--ink)}
+.flow div:last-child::after{background:var(--acc)}
+.flow .mono{display:block;color:var(--dim)}
+.flow b{font-weight:700;font-size:16px;letter-spacing:-.05em}
+
+.fac{position:relative;padding:24px 0}
+.fac::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--rule)}
+.fac .fh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+.fac .fh b{font-family:var(--disp);font-weight:800;font-size:clamp(28px,7vw,44px);letter-spacing:.01em;line-height:1.1}
+.fac .fh .fk{font-size:14px;font-weight:600;color:var(--txt)}
+.fac .fh .mono{color:var(--dim)}
+.fac p{font-size:14.5px}
+
+/* ---------- 스크롤 연동 ---------- */
+@supports (animation-timeline: view()){
+  /* 진행바 */
+  .pbar{display:block;position:sticky;top:0;z-index:60;height:2px;margin-bottom:-2px;background:var(--ink);transform-origin:left;animation:fgBar linear both;animation-timeline:scroll(nearest)}
+  /* 섹션 타이틀 글리치 버스트 */
+  .sv .gx::before{animation:fgGxA linear both;animation-timeline:view();animation-range:entry 30% cover 55%}
+  .sv .gx::after{animation:fgGxB linear both;animation-timeline:view();animation-range:entry 30% cover 55%}
+
+  /* 행 슬라이드 인 */
+  .list>div,.list>li,.mdl,.cmd,.form>div,.zone,.fac,.grid2>.k,.chain div,.flow div{animation:fgSlideIn both;animation-timing-function:cubic-bezier(.22,1,.36,1);animation-timeline:view();animation-range:entry 0% cover 32%}
+  .ep-h{animation:fgWipe linear both;animation-timeline:view();animation-range:entry 20% entry 75%}
+  .kr-sub{animation:fgSlideIn both;animation-timing-function:cubic-bezier(.22,1,.36,1);animation-timeline:view();animation-range:entry 10% entry 70%}
+  /* 히어로 이탈 패럴랙스 */
+  .hero-txt{animation:fgHeroOut linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
+  .hero-frame img{animation:fgImgIn 1.4s var(--ease) 2.05s both,fgImgOut linear both;animation-timeline:auto,view();animation-range:normal,exit 0% exit 100%}
+  /* 밴드 */
+  /* 고정 씬 */
+  .scene.stmt{height:230vh;view-timeline-name:--st}
+  .scene.wg{height:210vh;view-timeline-name:--wg}
+  .scene>.pin{position:sticky;top:0;height:100vh;min-height:0}
+  .stmt .wd{color:rgba(242,241,238,.12);animation:fgWd linear both;animation-timeline:--st}
+  .stmt .wd:nth-of-type(1){animation-range:contain 0% contain 10%}
+  .stmt .m:nth-child(2) .wd{animation-range:contain 10% contain 22%}
+  .stmt .m:nth-child(3) .wd:nth-of-type(1){animation-range:contain 24% contain 34%}
+  .stmt .m:nth-child(3) .wd:nth-of-type(2){animation-range:contain 32% contain 40%}
+  .stmt .m:nth-child(4) .wd:nth-of-type(1){animation-range:contain 40% contain 48%}
+  .stmt .m:nth-child(4) .wd:nth-of-type(2){animation-range:contain 46% contain 58%}
+  .stmt .m:nth-child(1){animation:fgDriftL2 linear both;animation-timeline:--st;animation-range:contain 0% contain 100%}
+  .stmt .m:nth-child(2){animation:fgDriftR2 linear both;animation-timeline:--st;animation-range:contain 0% contain 100%}
+  .stmt .m:nth-child(3){animation:fgDriftL2 linear both;animation-timeline:--st;animation-range:contain 0% contain 100%}
+  .stmt .m:nth-child(4){animation:fgDriftR2 linear both;animation-timeline:--st;animation-range:contain 0% contain 100%}
+  .stmt .gx::before{animation:fgGxA linear both;animation-timeline:--st;animation-range:contain 55% contain 85%}
+  .stmt .gx::after{animation:fgGxB linear both;animation-timeline:--st;animation-range:contain 55% contain 85%}
+  .stmt .stmt-foot{animation:fgFadeIn linear both;animation-timeline:--st;animation-range:contain 60% contain 75%}
+  .wg .ttl{animation:fgWgT linear both;animation-timeline:--wg;animation-range:contain 0% contain 70%}
+  .wg .kick,.wg .enter,.wg .wdoc{animation:fgFadeIn linear both;animation-timeline:--wg;animation-range:contain 30% contain 55%}
+  .wg .ttl .gx::before{animation:fgGxA linear both;animation-timeline:--wg;animation-range:contain 20% contain 90%}
+  .wg .ttl .gx::after{animation:fgGxB linear both;animation-timeline:--wg;animation-range:contain 20% contain 90%}
+  .wg .floor{animation:fgFloor 3.2s linear infinite,fgFloorIn linear both;animation-timeline:auto,--wg;animation-range:normal,contain 0% contain 50%}
+  .sv .m>span{animation:fgUpT linear both;animation-timeline:view();animation-range:entry 10% entry 70%}
+  .sv .m:nth-child(2)>span{animation-range:entry 18% entry 78%}
+  .sv .m:nth-child(3)>span{animation-range:entry 26% entry 86%}
+  .sv .m:nth-child(4)>span{animation-range:entry 34% entry 94%}
+  .ty>.t{clip-path:inset(0 100% 0 0);animation:fgType linear both;animation-timing-function:steps(14);animation-timeline:view();animation-range:entry 40% entry 90%}
+  .ty::after{animation:fgCurS linear both;animation-timing-function:steps(14);animation-timeline:view();animation-range:entry 40% entry 90%}
+  .rd{animation:fgRd linear both;animation-timeline:view();animation-range:entry 60% cover 40%}
+  .wv{animation:fgWv linear both;animation-timeline:view()}
+  /* 랜덤 순서 */
+  .wv.r0{animation-range:cover 9.0% cover 25.0%}
+  .wv.r1{animation-range:cover 10.6% cover 26.6%}
+  .wv.r2{animation-range:cover 12.2% cover 28.2%}
+  .wv.r3{animation-range:cover 13.8% cover 29.8%}
+  .wv.r4{animation-range:cover 15.4% cover 31.4%}
+  .wv.r5{animation-range:cover 17.0% cover 33.0%}
+  .wv.r6{animation-range:cover 18.6% cover 34.6%}
+  .wv.r7{animation-range:cover 20.2% cover 36.2%}
+  .holo{animation:fgHolo linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+  .grid2::before,.list>div::before,.list>li::before,.mdl::before,.cmd::before,.form>div::before,.zone::before,.fac::before,.rule,.chain div::after{animation:fgRuleT linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+  .chain div:nth-child(2)::after{animation-range:entry 20% entry 80%}
+  .chain div:nth-child(3)::after{animation-range:entry 40% entry 100%}
+  .mdl .bar i{animation:fgRuleT linear both;animation-timeline:view();animation-range:entry 30% cover 40%}
+  .rv{animation:fgRise linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+  .whero img{animation:fgScale linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+  .switch .prog{animation:fgDash linear both;animation-timeline:view();animation-range:entry 20% cover 50%}
+  .switch .prog{stroke-dashoffset:100}
+  .switch .cnt{animation:fgCount linear both;animation-timeline:view();animation-range:entry 20% cover 50%}
+  .switch .seg::after{animation:fgBar linear both;animation-timeline:view();animation-range:entry 20% cover 50%}
+  .switch{animation:fgSwCol linear both;animation-timeline:view();animation-range:entry 20% cover 52%}
+}
+.switch .prog{stroke-dashoffset:0}
+.switch .seg::after{transform:none}
+
+/* ---------- KEYFRAMES ---------- */
+@keyframes fgWv{from{opacity:0;filter:blur(5px);transform:translateY(6px)}to{opacity:1;filter:none;transform:none}}
+@keyframes fgHolo{from{opacity:0;filter:blur(14px) brightness(1.4);transform:translateY(60px) scale(.965)}to{opacity:1;filter:none;transform:none}}
+@keyframes fgSlideIn{0%{opacity:0;transform:translate3d(28px,0,0);filter:blur(6px)}60%{filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
+@keyframes fgWipe{from{clip-path:inset(0 100% 0 0);transform:translateX(-12px)}to{clip-path:inset(0 0 0 0);transform:none}}
+@keyframes fgGxA{0%,30%{opacity:0;transform:none;clip-path:inset(0)}31%{opacity:.95;transform:translate(-7px,0);clip-path:inset(12% 0 58% 0)}34%{opacity:.95;transform:translate(5px,0);clip-path:inset(60% 0 14% 0)}37%{opacity:.9;transform:translate(-3px,0);clip-path:inset(34% 0 40% 0)}40%,68%{opacity:0}69%{opacity:.9;transform:translate(6px,0);clip-path:inset(70% 0 6% 0)}72%,100%{opacity:0}}
+@keyframes fgGxB{0%,31%{opacity:0;transform:none;clip-path:inset(0)}32%{opacity:.95;transform:translate(7px,0);clip-path:inset(48% 0 26% 0)}35%{opacity:.95;transform:translate(-6px,0);clip-path:inset(6% 0 70% 0)}38%{opacity:.9;transform:translate(3px,0);clip-path:inset(22% 0 52% 0)}41%,69%{opacity:0}70%{opacity:.9;transform:translate(-5px,0);clip-path:inset(18% 0 60% 0)}73%,100%{opacity:0}}
+@keyframes fgGtA{0%,88%,100%{opacity:0;transform:none}89%{opacity:.95;transform:translate(-6px,0);clip-path:inset(15% 0 55% 0)}91%{opacity:.95;transform:translate(5px,0);clip-path:inset(58% 0 18% 0)}93%{opacity:0}}
+@keyframes fgGtB{0%,88%,100%{opacity:0;transform:none}90%{opacity:.95;transform:translate(6px,0);clip-path:inset(40% 0 35% 0)}92%{opacity:.95;transform:translate(-4px,0);clip-path:inset(5% 0 72% 0)}94%{opacity:0}}
+@keyframes fgDriftL{from{transform:translateX(-4%)}to{transform:translateX(3%)}}
+@keyframes fgDriftR{from{transform:translateX(5%)}to{transform:translateX(-4%)}}
+@keyframes fgDriftL2{from{transform:translateX(-10%)}to{transform:translateX(4%)}}
+@keyframes fgDriftR2{from{transform:translateX(12%)}to{transform:translateX(-3%)}}
+@keyframes fgHeroOut{from{transform:none;opacity:1}to{transform:translateY(-38%);opacity:0}}
+@keyframes fgImgOut{from{transform:none;filter:none}to{transform:scale(1.14);filter:brightness(.35) grayscale(1)}}
+@keyframes fgMarq{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@keyframes fgNeonA{0%,100%{opacity:1}71%{opacity:.25;text-shadow:none}72%{opacity:1}74%{opacity:.4;text-shadow:none}75%{opacity:1}}
+@keyframes fgNeonB{0%,100%{opacity:1}40%{opacity:.15;text-shadow:none}43%{opacity:1}}
+@keyframes fgWd{from{color:rgba(242,241,238,.12)}to{color:var(--ink)}}
+@keyframes fgFadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes fgFloor{from{background-position:0 0}to{background-position:0 56px}}
+@keyframes fgFloorIn{from{opacity:0;transform:perspective(700px) rotateX(84deg)}to{opacity:1;transform:perspective(700px) rotateX(68deg)}}
+@keyframes fgWgT{0%{transform:scale(.62);letter-spacing:.4em;opacity:0;filter:blur(8px)}35%{opacity:1;filter:none}100%{transform:scale(1);letter-spacing:.03em;opacity:1}}
+
+@keyframes fgUpT{from{transform:translateY(108%)}to{transform:none}}
+@keyframes fgType{to{clip-path:inset(0 0 0 0)}}
+@keyframes fgCurS{0%{left:0;opacity:1}90%{opacity:1}100%{left:100%;opacity:0}}
+@keyframes fgRd{from{background-size:0% 100%;color:inherit}to{background-size:100% 100%;color:var(--bg)}}
+@keyframes fgLine{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes fgRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fgRuleT{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes fgClip{from{clip-path:inset(30% 0 30% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes fgScale{from{transform:scale(1.18)}to{transform:scale(1)}}
+@keyframes fgImgIn{from{clip-path:inset(100% 0 0 0);transform:scale(1.12)}to{clip-path:inset(0 0 0 0);transform:none}}
+@keyframes fgIn{to{opacity:1}}
+@keyframes fgPulse{50%{opacity:.3}}
+@keyframes fgBlink{50%{opacity:0}}
+@keyframes fgSpin{to{transform:rotate(360deg)}}
+@keyframes fgCount{from{--p:0}to{--p:100}}
+@keyframes fgDash{to{stroke-dashoffset:0}}
+@keyframes fgBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes fgBootCol{to{color:var(--acc)}}
+@keyframes fgSwCol{0%,92%{color:var(--ink)}100%{color:var(--acc)}}
+@keyframes fgBootOut{0%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 100% 0);visibility:hidden}}
+
+@media (max-width:520px){
+  .sec,.stmt,.wtitle,.wstory{padding-left:20px;padding-right:20px}
+  .whero{margin:0 20px}.wlink{padding-left:20px;padding-right:20px}
+  .hero-txt{left:20px;right:20px}.hero-top{left:20px;right:20px}
+  .grid2,.cmd,.zone{grid-template-columns:1fr}
+  .grid2>.k{margin-bottom:10px}
+  .zone .zl{font-size:48px;margin-bottom:10px}
+  .zone .zl small{display:inline;margin-left:12px}
+  .form>div{grid-template-columns:1fr}
+  .tt .i3{padding-left:30%}.tt .i2{padding-left:22%}
+}
+@media (prefers-reduced-motion:reduce){
+  .fg *,.fg *::before,.fg *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important}
+}
+</style>
+
+<div class="fg">
+<div class="pbar"></div>
+
+<!-- ════════ PART 01 · CHARACTER ════════ -->
+
+<div class="hero">
+  <div class="hero-frame"><img src="https://i.postimg.cc/PrGg5GKG/head.jpg" alt="CESTUS"></div>
+  <div class="hero-shade"></div>
+  <div class="hero-top mono"><span><span class="dot"></span>CHR — 01</span><span>FATAL GRID</span><span>G.Y. 104</span></div>
+  <div class="hero-txt">
+    <h1 class="tt en t-hero"><span class="m"><span class="ca gx gt" data-t="CESTUS">Cestus</span></span><span class="m i2"><span class="sf gx" data-t="Glitcher Hunter">Glitcher Hunter</span></span></h1>
+    <div class="hero-meta mono"><span>세스터스 — 프리랜서 글리처 헌터</span><span>SPECS-NET REG.</span><span>GRID-B 15 / NOVA ST.</span><span>FILE 01 / 02</span></div>
+  </div>
+  <div class="boot">
+    <div class="boot-ring">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="49" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width=".4"/>
+        <g class="r1"><circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="40 18 6 14"/></g>
+        <g class="r2"><circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width=".5" stroke-dasharray="1.5 2.5"/></g>
+        <circle class="prog" cx="50" cy="50" r="32" fill="none" stroke="currentColor" stroke-width="1.6" pathLength="100" transform="rotate(-90 50 50)"/>
+      </svg>
+      <div class="cnt"></div>
+    </div>
+    <div class="boot-bar mono">
+      <div class="h"><span>LOADING</span><span>CESTUS.CHR</span></div>
+      <div class="seg"></div>
+      <div class="f"><span>파일 복호화 중</span><span>G.Y. 104</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- STATEMENT : 고정 씬 -->
+<div class="band" aria-hidden="true"><div class="tr"><span><b>GLITCHER HUNTER</b><i>/</i>VINTAGE MIX<i>/</i><b>SPECS-NET</b><i>/</i>GRID-B 15<i>/</i><b>NOVA STREET</b><i>/</i>CORE DELIVERY<i>/</i></span><span><b>GLITCHER HUNTER</b><i>/</i>VINTAGE MIX<i>/</i><b>SPECS-NET</b><i>/</i>GRID-B 15<i>/</i><b>NOVA STREET</b><i>/</i>CORE DELIVERY<i>/</i></span></div></div>
+<div class="scene stmt">
+  <div class="pin">
+    <div class="stmt-in">
+      <div class="stmt-top mono"><span>VOICE LOG</span><span>명대사</span></div>
+      <blockquote class="tt t-l mz">
+        <span class="m"><span class="gx" data-t="인간답게"><span class="wd">인간답게</span></span></span>
+        <span class="m i2"><span class="gx" data-t="살아야지."><span class="wd">살아야지.</span></span></span>
+        <span class="m"><span class="lt gx" data-t="하드웨어가 좀"><span class="wd">하드웨어가</span><span class="wd">좀</span></span></span>
+        <span class="m i1"><span class="lt gx" data-t="안 따라주지만."><span class="wd">안</span><span class="wd">따라주지만.</span></span></span>
+      </blockquote>
+      <div class="stmt-foot mono"><span>— CESTUS</span><span>HW COMPATIBILITY : PARTIAL</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 01 PROFILE -->
+<section class="sec">
+  <hr class="rule">
+  <div class="sec-head mono"><span class="no">(01)</span><span class="lb ty"><span class="t">PROFILE</span></span><span>프로필</span></div>
+  <h2 class="tt en t-en sec-title sv"><span class="m"><span class="gx" data-t="Profile">Profile</span></span><span class="m i2"><span class="sf gx" data-t="the hunter">the hunter</span></span><span class="kr-sub">프로필</span></h2>
+
+  <div class="grid2">
+    <div class="k mono">IDENTITY<b>신상</b></div>
+    <div class="list">
+      <div><span class="n mono">직업</span><span class="v">글리처 헌터 (SPECS-NET 등록 프리랜서)</span></div>
+      <div><span class="n mono">거주</span><span class="v">그리드-B 15구역, Nova Street</span></div>
+      <div><span class="n mono">출신</span><span class="v">Grid-C.<small>어떤 경유로 Grid-B로 올라올 수 있었는지는 잘 말해주지 않는다.</small></span></div>
+      <div><span class="n mono">생활</span><span class="v">브로커에게 의뢰를 받고 보수로 생활.<small>주로 글리처 배터리 납품. 의뢰가 없는 날엔 동네 배회.</small></span></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="k mono">APPEARANCE<b>외형</b></div>
+    <div>
+      <p class="lead"><span class="ln"><span class="wv r0">188센티미터,</span> <span class="wv r3">마른</span> <span class="wv r3">근육질.</span></span><span class="ln"><span class="wv r6">어두운</span> <span class="wv r5">갈색</span> <span class="wv r0">머리에</span> <span class="wv r2">날카로운</span> <span class="wv r0">눈매.</span></span></p>
+      <p class="mt14"><span class="ln"><span class="wv r2">양팔은</span> <span class="wv r1">군용</span> <span class="wv r2">의수,</span> <span class="wv r1">두</span> <span class="wv r1">눈은</span> <span class="wv r5">붉은</span> <span class="wv r5">기계</span> <span class="wv r0">눈,</span> <span class="wv r3">뇌</span> <span class="wv r4">일부는</span> <span class="wv r6">회로.</span> <span class="wv r5">나머지는</span> <span class="wv r2">순정</span> <span class="wv r4">인간.</span></span><span class="ln"><span class="wv r6">팔에는</span> <span class="wv r0">구형과</span> <span class="wv r7">신형</span> <span class="wv r7">파츠가</span> <span class="wv r3">뒤섞여</span> <span class="wv r4">있는데,</span> <span class="wv r2">본인은</span> <span class="wv r0">그걸</span> <b><span class="wv r1">"빈티지</span> <span class="wv r0">믹스"</span></b><span class="wv r1">라고</span> <span class="wv r2">부른다.</span></span><span class="ln"><span class="wv r4">공장</span> <span class="wv r6">출고</span> <span class="wv r5">상태인</span> <span class="wv r1">부분을</span> <span class="wv r5">세는</span> <span class="wv r3">게</span> <span class="wv r1">빠를지,</span> <span class="wv r0">교체된</span> <span class="wv r7">부분을</span> <span class="wv r7">세는</span> <span class="wv r2">게</span> <span class="wv r3">빠를지는</span> <span class="wv r2">미묘한</span> <span class="wv r2">문제다.</span></span></p>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="k mono">PERSONALITY<b>성격</b></div>
+    <div>
+      <div class="kw-row rv"><span>시니컬</span><span>/</span><span>농담</span><span>/</span><span>비효율 추구</span><span>/</span><span>건조한 능청</span></div>
+      <div class="list">
+        <div><span class="n mono">01</span><div><h4>붙임성은 의외로 좋은 타입.</h4><p><span class="ln"><span class="wv r2">처음</span> <span class="wv r0">보는</span> <span class="wv r6">사람과도</span> <span class="wv r0">십</span> <span class="wv r2">분이면</span> <span class="wv r7">아는</span> <span class="wv r2">사이처럼</span> <span class="wv r3">떠들</span> <span class="wv r7">수</span> <span class="wv r1">있다.</span> <span class="wv r0">말을</span> <span class="wv r2">잘</span> <span class="wv r1">걸고,</span> <span class="wv r0">잘</span> <span class="wv r2">받아주고.</span></span><span class="ln"><span class="wv r3">이상할</span> <span class="wv r1">정도로</span> <span class="wv r1">붙임성이</span> <span class="wv r7">좋은데,</span> <span class="wv r6">말투가</span> <span class="wv r7">묘하게</span> <span class="wv r3">건조하고</span> <span class="wv r6">표정도</span> <span class="wv r4">평온하다.</span> <span class="wv r0">진지한</span> <span class="wv r0">얼굴로</span> <span class="wv r7">개소리하는</span> <span class="wv r0">남자.</span></span></p></div></div>
+        <div><span class="n mono">02</span><div><h4>최선을 다해 돈을 이상하게 쓰는 타입.</h4><p><span class="ln"><span class="wv r0">작동</span> <span class="wv r4">안</span> <span class="wv r0">하는</span> <span class="wv r3">고물을</span> <span class="wv r7">부르는</span> <span class="wv r7">값보다</span> <span class="wv r1">비싸게</span> <span class="wv r1">사고,</span> <span class="wv r3">만족스러워한다.</span></span><span class="ln"><span class="wv r3">이유를</span> <span class="wv r1">물으면</span> <span class="wv r4">농담</span> <span class="wv r1">같은</span> <span class="wv r2">대답이</span> <span class="wv r1">돌아오는데,</span> <span class="wv r0">솔직히</span> <span class="wv r6">이해는</span> <span class="wv r3">안</span> <span class="wv r2">될지도.</span></span></p></div></div>
+        <div><span class="n mono">03</span><div><h4>십 분 만에 친해졌는데, 정작 아는 게 없는 타입.</h4><p><span class="ln"><span class="wv r6">한참</span> <span class="wv r5">떠들고</span> <span class="wv r2">헤어진</span> <span class="wv r3">뒤에야</span> <span class="wv r1">깨닫는다.</span> <span class="wv r2">저</span> <span class="wv r3">남자에</span> <span class="wv r3">대해</span> <span class="wv r3">알아낸</span> <span class="wv r1">게</span> <span class="wv r3">하나도</span> <span class="wv r0">없다는</span> <span class="wv r6">걸.</span></span><span class="ln"><span class="wv r3">질문은</span> <span class="wv r3">잘</span> <span class="wv r7">받아주는데,</span> <span class="wv r3">대답을</span> <span class="wv r7">제대로</span> <span class="wv r0">한다는</span> <span class="wv r1">보장은</span> <span class="wv r4">없다.</span></span></p></div></div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<div class="foot mono"><span>FATAL GRID, CHARACTER FILE. CESTUS</span><span>© GRID YEAR 104 · PSIONICS SYSTEMS CORP.</span></div>
+
+<!-- ════════ PART 02 · WORLD ════════ -->
+<div class="band rev" aria-hidden="true"><div class="tr"><span>SURVIVAL<i>/</i><b>IS A SUBSCRIPTION</b><i>/</i>PAYMENT PENDING<i>/</i><b>FATAL GRID</b><i>/</i>G.Y. 104<i>/</i></span><span>SURVIVAL<i>/</i><b>IS A SUBSCRIPTION</b><i>/</i>PAYMENT PENDING<i>/</i><b>FATAL GRID</b><i>/</i>G.Y. 104<i>/</i></span></div></div>
+
+<div class="switch">
+  <div class="boot-ring">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="49" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width=".4"/>
+      <g class="r1"><circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="40 18 6 14"/></g>
+      <g class="r2"><circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width=".5" stroke-dasharray="1.5 2.5"/></g>
+      <circle class="prog" cx="50" cy="50" r="32" fill="none" stroke="currentColor" stroke-width="1.6" pathLength="100" stroke-dasharray="100" transform="rotate(-90 50 50)"/>
+    </svg>
+    <div class="cnt"></div>
+  </div>
+  <div class="boot-bar mono">
+    <div class="h"><span>LOADING</span><span>FATAL_GRID.WLD</span></div>
+    <div class="seg"></div>
+    <div class="f"><span>세계관 파일 열람</span><span>G.Y. 104</span></div>
+  </div>
+</div>
+
+<div class="whero holo">
+  <div class="img"><img src="https://i.postimg.cc/5NbMmdzH/back.png" alt="FATAL GRID"></div>
+  <div class="whero-cap mono"><span><i></i>PAYMENT STATUS : <em>PENDING</em></span><span>PROLOGUE</span></div>
+</div>
+
+<div class="wstory">
+  <h3 class="tt en t-en sv"><span class="m"><span class="gx" data-t="Survival">Survival</span></span><span class="m i2"><span class="sf gx" data-t="by subscription.">by subscription.</span></span><span class="kr-sub">생존이 <span class="rd">구독제</span>인 세상.</span></h3>
+  <p class="lead"><span class="ln"><span class="wv r1">소행성</span> <span class="wv r6">충돌,</span> <span class="wv r3">그리고</span> <span class="wv r1">대멸종.</span></span></p>
+  <p class="mt14"><span class="ln"><span class="wv r0">세계의</span> <span class="wv r7">그나마</span> <span class="wv r0">멀쩡한</span> <span class="wv r6">부분</span> <span class="wv r3">중</span> <span class="wv r6">일부는</span> <span class="wv r7">초거대기업,</span> <span class="wv r4">Psionics</span> <span class="wv r1">Systems</span> <span class="wv r2">Corporation이</span> <span class="wv r5">샀다.</span></span><span class="ln"><span class="wv r0">모든</span> <span class="wv r2">것이</span> <b><span class="wv r7">월정액</span></b><span class="wv r0">.</span> <span class="wv r2">구독료를</span> <span class="wv r4">연체하면</span> <span class="wv r6">어떻게</span> <span class="wv r0">되냐고?</span> <span class="wv r4">죽지는</span> <span class="wv r5">않는다.</span></span><span class="ln"><span class="wv r7">다만</span> <span class="wv r0">이</span> <span class="wv r2">세상이</span> <span class="wv r2">원래</span> <span class="wv r2">얼마나</span> <b><span class="wv r7">별로인</span> <span class="wv r1">곳</span></b><span class="wv r4">인지</span> <span class="wv r0">더</span> <span class="wv r4">잘</span> <span class="wv r0">알게</span> <span class="wv r1">될</span> <span class="wv r7">뿐.</span></span></p>
+</div>
+
+
+
+<!-- QUICK BRIEF -->
+<section class="sec">
+  <hr class="rule">
+  <div class="sec-head mono"><span class="no">(W.0)</span><span class="lb ty"><span class="t">QUICK BRIEF</span></span><span>한줄요약</span></div>
+  <h2 class="tt en t-en sec-title sv"><span class="m"><span class="gx" data-t="Brief">Brief</span></span><span class="m i2"><span class="sf gx" data-t="in one line">in one line</span></span><span class="kr-sub">한줄요약</span></h2>
+  <div class="chain">
+    <div><span class="mono">01</span><b>운석충돌</b></div>
+    <div><span class="mono">02</span><b>세상망함</b></div>
+    <div><span class="mono">03</span><b>기업독점도시</b></div>
+  </div>
+  <div class="grid2">
+    <div class="k mono">CITY<b>그리드</b></div>
+    <div><h3>도시는 그리드라 칭합니다.</h3><p><span class="ln"><b><span class="wv r5">A,</span> <span class="wv r1">B,</span> <span class="wv r3">C,</span> <span class="wv r7">D</span></b> <span class="wv r1">네</span> <span class="wv r5">구역으로</span> <span class="wv r3">나뉘어</span> <span class="wv r1">있고</span> <b><span class="wv r4">그리드-A가</span> <span class="wv r1">최상류</span> <span class="wv r5">거주층</span></b><span class="wv r5">,</span></span><span class="ln"><span class="wv r7">아래로</span> <span class="wv r7">내려갈수록</span> <span class="wv r6">환경이</span> <span class="wv r3">열악해집니다.</span></span></p></div>
+  </div>
+  <div class="grid2">
+    <div class="k mono">CHIP<b>뉴럴 칩</b></div>
+    <div><p><span class="ln"><span class="wv r3">사람들은</span> <span class="wv r2">전부</span> <span class="wv r5">머리에</span> <b><span class="wv r2">칩</span></b><span class="wv r1">을</span> <span class="wv r5">하나씩</span> <span class="wv r2">박고</span> <span class="wv r6">살아갑니다.</span></span><span class="ln"><span class="wv r4">이</span> <span class="wv r3">칩이</span> <span class="wv r3">감각을</span> <span class="wv r3">필터링해</span> <span class="wv r1">주고</span> <span class="wv r5">질병도</span> <span class="wv r2">막아주는</span> <span class="wv r2">등</span> <span class="wv r3">여러</span> <span class="wv r0">기능을</span> <span class="wv r5">해서</span> <span class="wv r2">제법</span> <span class="wv r3">중요해요.</span></span><span class="ln"><span class="wv r0">기능들을</span> <span class="wv r4">쓰려면</span> <b><span class="wv r7">구독</span></b><span class="wv r2">을</span> <span class="wv r3">해야</span> <span class="wv r1">되고요.</span></span></p></div>
+  </div>
+  <div class="grid2">
+    <div class="k mono acc">ERROR<b>오류</b></div>
+    <div>
+      <h3 class="acc">근데 이 칩이 오류나면? 좀비됩니다.</h3>
+      <div class="list">
+        <div><span class="n mono">01</span><span class="v">글리처<small>이 세계관의 좀비. 가슴에 코어라는 고효율 배터리가 형성되어 있습니다.</small></span></div>
+        <div><span class="n mono">02</span><span class="v">글리처 헌터<small>위의 코어를 떼어서 파는 사람들.</small></span></div>
+        <div><span class="n mono">03</span><span class="v">스펙스<small>브로커 네트워크. 그리드 간 이동 중개, 부품 밀거래 등등이 오갑니다.</small></span></div>
+        <div><span class="n mono">04</span><span class="v">펄스<small>기업이 운용하는 무장 단체. 경비를 도맡기도 합니다.</small></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="skip">
+  <span class="mono">// READ ME</span>
+  <p>여기서부터는 자세한 정보입니다.<br>나지금머리아프다 싶으면 바로 맨 밑으로 내리셔도 됩니다.</p>
+  <span class="arr" aria-hidden="true">↓</span><br>
+  <button type="button" class="skip-btn" data-skip="#fg-play">SKIP <i>▸▸</i></button>
+</div>
+
+<!-- GRID -->
+<section class="sec">
+  <hr class="rule">
+  <div class="sec-head mono"><span class="no">(W.1)</span><span class="lb ty"><span class="t">SUBSCRIBER ZONING</span></span><span>그리드</span></div>
+  <h2 class="tt en t-en sec-title sv"><span class="m"><span class="gx" data-t="The Grid">The Grid</span></span><span class="m i2"><span class="sf gx" data-t="four layers">four layers</span></span><span class="kr-sub">그리드</span></h2>
+  <p class="lead"><span class="ln"><span class="wv r4">인류</span> <span class="wv r2">최후의</span> <span class="wv r0">거점,</span> <span class="wv r4">그리드.</span></span><span class="ln"><span class="wv r0">도시는</span> <span class="wv r2">안쪽부터</span> <span class="wv r6">네</span> <span class="wv r1">겹.</span></span><span class="ln"><span class="wv r3">안으로</span> <span class="wv r1">갈수록</span> <span class="wv r6">공기가</span> <span class="wv r5">깨끗해지고,</span> <span class="wv r3">밖으로</span> <span class="wv r2">갈수록</span> <span class="wv r3">행정과</span> <span class="wv r1">멀어진다.</span></span></p>
+  <div class="rings holo" aria-hidden="true">
+    <svg viewBox="0 0 200 200">
+      <g class="sw"><path d="M100 100 L100 4 A96 96 0 0 1 168 32 Z" fill="#f2f1ee" fill-opacity=".05"/></g>
+      <g class="rot"><circle class="rg rg-d" cx="100" cy="100" r="96" fill="none" stroke="#f2f1ee" stroke-opacity=".3" stroke-width=".4" stroke-dasharray="1 3"/></g>
+      <g class="rot2"><circle class="rg rg-c" cx="100" cy="100" r="72" fill="none" stroke="#f2f1ee" stroke-opacity=".35" stroke-width=".4" stroke-dasharray="12 4"/></g>
+      <circle class="rg rg-b" cx="100" cy="100" r="48" fill="none" stroke="#f2f1ee" stroke-opacity=".6" stroke-width=".5"/>
+      <circle class="rg rg-a" cx="100" cy="100" r="22" fill="none" stroke="#ff3a2f" stroke-width=".8"/>
+      <circle cx="100" cy="100" r="2" fill="#ff3a2f"/>
+      <line x1="100" y1="-4" x2="100" y2="204" stroke="#f2f1ee" stroke-opacity=".1" stroke-width=".3"/>
+      <line x1="-4" y1="100" x2="204" y2="100" stroke="#f2f1ee" stroke-opacity=".1" stroke-width=".3"/>
+      <text x="103" y="9" fill="#f2f1ee" fill-opacity=".45">D</text>
+      <text x="103" y="33" fill="#f2f1ee" fill-opacity=".55">C</text>
+      <text x="103" y="57" fill="#f2f1ee" fill-opacity=".75">B</text>
+      <text x="103" y="83" fill="#ff3a2f">A</text>
+    </svg>
+  </div>
+  <div class="zone" data-z="a"><div class="zl">A<small>CORE DISTRICT</small></div><p><span class="ln"><span class="wv r5">코어</span> <span class="wv r7">지구.</span></span><span class="ln"><span class="wv r4">최상위</span> <span class="wv r6">거주구역.</span></span><span class="ln"><span class="wv r5">공기까지</span> <span class="wv r7">정제하는</span> <span class="wv r0">장소.</span> <span class="wv r7">사람보다</span> <span class="wv r4">드론이</span> <span class="wv r0">많다.</span></span><span class="ln"><span class="wv r6">글리처(이세계의</span> <span class="wv r5">좀비...크리쳐)가</span> <span class="wv r2">나온</span> <span class="wv r6">적은</span> <span class="wv r1">없다.</span> <b><span class="wv r5">공식적으로는.</span></b></span></p></div>
+  <div class="zone" data-z="b"><div class="zl">B<small>CITIZEN SECTOR</small></div><p><span class="ln"><span class="wv r4">일반</span> <span class="wv r2">시민</span> <span class="wv r0">거주구.</span></span><span class="ln"><span class="wv r4">30개</span> <span class="wv r0">구획.</span> <span class="wv r7">네온이</span> <span class="wv r0">거리를</span> <span class="wv r3">물들이고,</span> <span class="wv r4">연체자도</span> <span class="wv r1">어둠에</span> <span class="wv r0">숨을</span> <span class="wv r4">수</span> <span class="wv r1">있는</span> <span class="wv r7">예쁜</span> <span class="wv r1">거짓말</span> <span class="wv r1">같은</span> <span class="wv r5">거리.</span></span><span class="ln"><span class="wv r6">현재</span> <span class="wv r2">3개</span> <span class="wv r3">구획(7,12,17)</span> <span class="wv r5">봉쇄</span> <span class="wv r5">중.</span> <span class="wv r0">사유는</span> <span class="wv r5">"정비"라지만...</span> <b><span class="wv r5">정비치고는</span> <span class="wv r1">총성이</span> <span class="wv r3">잦다.</span></b></span></p></div>
+  <div class="zone" data-z="c"><div class="zl">C<small>PUMP TOWN</small></div><p><span class="ln"><span class="wv r4">산업</span> <span class="wv r0">구역,</span> <span class="wv r1">펌프</span> <span class="wv r1">타운.</span></span><span class="ln"><span class="wv r7">댐</span> <span class="wv r3">하청</span> <span class="wv r1">노동자,</span> <span class="wv r6">수배자,</span> <span class="wv r0">갈</span> <span class="wv r1">곳</span> <span class="wv r4">없는</span> <span class="wv r2">사람들의</span> <span class="wv r1">동네.</span></span><span class="ln"><span class="wv r3">글리처</span> <span class="wv r5">발생</span> <span class="wv r1">확률은</span> <span class="wv r3">어느</span> <span class="wv r3">그리드나</span> <span class="wv r0">똑같다.</span></span><span class="ln"><span class="wv r3">다만</span> <span class="wv r0">여긴</span> <span class="wv r2">진압할</span> <span class="wv r6">인력이</span> <span class="wv r5">없어</span> <span class="wv r3">한번</span> <span class="wv r1">생긴</span> <span class="wv r5">놈이</span> <span class="wv r3">그대로</span> <span class="wv r1">눌러사는</span> <span class="wv r2">바람에</span> <span class="wv r2">개체수가</span> <span class="wv r7">많다.</span></span></p></div>
+  <div class="zone d" data-z="d"><div class="zl">D<small>LOST BELT</small></div><p><span class="ln"><span class="wv r7">로스트</span> <span class="wv r1">벨트.</span></span><span class="ln"><span class="wv r0">방사능</span> <span class="wv r3">스모그로</span> <span class="wv r4">하늘이</span> <span class="wv r2">보랏빛인</span> <span class="wv r7">폐기</span> <span class="wv r2">구역.</span> <span class="wv r0">뼈대만</span> <span class="wv r6">남은</span> <span class="wv r3">냉각탑과</span> <span class="wv r2">기계</span> <span class="wv r0">잔해가</span> <span class="wv r3">산맥처럼</span> <span class="wv r4">솟아</span> <span class="wv r5">있다.</span></span><span class="ln"><span class="wv r3">사람이</span> <span class="wv r2">거의</span> <span class="wv r1">없으니</span> <span class="wv r2">글리처도</span> <span class="wv r3">거의</span> <span class="wv r3">없다.</span> <span class="wv r6">충돌</span> <span class="wv r7">전</span> <span class="wv r6">문명의</span> <span class="wv r1">잔해에서</span> <span class="wv r3">보물을</span> <span class="wv r7">건져</span> <span class="wv r1">인생을</span> <span class="wv r3">고쳐먹었다는</span> <span class="wv r1">사람의</span> <span class="wv r4">소문도</span> <span class="wv r7">있다.</span></span><span class="ln"><span class="wv r0">확률을</span> <span class="wv r4">묻는다면,</span> <span class="wv r6">글쎄.</span> <b><span class="wv r3">방사능</span> <span class="wv r2">차폐</span> <span class="wv r4">구독권부터</span> <span class="wv r7">결제하고</span> <span class="wv r4">생각해</span> <span class="wv r5">보시라.</span></b></span></p></div>
+</section>
+
+<!-- GLITCHER -->
+<section class="sec">
+  <hr class="rule">
+  <div class="sec-head mono"><span class="no">(W.2)</span><span class="lb ty"><span class="t">ERROR : PSV-01</span></span><span>글리처</span></div>
+  <h2 class="tt en t-en sec-title sv"><span class="m"><span class="gx" data-t="Glitcher">Glitcher</span></span><span class="m i2"><span class="sf gx" data-t="the neighbor">the neighbor</span></span><span class="kr-sub">어제의 이웃, <span class="acc">오늘의 사냥감</span></span></h2>
+  <div class="grid2">
+    <div class="k mono">NANO GLITCH<b>PSV-01</b></div>
+    <div>
+      <p><span class="ln"><span class="wv r1">뉴럴</span> <span class="wv r0">칩은</span> <span class="wv r2">태어날</span> <span class="wv r6">때</span> <span class="wv r5">의무</span> <span class="wv r1">이식된다.</span> <span class="wv r6">신분증이자</span> <span class="wv r5">지갑이자</span> <span class="wv r0">신경계의</span> <span class="wv r1">일부.</span></span><span class="ln"><span class="wv r1">그런데</span> <span class="wv r4">그리드</span> <span class="wv r5">연도</span> <span class="wv r5">102년,</span> <span class="wv r1">어느</span> <span class="wv r1">신경망</span> <span class="wv r6">업데이트에</span> <span class="wv r7">버그가</span> <span class="wv r7">하나</span> <span class="wv r4">있었다.</span> <span class="wv r5">이름하여</span> <b><span class="wv r7">나노</span> <span class="wv r4">글리치,</span> <span class="wv r0">PSV-01.</span></b></span><span class="ln"><span class="wv r2">손이</span> <span class="wv r1">떨리고,</span> <span class="wv r2">살과</span> <span class="wv r0">기계가</span> <span class="wv r5">엉겨</span> <span class="wv r3">붙고.</span> <span class="wv r1">자아가</span> <span class="wv r6">무너지다</span> <span class="wv r5">그</span> <span class="wv r6">끝에</span> <span class="wv r5">남는</span> <span class="wv r0">것을</span> <span class="wv r2">사람들은</span> <b><span class="wv r3">글리처</span></b><span class="wv r1">라고</span> <span class="wv r3">부른다.</span></span></p>
+      <div class="cache holo"><span class="mono">// CACHE PLAYBACK</span><p><span class="ln"><span class="wv r7">괴물이라고</span> <span class="wv r4">부르면</span> <span class="wv r7">편하다.</span> <span class="wv r0">문제는</span> <span class="wv r0">그</span> <span class="wv r3">중</span> <span class="wv r4">몇은</span> <b><span class="wv r1">말을</span> <span class="wv r4">한다는</span> <span class="wv r7">것.</span> <span class="wv r1">가끔은</span> <span class="wv r3">사람</span> <span class="wv r0">이름을</span> <span class="wv r6">부른다.</span></b></span><span class="ln"><span class="wv r1">하지만</span> <span class="wv r5">지성이</span> <span class="wv r3">남아있는</span> <span class="wv r2">건</span> <span class="wv r1">아니고,</span> <span class="wv r7">그저</span> <span class="wv r7">캐시가</span> <span class="wv r6">재생되는</span> <span class="wv r0">것일</span> <span class="wv r4">뿐이다.</span></span><span class="ln"><span class="wv r2">이</span> <span class="wv r6">바닥에서</span> <span class="wv r6">오래</span> <span class="wv r4">버틴</span> <span class="wv r1">사냥꾼일수록</span> <span class="wv r0">말을</span> <span class="wv r7">아낀다.</span></span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ECONOMY -->
+<section class="sec">
+  <hr class="rule">
+  <div class="sec-head mono"><span class="no">(W.3)</span><span class="lb ty"><span class="t">CORE ECONOMY</span></span><span>사냥 경제</span></div>
+  <h2 class="tt en t-en sec-title sv"><span class="m"><span class="gx" data-t="Core">Core</span></span><span class="m i2"><span class="sf gx" data-t="economy">economy</span></span><span class="kr-sub">시체에서 배터리가 나오는 경제학</span></h2>
+  <div class="grid2">
+    <div class="k mono">CORE<b>동력 코어</b></div>
+    <p><span class="ln"><span class="wv r1">글리처의</span> <span class="wv r1">심장부에는</span> <b><span class="wv r3">동력</span> <span class="wv r5">코어</span></b><span class="wv r4">가</span> <span class="wv r5">있다.</span> <span class="wv r7">시장에서는</span> <span class="wv r0">고성능</span> <span class="wv r7">배터리로</span> <span class="wv r1">통한다.</span></span><span class="ln"><span class="wv r5">전기가</span> <span class="wv r2">곧</span> <span class="wv r7">목숨인</span> <span class="wv r2">도시에서,</span> <span class="wv r6">이</span> <span class="wv r7">물건의</span> <span class="wv r5">수요는</span> <span class="wv r7">마를</span> <span class="wv r1">일이</span> <span class="wv r4">없다.</span></span><span class="ln"><span class="wv r7">출처는</span> <span class="wv r5">아무도</span> <span class="wv r1">묻지</span> <span class="wv r1">않는다.</span> <span class="wv r3">아마</span> <span class="wv r3">다들</span> <span class="wv r1">어렴풋</span> <span class="wv r3">알고</span> <span class="wv r7">있을</span> <span class="wv r3">테지.</span></span></p>
+  </div>
+  <div class="grid2">
+    <div class="k mono">CONTRACT<b>의뢰</b></div>
+    <div>
+      <p><span class="ln"><span class="wv r5">의뢰들은</span> <span class="wv r1">대부분</span> <span class="wv r6">브로커</span> <span class="wv r5">네트워크</span> <b><span class="wv r5">스펙스</span></b><span class="wv r5">를</span> <span class="wv r4">통한</span> <span class="wv r0">것.</span></span><span class="ln"><span class="wv r2">의뢰인은</span> <span class="wv r5">익명,</span> <span class="wv r7">보수는</span> <span class="wv r1">코어</span> <span class="wv r2">반납</span> <span class="wv r2">시</span> <span class="wv r6">자동</span> <span class="wv r2">입금.</span> <span class="wv r2">정보가</span> <span class="wv r2">틀리는</span> <span class="wv r6">날도</span> <span class="wv r0">있다.</span></span><span class="ln"><span class="wv r7">그게</span> <span class="wv r1">싫으면</span> <span class="wv r5">안</span> <span class="wv r2">받으면</span> <span class="wv r4">되는</span> <span class="wv r2">시스템이다.</span></span></p>
+      <p><span class="ln"><span class="wv r6">그렇게</span> <span class="wv r7">코어를</span> <span class="wv r4">뜯어</span> <span class="wv r4">브로커에게</span> <span class="wv r2">넘기고,</span> <span class="wv r5">그</span> <span class="wv r0">보수로</span> <span class="wv r3">살아가는</span> <span class="wv r7">프리랜서들이</span> <span class="wv r7">있다.</span> <b><span class="wv r2">글리처</span> <span class="wv r0">헌터.</span></b></span></p>
+    </div>
+  </div>
+</section>
+
+<!-- FACTIONS -->
+<section class="sec">
+  <hr class="rule">
+  <div class="sec-head mono"><span class="no">(W.4)</span><span class="lb ty"><span class="t">FACTION INDEX</span></span><span>세력</span></div>
+  <h2 class="tt en t-en sec-title sv"><span class="m"><span class="gx" data-t="Factions">Factions</span></span><span class="m i2"><span class="sf gx" data-t="who you’ll meet">who you’ll meet</span></span><span class="kr-sub">이 도시에서 마주칠 사람들</span></h2>
+  <div class="fac"><div class="fh"><b>PULSE</b><span class="fk">펄스</span></div><p><span class="ln"><span class="wv r7">기업의</span> <span class="wv r2">군대,</span> <span class="wv r2">즉</span> <span class="wv r5">사이오닉</span> <span class="wv r4">산하</span> <span class="wv r5">방위</span> <span class="wv r7">병력.</span></span><span class="ln"><span class="wv r0">유전자</span> <span class="wv r1">편집과</span> <span class="wv r4">최상급</span> <span class="wv r3">사이버네틱스로</span> <span class="wv r1">강화된</span> <span class="wv r0">엘리트로,</span> <span class="wv r5">전원</span> <span class="wv r5">칩</span> <span class="wv r2">연동으로</span> <span class="wv r3">감정이</span> <span class="wv r6">억제돼</span> <span class="wv r3">있다.</span></span><span class="ln"><span class="wv r7">검은</span> <span class="wv r6">강화복이</span> <span class="wv r7">현장에</span> <span class="wv r6">보인다면</span> <span class="wv r2">사건은</span> <span class="wv r6">이미</span> <span class="wv r7">끝났다는</span> <span class="wv r3">뜻이다.</span> <span class="wv r0">감정을</span> <span class="wv r2">안정성과</span> <span class="wv r4">맞바꾼</span> <span class="wv r5">이들.</span></span></p></div>
+  <div class="fac"><div class="fh"><b>SPEX</b><span class="fk">스펙스</span></div><p><span class="ln"><span class="wv r2">일감과</span> <span class="wv r7">소문이</span> <span class="wv r0">모이는</span> <span class="wv r1">곳.</span> <span class="wv r7">그리드</span> <span class="wv r2">간</span> <span class="wv r7">이동</span> <span class="wv r4">중개,</span> <span class="wv r2">부품</span> <span class="wv r7">밀거래,</span> <span class="wv r4">글리처</span> <span class="wv r7">코어</span> <span class="wv r5">매입을</span> <span class="wv r4">다루는</span> <span class="wv r2">브로커</span> <span class="wv r2">네트워크이다.</span></span><span class="ln"><span class="wv r0">사냥</span> <span class="wv r7">의뢰도</span> <span class="wv r1">대부분은</span> <span class="wv r2">여기서</span> <span class="wv r3">발행된다.</span> <span class="wv r7">신뢰가</span> <span class="wv r3">아니라</span> <span class="wv r3">이해관계로</span> <span class="wv r4">굴러가는</span> <span class="wv r4">시스템이라</span> <span class="wv r6">정보가</span> <span class="wv r7">틀려도</span> <span class="wv r5">어쩔</span> <span class="wv r3">수는</span> <span class="wv r3">없다.</span></span><span class="ln"><span class="wv r3">기본적으로</span> <span class="wv r4">익명이라</span> <span class="wv r6">애초에</span> <span class="wv r1">누구에게</span> <span class="wv r0">항의해야</span> <span class="wv r4">하는지도</span> <span class="wv r6">모를</span> <span class="wv r0">테다.</span></span></p></div>
+  <div class="fac"><div class="fh"><b>PUREBORN</b><span class="fk">순수육체주의자</span></div><p><span class="ln"><span class="wv r1">신체</span> <span class="wv r6">개조와</span> <span class="wv r5">뉴럴</span> <span class="wv r4">칩을</span> <span class="wv r5">인간성</span> <span class="wv r4">훼손으로</span> <span class="wv r4">규정하는</span> <span class="wv r6">사람들.</span></span><span class="ln"><span class="wv r2">의무</span> <span class="wv r4">이식된</span> <span class="wv r0">칩을</span> <span class="wv r6">제거하는</span> <span class="wv r1">시술까지</span> <span class="wv r1">시도한다.</span> <span class="wv r2">성공률은</span> <span class="wv r6">낮고</span> <span class="wv r6">후유증은</span> <span class="wv r7">심각하지만,</span> <span class="wv r6">그게</span> <span class="wv r5">'진짜</span> <span class="wv r5">인간'의</span> <span class="wv r7">대가라고</span> <span class="wv r2">믿는다.</span></span><span class="ln"><span class="wv r7">개조된</span> <span class="wv r4">인간을</span> <span class="wv r2">이미</span> <span class="wv r1">죽은</span> <span class="wv r4">사람</span> <span class="wv r1">취급하는</span> <span class="wv r7">부류도</span> <span class="wv r1">있다.</span> <span class="wv r2">이미</span> <span class="wv r4">조금</span> <span class="wv r6">기계인</span> <span class="wv r3">사람</span> <span class="wv r3">입장에선</span> <span class="wv r2">듣기</span> <span class="wv r2">좋은</span> <span class="wv r0">이야기는</span> <span class="wv r1">아니다.</span></span></p></div>
+  <div class="fac"><div class="fh"><b>SLAG</b><span class="fk">에코테러리스트</span></div><p><span class="ln"><span class="wv r4">사이오닉에</span> <span class="wv r7">맞선다며</span> <span class="wv r7">발전소와</span> <span class="wv r3">댐을</span> <span class="wv r3">노리는</span> <span class="wv r6">집단.</span></span><span class="ln"><span class="wv r1">기업에겐</span> <span class="wv r6">테러리스트,</span> <span class="wv r5">하위</span> <span class="wv r2">그리드</span> <span class="wv r7">일부</span> <span class="wv r5">주민에겐</span> <span class="wv r5">의적.</span> <span class="wv r6">실제로는</span> <span class="wv r6">둘</span> <span class="wv r2">다</span> <span class="wv r1">아니다.</span> <span class="wv r4">목적을</span> <span class="wv r0">위해서라면</span> <span class="wv r5">민간</span> <span class="wv r4">피해도</span> <span class="wv r2">감수하니까.</span></span><span class="ln"><span class="wv r7">펌프</span> <span class="wv r0">타운</span> <span class="wv r4">일대에</span> <span class="wv r4">거점이</span> <span class="wv r4">많고,</span> <span class="wv r1">가끔</span> <span class="wv r6">스펙스를</span> <span class="wv r6">통해</span> <span class="wv r0">사냥꾼에게</span> <span class="wv r1">호위</span> <span class="wv r6">의뢰를</span> <span class="wv r4">넣기도</span> <span class="wv r7">한다.</span></span></p></div>
+</section>
+
+<div class="wlink">
+  <a href="https://fatalgrid.com" target="_blank" rel="noopener"><span>[Link] 세계관 문서 열람</span><span>↗</span></a>
+  <p>자세한 정보를 적어두었으나, 사실 안 읽으셔도 무방하긴 합니다. PC 열람을 권장드립니다.</p>
+</div>
+
+<div class="foot mono"><span>FATAL GRID · WORLD FILE</span><span>© GRID YEAR 104 · PSIONICS SYSTEMS CORP.</span></div>
+
+<div class="part" id="fg-play">
+  <div class="mono"><span>PART 03</span><span>PLAY GUIDE</span></div>
+  <h2 class="tt en t-en sv"><span class="m"><span class="gx" data-t="Play">Play</span></span><span class="m i2"><span class="sf gx" data-t="guide">guide</span></span><span class="kr-sub">도입부 · 추천 모델 · 기능 · 페르소나 가이드</span></h2>
+</div>
+
+<!-- 02 SCENARIOS -->
+<section class="sec">
+  <hr class="rule">
+  <div class="sec-head mono"><span class="no">(P.1)</span><span class="lb ty"><span class="t">SCENARIOS</span></span><span>도입부</span></div>
+  <h2 class="tt en t-en sec-title sv"><span class="m"><span class="gx" data-t="Scenarios">Scenarios</span></span><span class="m i2"><span class="sf gx" data-t="how it begins">how it begins</span></span><span class="kr-sub">도입부</span></h2>
+
+  <div class="grid2">
+    <div class="k mono">EP.01<b>첫 번째 도입</b></div>
+    <div>
+      <h3 class="ep-h">Grid-B, <em>Null Street</em></h3>
+      <p><span class="ln"><span class="wv r7">{{user}}가</span> <span class="wv r4">소중히</span> <span class="wv r1">여겼거나,</span> <span class="wv r1">갖고</span> <span class="wv r2">싶었던</span> <span class="wv r6">물건이</span> <span class="wv r3">경매에</span> <span class="wv r4">올라옵니다.</span></span><span class="ln"><span class="wv r4">입찰하는</span> <span class="wv r1">사람은</span> <span class="wv r0">{{user}}뿐이었습니다.</span> <span class="wv r6">처음에는요.</span></span><span class="ln"><span class="wv r4">그런데</span> <span class="wv r5">누군가</span> <span class="wv r1">계속</span> <span class="wv r7">입찰하고,</span> <span class="wv r2">결국</span> <span class="wv r7">시작가의</span> <span class="wv r6">여덟</span> <span class="wv r3">배까지</span> <span class="wv r5">가</span> <span class="wv r5">버립니다.</span></span><span class="ln"><span class="wv r4">물건은</span> <span class="wv r3">{{user}}의</span> <span class="wv r1">몫이</span> <span class="wv r5">되지만,</span> <span class="wv r7">경매가</span> <span class="wv r7">끝난</span> <span class="wv r5">뒤</span> <span class="wv r5">아까</span> <span class="wv r6">그</span> <span class="wv r1">사람이</span> <span class="wv r3">따라와</span> <span class="wv r1">그게</span> <span class="wv r4">무엇이냐</span> <span class="wv r1">묻습니다.</span></span></p>
+      <ul class="list mt26">
+        <li><span class="n mono">→</span><span class="v">궁금하면 돈 내놓으라 윽박지르기</span></li>
+        <li><span class="n mono">→</span><span class="v">너 때문에 비싸게 샀다고 비난하기</span></li>
+        <li><span class="n mono">→</span><span class="v">구면 설정 좋습니다.</span></li>
+        <li><span class="n mono">→</span><span class="v">꺼지라고 하면 진짜 꺼집니다...</span></li>
+      </ul>
+      <p class="aside"><span class="ln"><span class="wv r2">물건이</span> <span class="wv r7">뭔지</span> <span class="wv r5">설정하기</span> <span class="wv r3">귀찮으시면:</span> <span class="wv r4">고장난</span> <span class="wv r7">라디오나,</span> <span class="wv r3">오르골</span> <span class="wv r5">같은</span> <span class="wv r2">것으로</span> <span class="wv r4">추천드립니다.</span></span><span class="ln"><span class="wv r6">사연이</span> <span class="wv r4">있는</span> <span class="wv r4">물건일</span> <span class="wv r4">수도</span> <span class="wv r7">있고,</span> <span class="wv r4">아니면</span> <span class="wv r4">부품용으로</span> <span class="wv r7">꼭</span> <span class="wv r5">필요했을</span> <span class="wv r4">수도</span> <span class="wv r5">있죠.</span></span></p>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="k mono">EP.02<b>두 번째 도입</b></div>
+    <div>
+      <h3 class="ep-h">Grid-C, <em>펌프 타운</em></h3>
+      <p><span class="ln"><span class="wv r5">{{user}}는</span> <span class="wv r4">모종의</span> <span class="wv r4">이유로</span> <span class="wv r3">Grid-C에</span> <span class="wv r1">와</span> <span class="wv r0">있습니다.</span></span><span class="ln"><span class="wv r6">네비게이션이</span> <span class="wv r7">길을</span> <span class="wv r5">잘못</span> <span class="wv r0">알려줬거나,</span> <span class="wv r7">의뢰</span> <span class="wv r6">때문이거나,</span> <span class="wv r0">볼</span> <span class="wv r4">일이</span> <span class="wv r2">있거나.</span> <span class="wv r5">혹은</span> <span class="wv r0">단순</span> <span class="wv r6">호기심일지도요.</span></span><span class="ln"><span class="wv r5">어쨌건</span> <span class="wv r3">갑자기</span> <span class="wv r3">글리처의</span> <span class="wv r7">공격을</span> <span class="wv r7">받게</span> <span class="wv r3">됩니다.</span> <span class="wv r1">그리고</span> <span class="wv r2">누군가</span> <span class="wv r1">구해줍니다.</span></span></p>
+      <ul class="list mt26">
+        <li><span class="n mono">→</span><span class="v">저거 내 사냥감인데? 왜 가로챔? ...또다른 글리처 헌터.</span></li>
+        <li><span class="n mono">→</span><span class="v">잉잉너무무서웠어요ㅜㅜ ..."어쩌다" Grid-C에 굴러들어온 Grid-A,B 출신 인물</span></li>
+        <li><span class="n mono">→</span><span class="v">세스터스의 동료 글리처 헌터</span></li>
+        <li><span class="n mono">→</span><span class="v">등등등.......... 자유롭게 설정해주세요!!!!!!</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 03 MODELS -->
+<section class="sec">
+  <hr class="rule">
+  <div class="sec-head mono"><span class="no">(P.2)</span><span class="lb ty"><span class="t">MODELS</span></span><span>추천 모델</span></div>
+  <h2 class="tt en t-en sec-title sv"><span class="m"><span class="gx" data-t="Models">Models</span></span><span class="m i2"><span class="sf gx" data-t="recommended">recommended</span></span><span class="kr-sub">추천 모델</span></h2>
+
+  <div class="grid2">
+    <div class="k mono">TEST ENV<b>테스트 환경</b></div>
+    <p><span class="ln"><span class="wv r0">Gemini</span> <span class="wv r5">3.1</span> <span class="wv r5">Pro</span> <span class="wv r2">+</span> <span class="wv r3">Opus</span> <span class="wv r0">4.7,</span> <span class="wv r5">아주</span> <span class="wv r6">가끔</span> <span class="wv r5">전개</span> <span class="wv r0">막힐</span> <span class="wv r5">시</span> <span class="wv r5">Gemini</span> <span class="wv r7">2.5</span> <span class="wv r5">Pro</span></span><span class="ln"><span class="wv r7">세계관·로어북·NPC</span> <span class="wv r0">지침</span> <span class="wv r0">양이</span> <span class="wv r1">많은</span> <span class="wv r2">편이라</span> <span class="wv r0">고급</span> <span class="wv r2">모델</span> <span class="wv r6">사용</span> <span class="wv r3">추천드립니다.</span></span></p>
+  </div>
+  <div class="mdl"><div class="mdl-h"><span class="n">Claude Opus 4.7</span><span class="g best mono">BEST</span></div><div class="bar b5"><i></i></div><p>제일 의도했던 바와 가깝습니다. 능청스럽고 건조하게 개소리하는 남자. 맛있었어요. 파산했지만.</p></div>
+  <div class="mdl"><div class="mdl-h"><span class="n">Gemini 3.1 Pro</span><span class="g good mono">GOOD</span></div><div class="bar b4"><i></i></div><p>이쪽도 좋습니다. 좀더 츤데레?광공?스럽고 가끔 급발진합니다. 중간중간 <b>!지침</b> 으로 머리깡 해주세요.</p></div>
+  <div class="mdl"><div class="mdl-h"><span class="n">GPT-5.4</span><span class="g mono">SO-SO</span></div><div class="bar b3"><i></i></div><p>묘사가 좋습니다. 대사는 그닥... 다만 묘사는 고봉밥으로 나오고 좋아요.<br>출력 양식이 잘 안 먹고 혀가 길어지는 경향이 있어 !대사, !지침 OOC 같이 사용하심을 권장드립니다.</p></div>
+  <div class="mdl"><div class="mdl-h"><span class="n">Gemini 2.5 Pro, Gemini 3.5 flash</span><span class="g mono">SPARE</span></div><p>전개가 막혔을 때 쓰시면 좋지만 연속 사용은 권장하지 않습니다.</p></div>
+</section>
+
+<!-- 04 COMMANDS -->
+<section class="sec">
+  <hr class="rule">
+  <div class="sec-head mono"><span class="no">(P.3)</span><span class="lb ty"><span class="t">COMMANDS</span></span><span>기능</span></div>
+  <h2 class="tt en t-en sec-title sv"><span class="m"><span class="gx" data-t="Commands">Commands</span></span><span class="m i2"><span class="sf gx" data-t="in-chat keys">in-chat keys</span></span><span class="kr-sub">기능</span></h2>
+  <div class="cmd"><span class="c"><i>!</i>사건</span><p>전개가 막혔을 때 사건 발생용.<br><code>!사건 일상</code> <code>!사건 소동</code> <code>!사건 위험</code> 세가지로 나뉩니다. 그냥 !사건 만 치셔도 알아서 나옵니다.</p></div>
+  <div class="cmd"><span class="c"><i>!</i>대사</span><p>영어 대사 병기가 안 될 때, 대사 형식이 무너졌을 때 사용해주세요.</p></div>
+  <div class="cmd"><span class="c"><i>!</i>지침</span><p>이 녀석 뭔가 엇나가고 있는데..? 혹은 캐해가 이거 맞나? 싶을 때 <b>머리깡</b> 용도입니다. 문체 + 캐릭터 설정 둘 다 교정됩니다.</p></div>
+</section>
+
+<!-- 05 PERSONA -->
+<section class="sec">
+  <hr class="rule">
+  <div class="sec-head mono"><span class="no">(P.4)</span><span class="lb ty"><span class="t">PERSONA GUIDE</span></span><span>페르소나 가이드</span></div>
+  <h2 class="tt en t-en sec-title sv"><span class="m"><span class="gx" data-t="Persona">Persona</span></span><span class="m i2"><span class="sf gx" data-t="a field guide">a field guide</span></span><span class="kr-sub">페르소나 가이드</span></h2>
+  <div class="grid2">
+    <div class="k mono">TEMPLATE<b>양식</b></div>
+    <div>
+      <p class="lead"><span class="ln"><span class="wv r7">전부</span> <span class="wv r4">채울</span> <span class="wv r0">필요는</span> <span class="wv r0">없고,</span> <span class="wv r4">골라</span> <span class="wv r5">쓰시면</span> <span class="wv r1">됩니다.</span></span></p>
+      <div class="form mt20">
+        <div><b>이름</b><span></span></div>
+        <div><b>나이 / 성별</b><span></span></div>
+        <div><b>외형</b><span></span></div>
+        <div><b>거주지</b><span>그리드 A / B / C... 혹은 그리드 밖</span></div>
+        <div><b>직업</b><span>글리처 헌터, 브로커, 정비공, 펄스, 하청 노동자, 퓨어본, 민간인 등등..</span></div>
+        <div><b>개조 여부</b><span>순정인지, 신체부위 개조했는지. 없어도무관</span></div>
+        <div><b>감각 구독</b><span>결제 중 / 연체 중</span></div>
+        <div><b>세스터스와의 관계</b><span>초면 / 구면 / 동료 / 악연 등</span></div>
+        <div><b>외형·기타</b><span>자유</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="k mono acc">NOTE<b>개조 여부 참고</b></div>
+    <p><span class="ln"><span class="wv r3">뉴럴</span> <span class="wv r3">칩은</span> <span class="wv r7">전</span> <span class="wv r7">시민</span> <span class="wv r7">의무</span> <span class="wv r1">이식입니다.</span></span><span class="ln"><span class="wv r2">"칩</span> <span class="wv r5">없음"을</span> <span class="wv r2">고르시려면</span> <span class="wv r5">순수육체주의자거나,</span> <span class="wv r6">Grid-A</span> <span class="wv r3">출신</span> <span class="wv r5">초!상류층</span> <span class="wv r1">설정을</span> <span class="wv r6">주시면</span> <span class="wv r2">됩니다.</span></span><span class="ln"><span class="wv r2">순수육체주의자의</span> <span class="wv r1">경우</span> <span class="wv r1">난이도가</span> <span class="wv r5">올라갑니다.</span></span></p>
+  </div>
+</section>
+
+<!-- 06 NOTE -->
+<section class="sec">
+  <hr class="rule">
+  <div class="sec-head mono"><span class="no">(EOF)</span><span class="lb ty"><span class="t">CREATOR'S NOTE</span></span><span>코멘트</span></div>
+  <h2 class="tt en t-en sec-title sv"><span class="m"><span class="gx" data-t="Notes">Notes</span></span><span class="m i2"><span class="sf gx" data-t="from the creator">from the creator</span></span><span class="kr-sub">코멘트</span></h2>
+  <div class="grid2">
+    <div class="k mono">PLAYLIST<b>BGM</b></div>
+    <div class="list">
+      <div><span class="n mono">01</span><span class="v">Used to the Darkness<small>Des Rocs</small></span></div>
+      <div><span class="n mono">02</span><span class="v">Is Everybody going crazy<small>Nothing but Thieves</small></span></div>
+      <div><span class="n mono">03</span><span class="v">PH-1004<small>Silica Gel</small></span></div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="k mono">MEMO<b>제작자</b></div>
+    <div>
+      <h3>대충... SF사이버펑크디스토피아포스트아포칼립스좀비?크리쳐?액션물!! 입니다...</h3>
+      <p><span class="ln"><span class="wv r4">세스터스는</span> <span class="wv r0">친해지긴</span> <span class="wv r3">쉬우나</span> <span class="wv r0">가까워질수록</span> <span class="wv r6">방어기제</span> <span class="wv r4">때문에</span> <span class="wv r4">벽을</span> <span class="wv r3">치는</span> <span class="wv r1">요상한</span> <span class="wv r0">녀석입니다.</span></span><span class="ln"><span class="wv r0">벽을</span> <span class="wv r5">뚫고</span> <span class="wv r5">드가보세요!</span> <span class="wv r4">아니면</span> <span class="wv r3">티격태격</span> <span class="wv r5">싸우기도</span> <span class="wv r1">제법</span> <span class="wv r7">빡치고</span> <span class="wv r2">재미있습니다.</span></span><span class="ln"><span class="wv r5">또</span> <span class="wv r0">최근</span> <span class="wv r3">플레이해보면서</span> <span class="wv r6">느낀</span> <span class="wv r7">건데,</span> <span class="wv r7">그리드</span> <span class="wv r3">밖에서</span> <span class="wv r0">왔다는</span> <span class="wv r0">설정도</span> <span class="wv r5">제법</span> <span class="wv r4">괜찮은</span> <span class="wv r5">것</span> <span class="wv r4">같아요.</span></span></p>
+      <p><span class="ln"><span class="wv r1">첫</span> <span class="wv r4">제작이라</span> <span class="wv r1">부족한</span> <span class="wv r3">점이</span> <span class="wv r1">많은데,</span> <span class="wv r7">모쪼록</span> <span class="wv r4">잘</span> <span class="wv r0">부탁드립니다!</span></span></p>
+    </div>
+  </div>
+</section>
+
+<div class="foot mono"><span>END OF FILE · CESTUS</span><span>© GRID YEAR 104 · PSIONICS SYSTEMS CORP.</span></div>
+
+</div>
+
+<script>
+(function(){
+var root=document.currentScript&&document.currentScript.previousElementSibling;
+if(!root||!root.classList.contains('fg'))root=document.querySelector('.fg');
+if(!root)return;
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+var fine=window.matchMedia&&matchMedia('(pointer:fine)').matches;
+var sda=window.CSS&&CSS.supports&&CSS.supports('animation-timeline: view()');
+function $$(q,el){return Array.prototype.slice.call((el||root).querySelectorAll(q))}
+
+/* 1. 타이틀 디코딩 */
+var CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&/<>=+_';
+function scramble(el){
+  if(reduce||el._run)return;el._run=1;
+  var fin=el.textContent,len=fin.length,start=performance.now(),dur=520+len*28;
+  (function f(t){
+    var p=Math.min(1,(t-start)/dur),out='';
+    for(var i=0;i<len;i++){
+      var c=fin[i];
+      if(c===' '||c===','||c==='.'||c==='’'){out+=c;continue}
+      out+= (i/len < p*1.15-0.12) ? c : CH[(Math.random()*CH.length)|0];
+    }
+    el.textContent=out;
+    if(p<1)requestAnimationFrame(f);else{el.textContent=fin;el._run=0}
+  })(start);
+}
+var scr=$$('.tt.en .m>span').filter(function(e){return e.children.length===0});
+var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){scramble(e.target);so.unobserve(e.target)}})},{threshold:.6});
+scr.forEach(function(e){so.observe(e)});
+
+/* 2. 글리치 호버 */
+$$('.gx').forEach(function(g){
+  g.addEventListener('mouseenter',function(){
+    g.classList.remove('hov');void g.offsetWidth;g.classList.add('hov');
+  });
+  g.addEventListener('animationend',function(){g.classList.remove('hov')});
+});
+
+/* 3. 그리드 구역 ↔ 동심원 */
+var rings=root.querySelector('.rings');
+$$('.zone[data-z]').forEach(function(z){
+  z.addEventListener('mouseenter',function(){z.classList.add('on');rings&&rings.classList.add('hl-'+z.dataset.z)});
+  z.addEventListener('mouseleave',function(){z.classList.remove('on');rings&&rings.classList.remove('hl-'+z.dataset.z)});
+});
+if(rings&&fine){
+  var svg=rings.querySelector('svg');
+  rings.addEventListener('mousemove',function(e){
+    var r=rings.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    svg.style.transform='perspective(700px) rotateX('+(38-y*14)+'deg) rotateZ('+(x*10)+'deg)';
+  });
+  rings.addEventListener('mouseleave',function(){svg.style.transform=''});
+}
+
+/* 4. 마우스 패럴랙스 + 커서/트레일 (데스크톱) */
+if(fine&&!reduce){
+  var mx=0,my=0,sx=0,sy=0,cx=-99,cy=-99,inside=false;
+  var cur=document.createElement('div');cur.className='fg-cur';document.body.appendChild(cur);
+  var cv=document.createElement('canvas');cv.className='fg-trail';document.body.appendChild(cv);
+  var ctx=cv.getContext('2d'),pts=[],dpr=Math.min(window.devicePixelRatio||1,2);
+  function rs(){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+  rs();addEventListener('resize',rs);
+  root.addEventListener('mouseenter',function(){inside=true;cur.classList.add('on')});
+  root.addEventListener('mouseleave',function(){inside=false;cur.classList.remove('on')});
+  addEventListener('mousemove',function(e){
+    cx=e.clientX;cy=e.clientY;mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;
+    if(inside)pts.push({x:cx,y:cy,t:performance.now()});
+  });
+  $$('a,.gx,.zone,.mdl,.fac').forEach(function(a){
+    a.addEventListener('mouseenter',function(){cur.classList.add('big')});
+    a.addEventListener('mouseleave',function(){cur.classList.remove('big')});
+  });
+  var px=[
+    [root.querySelector('.hero-txt'),-16,-10],
+    [root.querySelector('.hero-frame img'),10,8],
+    [root.querySelector('.wg .ttl'),-22,-14],
+    [root.querySelector('.wg .floor'),30,0],
+    [root.querySelector('.stmt blockquote'),-10,-6]
+  ].filter(function(a){return a[0]});
+  (function loop(){
+    requestAnimationFrame(loop);
+    sx+=(mx-sx)*.06;sy+=(my-sy)*.06;
+    for(var i=0;i<px.length;i++)px[i][0].style.translate=(sx*px[i][1]).toFixed(2)+'px '+(sy*px[i][2]).toFixed(2)+'px';
+    cur.style.transform='translate('+cx+'px,'+cy+'px)';
+    var now=performance.now();
+    while(pts.length&&now-pts[0].t>420)pts.shift();
+    ctx.clearRect(0,0,innerWidth,innerHeight);
+    if(pts.length>2){
+      ctx.lineCap='round';ctx.lineJoin='round';
+      for(var j=1;j<pts.length;j++){
+        var a=1-(now-pts[j].t)/420;
+        ctx.strokeStyle='rgba(0,229,255,'+(a*.85).toFixed(3)+')';
+        ctx.lineWidth=1+a*2.2;
+        ctx.beginPath();ctx.moveTo(pts[j-1].x,pts[j-1].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.stroke();
+      }
+    }
+  })();
+}
+
+/* 5. 스크롤 타임라인 미지원 브라우저 → IntersectionObserver 리빌 (랜덤 순서 단어) */
+if(!sda){
+  root.classList.add('no-sda');
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting)return;io.unobserve(e.target);
+      var el=e.target;
+      if(el.classList.contains('ln')){
+        var ws=$$('.wv',el);
+        for(var i=ws.length-1;i>0;i--){var j=(Math.random()*(i+1))|0,t=ws[i];ws[i]=ws[j];ws[j]=t}
+        var per=Math.min(80,Math.max(30,900/Math.max(ws.length,1)));
+        ws.forEach(function(w,k){setTimeout(function(){w.classList.add('on')},k*per+Math.random()*40)});
+      }else el.classList.add('on');
+    });
+  },{threshold:0,rootMargin:'0px 0px -22% 0px'});
+  $$('.ln').forEach(function(e){io.observe(e)});
+  $$('.list>div,.list>li,.mdl,.cmd,.form>div,.zone,.fac,.grid2>.k,.chain div,.flow div,.holo').forEach(function(e){e.classList.add('io');io.observe(e)});
+}
+/* 6. SKIP — 화려한 연출 + 실제로는 스크롤 이동만 */
+(function(){
+  var btn=root.querySelector('.skip-btn');if(!btn)return;
+  var target=root.querySelector(btn.getAttribute('data-skip'));if(!target)return;
+  var busy=false,sleep=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+  function jump(){
+    var sc=target.closest?null:null;
+    try{target.scrollIntoView({behavior:'instant',block:'start'})}catch(e){target.scrollIntoView(true)}
+  }
+  btn.addEventListener('click',function(){
+    if(busy)return;busy=true;
+    if(reduce){target.scrollIntoView({behavior:'smooth',block:'start'});busy=false;return}
+    var ov=document.createElement('div');ov.className='fg-sk';
+    ov.innerHTML='<div class="bg"></div><div class="warp"></div><canvas></canvas><div class="core"><div class="big" data-t="SKIP">SKIP</div><div class="code">REROUTING → <b>W.1</b></div><div class="bar"><i></i></div></div><div class="flash"></div>';
+    document.body.appendChild(ov);
+    var warp=ov.querySelector('.warp'),cv=ov.querySelector('canvas'),code=ov.querySelector('.code b'),bar=ov.querySelector('.bar i'),flash=ov.querySelector('.flash');
+    var cols=['#ffffff','#00e5ff','#ff2a55','rgba(255,255,255,.5)'];
+    for(var i=0;i<46;i++){
+      var l=document.createElement('i');
+      l.style.left=(Math.random()*100).toFixed(1)+'%';
+      l.style.height=(20+Math.random()*60).toFixed(0)+'vh';
+      l.style.color=cols[(Math.random()*cols.length)|0];
+      l.style.opacity=(.25+Math.random()*.75).toFixed(2);
+      l.style.animationDuration=(.22+Math.random()*.45).toFixed(2)+'s';
+      l.style.animationDelay=(-Math.random()).toFixed(2)+'s';
+      warp.appendChild(l);
+    }
+    var ctx=cv.getContext('2d');
+    function burst(dur){return new Promise(function(res){
+      cv.width=Math.max(1,(innerWidth/4)|0);cv.height=Math.max(1,(innerHeight/4)|0);cv.classList.add('on');
+      var st=performance.now();
+      (function f(){
+        var img=ctx.createImageData(cv.width,cv.height),d=img.data;
+        for(var k=0;k<d.length;k+=4){var v=Math.random()*255,m=Math.random();d[k]=m>.66?v:v*.25;d[k+1]=m<.33?v*.9:v*.3;d[k+2]=m<.33?v:v*.35;d[k+3]=255}
+        ctx.putImageData(img,0,0);
+        for(var b=0;b<5;b++){var y=(Math.random()*cv.height)|0,h=2+((Math.random()*8)|0),sh=((Math.random()-.5)*cv.width*.4)|0;ctx.putImageData(ctx.getImageData(0,y,cv.width,h),sh,y)}
+        if(performance.now()-st<dur)requestAnimationFrame(f);else{cv.classList.remove('on');res()}
+      })();
+    })}
+    var steps=['W.1 THE GRID','W.2 GLITCHER','W.3 CORE','W.4 FACTIONS','P.1 SCENARIOS'];
+    (async function(){
+      await burst(180);
+      ov.classList.add('on');
+      for(var s=0;s<steps.length;s++){
+        code.textContent=steps[s];bar.style.width=((s+1)/steps.length*100)+'%';
+        await sleep(150);
+      }
+      await burst(140);
+      jump();
+      await sleep(60);
+      flash.classList.add('go');
+      await sleep(120);
+      ov.classList.add('out');
+      await sleep(600);
+      ov.remove();busy=false;
+      var t=target.querySelector('.gx');if(t){t.classList.remove('hov');void t.offsetWidth;t.classList.add('hov')}
+    })();
+  });
+})();
+})();
+</script>
+
+</body>
+</html>
