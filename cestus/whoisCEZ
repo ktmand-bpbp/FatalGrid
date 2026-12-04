@@ -140,6 +140,9 @@
 @keyframes fgHovA{0%{opacity:.95;transform:translate(-6px,0);clip-path:inset(10% 0 60% 0)}25%{opacity:.95;transform:translate(5px,0);clip-path:inset(55% 0 20% 0)}50%{opacity:.9;transform:translate(-3px,0);clip-path:inset(30% 0 45% 0)}75%,100%{opacity:0}}
 @keyframes fgHovB{0%{opacity:.95;transform:translate(6px,0);clip-path:inset(45% 0 30% 0)}25%{opacity:.95;transform:translate(-5px,0);clip-path:inset(5% 0 72% 0)}50%{opacity:.9;transform:translate(3px,0);clip-path:inset(65% 0 10% 0)}75%,100%{opacity:0}}
 /* 스크롤 타임라인 미지원 → JS 리빌 */
+.js-wv .pf{opacity:0;transform:translateY(18px);filter:blur(4px);transition:opacity 1.2s var(--out),transform 1.2s var(--out),filter 1.2s var(--out)}
+.js-wv .pf.on{opacity:1;transform:none;filter:none}
+.js-wv .pf+.pf{transition-delay:.25s}
 .js-wv .wv{opacity:0;filter:blur(6px);transform:translateY(8px);transition:opacity .9s ease,filter .9s ease,transform .9s ease}
 .js-wv .wv.on{opacity:1;filter:none;transform:none}
 .no-sda .io{opacity:0;transform:translate3d(28px,0,0);filter:blur(6px);transition:opacity 1.1s var(--out),transform 1.1s var(--out),filter 1.1s var(--out)}
@@ -261,6 +264,8 @@
 .trk:hover .tt1{color:var(--acc);transform:translateX(4px)}
 .trk:hover .sw small{transform:translateY(-100%)}
 .trk:hover .ic{color:var(--acc);transform:translate(3px,-3px)}
+.grid2 .list>:first-child::before,.grid2 .form>:first-child::before{display:none}
+.grid2 .list>:first-child,.grid2 .form>:first-child{padding-top:0}
 .list>div,.list>li{position:relative;display:grid;grid-template-columns:34px 1fr;gap:0 12px;padding:16px 0}
 .list>div::before,.list>li::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--rule)}
 .list{list-style:none;margin:0;padding:0}
@@ -271,8 +276,11 @@
 .list p{font-size:14.5px}
 
 .kw-row{display:flex;flex-wrap:wrap;gap:0 18px;margin:0 0 22px;font-weight:700;font-size:clamp(22px,5.4vw,30px);letter-spacing:-.06em;color:var(--ink);line-height:1.35}
+.kw-wrap{container-type:inline-size}
+.kw-row{flex-wrap:nowrap!important;white-space:nowrap;gap:0 .5em!important;font-size:clamp(14px,4.2vw,20px)!important}
+@supports (font-size:1cqi){.kw-row{font-size:min(28px,4.7cqi)!important}}
 .kw-row span{white-space:nowrap}
-.kw-row span:not(:last-child)::after{content:"/";margin-left:18px;color:var(--dim);font-weight:300}
+.kw-row span:not(:last-child)::after{content:"/";margin-left:.5em;color:var(--dim);font-weight:300}
 
 .ep-t{margin:0 0 18px}
 .aside{margin-top:18px;font-size:13.5px;color:var(--dim)}
@@ -539,8 +547,8 @@
       <blockquote class="tt t-l mz">
         <span class="m"><span class="gx" data-t="인간답게"><span class="wd">인간답게</span></span></span>
         <span class="m i2"><span class="gx" data-t="살아야지."><span class="wd">살아야지.</span></span></span>
-        <span class="m"><span class="lt gx" data-t="하드웨어가 좀"><span class="wd">하드웨어가</span><span class="wd">좀</span></span></span>
-        <span class="m i1"><span class="lt gx" data-t="안 따라주지만."><span class="wd">안</span><span class="wd">따라주지만.</span></span></span>
+        <span class="m"><span class="gx" data-t="하드웨어가 좀"><span class="wd">하드웨어가</span><span class="wd">좀</span></span></span>
+        <span class="m i1"><span class="gx" data-t="안 따라주지만."><span class="wd">안</span><span class="wd">따라주지만.</span></span></span>
       </blockquote>
     </div>
   </div>
@@ -573,7 +581,7 @@
   <div class="grid2">
     <div class="k mono">PERSONALITY<b>성격</b></div>
     <div>
-      <div class="kw-row rv"><span>시니컬</span><span>농담</span><span>비효율 추구</span><span>건조한 능청</span></div>
+      <div class="kw-wrap"><div class="kw-row rv"><span>시니컬</span><span>농담</span><span>비효율 추구</span><span>건조한 능청</span></div></div>
       <div class="list">
         <div><span class="n mono">01</span><div><h4>붙임성은 의외로 좋은 타입.</h4><p><span class="ln"><span class="wv r4">처음</span> <span class="wv r6">보는</span> <span class="wv r5">사람과도</span> <span class="wv r1">십</span> <span class="wv r5">분이면</span> <span class="wv r3">아는</span> <span class="wv r1">사이처럼</span> <span class="wv r0">떠들</span> <span class="wv r7">수</span> <span class="wv r7">있다.</span> <span class="wv r2">말을</span> <span class="wv r3">잘</span> <span class="wv r2">걸고,</span> <span class="wv r2">잘</span> <span class="wv r2">받아주고.</span></span><span class="ln"><span class="wv r0">이상할</span> <span class="wv r6">정도로</span> <span class="wv r0">붙임성이</span> <span class="wv r2">좋은데,</span> <span class="wv r7">말투가</span> <span class="wv r2">묘하게</span> <span class="wv r3">건조하고</span> <span class="wv r7">표정도</span> <span class="wv r1">평온하다.</span> <span class="wv r0">진지한</span> <span class="wv r2">얼굴로</span> <span class="wv r1">개소리하는</span> <span class="wv r0">남자.</span></span></p></div></div>
         <div><span class="n mono">02</span><div><h4>최선을 다해 돈을 이상하게 쓰는 타입.</h4><p><span class="ln"><span class="wv r2">작동</span> <span class="wv r3">안</span> <span class="wv r1">하는</span> <span class="wv r1">고물을</span> <span class="wv r7">부르는</span> <span class="wv r6">값보다</span> <span class="wv r7">비싸게</span> <span class="wv r3">사고,</span> <span class="wv r6">만족스러워한다.</span></span><span class="ln"><span class="wv r4">이유를</span> <span class="wv r0">물으면</span> <span class="wv r0">농담</span> <span class="wv r7">같은</span> <span class="wv r0">대답이</span> <span class="wv r0">돌아오는데,</span> <span class="wv r4">솔직히</span> <span class="wv r0">이해는</span> <span class="wv r3">안</span> <span class="wv r7">될지도.</span></span></p></div></div>
@@ -729,7 +737,7 @@
 
 <div class="wlink">
   <a href="https://fatalgrid.com" target="_blank" rel="noopener"><span>세계관 문서 열람</span><span>↗</span></a>
-  <p>자세한 정보를 적어두었으나 사실 그냥 자기만족용으로 만든 사이트라 안읽으셔도 플레이에 지장 없습니다.</p>
+  <p>세계관 문서라곤 하나 사실 그냥 자기만족용으로 만든 사이트라 안읽으셔도 플레이에 지장 없습니다.</p>
 </div>
 
 
@@ -805,7 +813,7 @@
   <div class="sec-head mono"><span class="no">(P.4)</span><span class="lb ty"><span class="t">PERSONA GUIDE</span></span><span>페르소나 가이드</span></div>
   <h2 class="tt en t-en sec-title sv"><span class="m"><span class="gx" data-t="Persona">Persona</span></span><span class="m i2"><span class="sf gx" data-t="a field guide">a field guide</span></span><span class="kr-sub">페르소나 가이드</span></h2>
   <div class="grid2">
-    <div class="k mono">TEMPLATE<b>양식</b></div>
+    <div class="k"></div>
     <div>
       <div class="form">
         <div><b>이름</b><span></span></div>
@@ -844,8 +852,8 @@
     <div class="k mono">MEMO<b>제작자</b></div>
     <div>
       <h3>대충... SF사이버펑크디스토피아포스트아포칼립스좀비?크리쳐?액션물!! 입니다...</h3>
-      <p><span class="ln"><span class="wv r5">세스터스는</span> <span class="wv r2">친해지긴</span> <span class="wv r3">쉬우나</span> <span class="wv r0">가까워질수록</span> <span class="wv r5">방어기제</span> <span class="wv r6">때문에</span> <span class="wv r5">벽을</span> <span class="wv r0">치는</span> <span class="wv r5">요상한</span> <span class="wv r5">녀석입니다.</span></span><span class="ln"><span class="wv r7">벽을</span> <span class="wv r5">뚫고</span> <span class="wv r7">드가보세요!</span> <span class="wv r0">아니면</span> <span class="wv r0">티격태격</span> <span class="wv r1">싸우기도</span> <span class="wv r2">제법</span> <span class="wv r0">빡치고</span> <span class="wv r2">재미있습니다.</span></span><span class="ln"><span class="wv r6">또</span> <span class="wv r3">최근</span> <span class="wv r7">플레이해보면서</span> <span class="wv r4">느낀</span> <span class="wv r0">건데,</span> <span class="wv r0">그리드</span> <span class="wv r4">밖에서</span> <span class="wv r5">왔다는</span> <span class="wv r1">설정도</span> <span class="wv r3">제법</span> <span class="wv r3">괜찮은</span> <span class="wv r7">것</span> <span class="wv r7">같아요.</span></span></p>
-      <p><span class="ln"><span class="wv r7">첫</span> <span class="wv r1">제작이라</span> <span class="wv r2">부족한</span> <span class="wv r5">점이</span> <span class="wv r2">많은데,</span> <span class="wv r5">모쪼록</span> <span class="wv r6">잘</span> <span class="wv r3">부탁드립니다!</span></span></p>
+      <p class="pf">세스터스는 친해지긴 쉬우나 가까워질수록 방어기제 때문에 벽을 치는 요상한 녀석입니다.<br>벽을 뚫고 드가보세요! 아니면 티격태격 싸우기도 제법 빡치고 재미있습니다.<br>또 최근 플레이해보면서 느낀 건데, 그리드 밖에서 왔다는 설정도 제법 괜찮은 것 같아요.</p>
+      <p class="pf">첫 제작이라 부족한 점이 많은데, 모쪼록 잘 부탁드립니다!</p>
     </div>
   </div>
 </section>
@@ -957,6 +965,7 @@ root.classList.add('js-wv');
 var wio=new IntersectionObserver(function(es){
   es.forEach(function(e){
     if(!e.isIntersecting)return;wio.unobserve(e.target);
+    if(e.target.classList.contains('pf')){e.target.classList.add('on');return}
     var ws=$$('.wv',e.target);
     if(reduce){ws.forEach(function(w){w.classList.add('on')});return}
     for(var i=ws.length-1;i>0;i--){var j=(Math.random()*(i+1))|0,t=ws[i];ws[i]=ws[j];ws[j]=t}
@@ -964,7 +973,7 @@ var wio=new IntersectionObserver(function(es){
     ws.forEach(function(w,k){setTimeout(function(){w.classList.add('on')},k*per+Math.random()*40)});
   });
 },{threshold:0,rootMargin:'0px 0px -18% 0px'});
-$$('.ln').forEach(function(e){wio.observe(e)});
+$$('.ln,.pf').forEach(function(e){wio.observe(e)});
 /* 스크롤 타임라인 미지원 → 행/이미지 리빌 */
 if(!sda){
   root.classList.add('no-sda');
