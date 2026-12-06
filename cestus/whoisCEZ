@@ -675,7 +675,7 @@
   <hr class="rule">
   <div class="sec-head mono"><span class="no">(W.1)</span><span class="lb ty"><span class="t">SUBSCRIBER ZONING</span></span><span>그리드</span></div>
   <h2 class="tt en t-en sec-title sv"><span class="m"><span class="gx" data-t="The Grid">The Grid</span></span><span class="m i2"><span class="sf gx" data-t="four layers">four layers</span></span><span class="kr-sub">그리드</span></h2>
-  <p class="lead"><span class="ln"><span class="wv r4">인류</span> <span class="wv r1">최후의</span> <span class="wv r5">거점,</span> <span class="wv r5">그리드.</span></span><span class="ln"><span class="wv r7">도시는</span> <span class="wv r7">안쪽부터</span> <span class="wv r6">네</span> <span class="wv r3">겹.</span></span><span class="ln"><span class="wv r3">안으로</span> <span class="wv r2">갈수록</span> <span class="wv r5">공기가</span> <span class="wv r2">깨끗해지고,</span> <span class="wv r1">밖으로</span> <span class="wv r5">갈수록</span> <span class="wv r2">행정과</span> <span class="wv r6">멀어진다.</span></span></p>
+  <p class="lead"><span class="ln"><span class="wv r4">인류</span> <span class="wv r1">최후의</span> <span class="wv r5">거점,</span> <span class="wv r5">그리드.</span></span><span class="ln"><span class="wv r7">도시는</span> <span class="wv r7">안쪽부터</span> <span class="wv r6">네</span> <span class="wv r3">겹.</span></span><span class="ln"><span class="wv r1">밖으로</span> <span class="wv r5">갈수록</span> <span class="wv r2">행정과</span> <span class="wv r6">멀어진다.</span></span></p>
   <div class="rings holo" aria-hidden="true">
     <svg viewBox="0 0 200 200">
       <g class="sw"><path d="M100 100 L100 4 A96 96 0 0 1 168 32 Z" fill="#f2f1ee" fill-opacity=".05"/></g>
