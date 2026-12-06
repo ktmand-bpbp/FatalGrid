@@ -570,7 +570,7 @@
   <div class="grid2">
     <div class="k mono">IDENTITY<b>신상</b></div>
     <div class="list">
-      <div><span class="n mono">직업</span><span class="v">FIXER · 해결사 (SPECS-NET 등록 프리랜서)</span></div>
+      <div><span class="n mono">직업</span><span class="v">FIXER · 해결사</span></div>
       <div><span class="n mono">거주</span><span class="v">그리드-B 15구역, Nova Street</span></div>
       <div><span class="n mono">출신</span><span class="v">Grid-C.<small>어떤 경유로 Grid-B로 올라올 수 있었는지는 잘 말해주지 않는다. 솔직히 기억도 못한다.</small></span></div>
       <div><span class="n mono">생활</span><span class="v">브로커에게 의뢰를 받고 보수로 생활.<small>의뢰가 없는 날엔 동네 배회.</small></span></div>
@@ -727,7 +727,7 @@
 </section>
 
 <div class="wlink">
-  <a href="https://fatalgrid.com" target="_blank" rel="noopener"><span>세계관 문서 열람</span><span>↗</span></a>
+  <a href="https://fatalgrid.com/psionics" target="_blank" rel="noopener"><span>세계관 문서 열람</span><span>↗</span></a>
   <p>세계관 문서라곤 하나 사실 그냥 자기만족용으로 만든 사이트라 안읽으셔도 플레이에 지장 없습니다.</p>
 </div>
 
@@ -844,10 +844,9 @@
   <div class="grid2">
     <div class="k mono">PLAYLIST<b>BGM</b></div>
     <div class="list">
-      <!-- BGM 링크: 각 a 태그의 href="#" 자리에 주소를 넣으세요 -->
-      <div class="trk"><span class="n mono">01</span><a class="v" href="#" target="_blank" rel="noopener"><span class="tt1">Used to the Darkness</span><span class="sw"><small>Des Rocs</small><small class="pl">▶ LISTEN</small></span></a><span class="ic" aria-hidden="true">↗</span></div>
-      <div class="trk"><span class="n mono">02</span><a class="v" href="#" target="_blank" rel="noopener"><span class="tt1">Is Everybody going crazy</span><span class="sw"><small>Nothing but Thieves</small><small class="pl">▶ LISTEN</small></span></a><span class="ic" aria-hidden="true">↗</span></div>
-      <div class="trk"><span class="n mono">03</span><a class="v" href="#" target="_blank" rel="noopener"><span class="tt1">PH-1004</span><span class="sw"><small>Silica Gel</small><small class="pl">▶ LISTEN</small></span></a><span class="ic" aria-hidden="true">↗</span></div>
+      <div class="trk"><span class="n mono">01</span><a class="v" href="https://youtu.be/vGEsmrQnXUg" target="_blank" rel="noopener"><span class="tt1">Misty woman</span><span class="sw"><small>Aunt Cynthia's Cabin</small><small class="pl">▶ LISTEN</small></span></a><span class="ic" aria-hidden="true">↗</span></div>
+      <div class="trk"><span class="n mono">02</span><a class="v" href="https://youtu.be/D516nKlPUJ4" target="_blank" rel="noopener"><span class="tt1">Act calm</span><span class="sw"><small>OTE</small><small class="pl">▶ LISTEN</small></span></a><span class="ic" aria-hidden="true">↗</span></div>
+      <div class="trk"><span class="n mono">03</span><a class="v" href="#https://youtu.be/EpmgCz7vkFk" target="_blank" rel="noopener"><span class="tt1">PH-1004</span><span class="sw"><small>Silica Gel</small><small class="pl">▶ LISTEN</small></span></a><span class="ic" aria-hidden="true">↗</span></div>
     </div>
   </div>
   <div class="grid2">
