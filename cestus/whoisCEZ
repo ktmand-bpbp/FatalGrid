@@ -66,6 +66,7 @@
 .tt.en.t-hero .sf{font-size:.36em;letter-spacing:.12em}
 .tt.en.t-hero .m.i2{margin-top:.15em}
 .t-en{font-size:clamp(38px,10.6vw,78px)}
+.t-en.one{font-size:clamp(26px,8vw,60px);white-space:nowrap}
 .kr-sub{display:flex;align-items:baseline;gap:14px;margin:26px 0 0;font-size:15px;font-weight:600;letter-spacing:-.04em;color:var(--ink)}
 .kr-sub::before{content:"";width:28px;height:1px;background:var(--acc);flex-shrink:0;transform:translateY(-4px)}
 .kr-sub .acc{color:var(--acc)}
@@ -564,14 +565,14 @@
 <section class="sec">
   <hr class="rule">
   <div class="sec-head mono"><span class="no">(01)</span><span class="lb ty"><span class="t">PROFILE</span></span><span>프로필</span></div>
-  <h2 class="tt en t-en sec-title sv"><span class="m"><span class="gx" data-t="Profile">Profile</span></span><span class="m i2"><span class="sf gx" data-t="the hunter">the fixer</span></span><span class="kr-sub">프로필</span></h2>
+  <h2 class="tt en t-en sec-title sv"><span class="m"><span class="gx" data-t="Profile">Profile</span></span><span class="kr-sub">프로필</span></h2>
 
   <div class="grid2">
     <div class="k mono">IDENTITY<b>신상</b></div>
     <div class="list">
       <div><span class="n mono">직업</span><span class="v">FIXER · 해결사 (SPECS-NET 등록 프리랜서)</span></div>
       <div><span class="n mono">거주</span><span class="v">그리드-B 15구역, Nova Street</span></div>
-      <div><span class="n mono">출신</span><span class="v">Grid-C.<small>어떤 경유로 Grid-B로 올라올 수 있었는지는 잘 말해주지 않는다.</small></span></div>
+      <div><span class="n mono">출신</span><span class="v">Grid-C.<small>어떤 경유로 Grid-B로 올라올 수 있었는지는 잘 말해주지 않는다. 솔직히 기억도 못한다.</small></span></div>
       <div><span class="n mono">생활</span><span class="v">브로커에게 의뢰를 받고 보수로 생활.<small>의뢰가 없는 날엔 동네 배회.</small></span></div>
     </div>
   </div>
@@ -602,23 +603,6 @@
 <!-- ════════ PART 02 · WORLD ════════ -->
 <div class="band rev" aria-hidden="true"><div class="tr"><span>LIFE IS A <b>FREAKIN'</b> SUBSCRIPTION<i>/</i>LIFE IS A <b>FREAKIN'</b> SUBSCRIPTION<i>/</i></span><span>LIFE IS A <b>FREAKIN'</b> SUBSCRIPTION<i>/</i>LIFE IS A <b>FREAKIN'</b> SUBSCRIPTION<i>/</i></span></div></div>
 
-<div class="switch">
-  <div class="boot-ring">
-    <svg viewBox="0 0 100 100" aria-hidden="true">
-      <circle cx="50" cy="50" r="49" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width=".4"/>
-      <g class="r1"><circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="40 18 6 14"/></g>
-      <g class="r2"><circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width=".5" stroke-dasharray="1.5 2.5"/></g>
-      <circle class="prog" cx="50" cy="50" r="32" fill="none" stroke="currentColor" stroke-width="1.6" pathLength="100" stroke-dasharray="100" transform="rotate(-90 50 50)"/>
-    </svg>
-    <div class="cnt"></div>
-  </div>
-  <div class="boot-bar mono">
-    <div class="h"><span>LOADING</span><span></span></div>
-    <div class="seg"></div>
-    <div class="f"><span>세계관 파일 열람</span></div>
-  </div>
-</div>
-
 <div class="whero holo">
   <div class="img"><img src="https://i.postimg.cc/5NbMmdzH/back.png" alt="" aria-hidden="true"></div>
   <div class="whero-cap mono"><span><i></i>PAYMENT STATUS : <em>PENDING</em></span></div>
@@ -626,8 +610,7 @@
 
 <div class="wstory">
   <h3 class="tt en t-en sv"><span class="m"><span class="gx" data-t="Survival">Survival</span></span><span class="m i2"><span class="sf gx" data-t="by subscription.">by subscription.</span></span><span class="kr-sub">생존이 <span class="rd">구독제</span>인 세상.</span></h3>
-  <p class="lead"><span class="ln"><span class="wv r7">소행성</span> <span class="wv r1">충돌,</span> <span class="wv r1">그리고</span> <span class="wv r3">대멸종.</span></span></p>
-  <p class="mt14"><span class="ln"><span class="wv r3">세계의</span> <span class="wv r1">그나마</span> <span class="wv r4">멀쩡한</span> <span class="wv r1">부분</span> <span class="wv r2">중</span> <span class="wv r1">일부는</span> <span class="wv r0">초거대기업,</span> <span class="wv r6">Psionics</span> <span class="wv r3">Systems</span> <span class="wv r2">Corporation이</span> <span class="wv r6">샀다.</span></span><span class="ln"><span class="wv r5">모든</span> <span class="wv r2">것이</span> <b><span class="wv r3">월정액</span></b><span class="wv r1">.</span> <span class="wv r2">구독료를</span> <span class="wv r3">연체하면</span> <span class="wv r3">어떻게</span> <span class="wv r3">되냐고?</span> <span class="wv r1">죽지는</span> <span class="wv r3">않는다.</span></span><span class="ln"><span class="wv r0">다만</span> <span class="wv r6">이</span> <span class="wv r3">세상이</span> <span class="wv r3">원래</span> <span class="wv r7">얼마나</span> <b><span class="wv r3">별로인</span> <span class="wv r7">곳</span></b><span class="wv r0">인지</span> <span class="wv r1">더</span> <span class="wv r4">잘</span> <span class="wv r1">알게</span> <span class="wv r6">될</span> <span class="wv r3">뿐.</span></span></p>
+  <p class="lead"><span class="ln"><span class="wv r5">모든</span> <span class="wv r2">것이</span> <b><span class="wv r3">월정액</span></b><span class="wv r1">.</span> <span class="wv r2">구독료를</span> <span class="wv r3">연체하면</span> <span class="wv r3">어떻게</span> <span class="wv r3">되냐고?</span> <span class="wv r1">죽지는</span> <span class="wv r3">않는다.</span></span><span class="ln"><span class="wv r0">다만</span> <span class="wv r6">이</span> <span class="wv r3">세상이</span> <span class="wv r3">원래</span> <span class="wv r7">얼마나</span> <b><span class="wv r3">별로인</span> <span class="wv r7">곳</span></b><span class="wv r0">인지</span> <span class="wv r1">더</span> <span class="wv r4">잘</span> <span class="wv r1">알게</span> <span class="wv r6">될</span> <span class="wv r3">뿐.</span></span></p>
 </div>
 
 
@@ -643,12 +626,16 @@
     <div><span class="mono">03</span><b>기업독점도시</b></div>
   </div>
   <div class="grid2">
+    <div class="k mono">CORP<b>기업</b></div>
+    <div><p><span class="ln"><span class="wv r5">도시는</span> <span class="wv r2">초거대기업</span> <b><span class="wv r6">Psionics</span></b> <b><span class="wv r0">Systems</span></b> <b><span class="wv r1">Corporation,</span></b> <span class="wv r1">줄여서</span> <span class="wv r5">사이오닉이</span> <span class="wv r0">독점하고</span> <span class="wv r3">있습니다.</span></span></p></div>
+  </div>
+  <div class="grid2">
     <div class="k mono">CITY<b>그리드</b></div>
     <div><h3>도시는 그리드라 칭합니다.</h3><p><span class="ln"><b><span class="wv r1">A,</span> <span class="wv r0">B,</span> <span class="wv r7">C,</span> <span class="wv r0">D</span></b> <span class="wv r6">네</span> <span class="wv r3">구역으로</span> <span class="wv r6">나뉘어</span> <span class="wv r7">있고</span> <b><span class="wv r4">그리드-A가</span> <span class="wv r1">최상류</span> <span class="wv r2">거주층</span></b><span class="wv r5">,</span></span><span class="ln"><span class="wv r0">아래로</span> <span class="wv r2">내려갈수록</span> <span class="wv r7">환경이</span> <span class="wv r0">열악해집니다.</span></span></p></div>
   </div>
   <div class="grid2">
     <div class="k mono">CHIP<b>뉴럴 칩</b></div>
-    <div><p><span class="ln"><span class="wv r2">사람들은</span> <span class="wv r4">전부</span> <span class="wv r6">머리에</span> <b><span class="wv r0">칩</span></b><span class="wv r4">을</span> <span class="wv r5">하나씩</span> <span class="wv r7">박고</span> <span class="wv r0">살아갑니다.</span></span><span class="ln"><span class="wv r2">이</span> <span class="wv r2">칩이</span> <span class="wv r2">감각을</span> <span class="wv r7">필터링해</span> <span class="wv r1">주고</span> <span class="wv r4">질병도</span> <span class="wv r0">막아주는</span> <span class="wv r4">등</span> <span class="wv r0">여러</span> <span class="wv r1">기능을</span> <span class="wv r7">해서</span> <span class="wv r5">제법</span> <span class="wv r1">중요해요.</span></span><span class="ln"><span class="wv r3">기능들을</span> <span class="wv r7">쓰려면</span> <b><span class="wv r1">구독</span></b><span class="wv r5">을</span> <span class="wv r3">해야</span> <span class="wv r1">되고요.</span></span></p></div>
+    <div><p><span class="ln"><span class="wv r2">사람들은</span> <span class="wv r4">전부</span> <span class="wv r6">머리에</span> <b><span class="wv r0">칩</span></b><span class="wv r4">을</span> <span class="wv r5">하나씩</span> <span class="wv r7">박고</span> <span class="wv r0">살아갑니다.</span></span><span class="ln"><span class="wv r0">태어날</span> <span class="wv r1">때</span> <span class="wv r6">의무로</span> <span class="wv r6">이식되고,</span> <span class="wv r1">신분증이자</span> <span class="wv r3">지갑</span> <span class="wv r1">역할도</span> <span class="wv r6">합니다.</span></span><span class="ln"><span class="wv r2">이</span> <span class="wv r2">칩이</span> <span class="wv r2">감각을</span> <span class="wv r7">필터링해</span> <span class="wv r1">주고</span> <span class="wv r4">질병도</span> <span class="wv r0">막아주는</span> <span class="wv r4">등</span> <span class="wv r0">여러</span> <span class="wv r1">기능을</span> <span class="wv r7">해서</span> <span class="wv r5">제법</span> <span class="wv r1">중요해요.</span></span><span class="ln"><span class="wv r3">기능들을</span> <span class="wv r7">쓰려면</span> <b><span class="wv r1">구독</span></b><span class="wv r5">을</span> <span class="wv r3">해야</span> <span class="wv r1">되고요.</span></span></p></div>
   </div>
   <div class="grid2">
     <div class="k mono acc">ERROR<b>오류</b></div>
@@ -657,7 +644,7 @@
       <div class="list">
         <div><span class="n mono">01</span><span class="v">글리처<small>이 세계관의 좀비. 가슴에 코어라는 고효율 배터리가 형성되어 있습니다.</small></span></div>
         <div><span class="n mono">02</span><span class="v">글리처 헌터<small>위의 코어를 떼어서 파는 사람들.</small></span></div>
-        <div><span class="n mono">03</span><span class="v">스펙스<small>브로커 네트워크. 그리드 간 이동 중개, 부품 밀거래 등등이 오갑니다.</small></span></div>
+        <div><span class="n mono">03</span><span class="v">스펙스<small>브로커 네트워크. 그리드 간 이동 중개, 부품 밀거래, 코어 매입 등등이 오가고, 사냥 의뢰도 대부분 여기서 나옵니다.</small></span></div>
         <div><span class="n mono">04</span><span class="v">펄스<small>기업이 운용하는 무장 단체. 경비를 도맡기도 합니다.</small></span></div>
       </div>
     </div>
@@ -674,8 +661,7 @@
 <section class="sec">
   <hr class="rule">
   <div class="sec-head mono"><span class="no">(W.1)</span><span class="lb ty"><span class="t">SUBSCRIBER ZONING</span></span><span>그리드</span></div>
-  <h2 class="tt en t-en sec-title sv"><span class="m"><span class="gx" data-t="The Grid">The Grid</span></span><span class="m i2"><span class="sf gx" data-t="four layers">four layers</span></span><span class="kr-sub">그리드</span></h2>
-  <p class="lead"><span class="ln"><span class="wv r4">인류</span> <span class="wv r1">최후의</span> <span class="wv r5">거점,</span> <span class="wv r5">그리드.</span></span><span class="ln"><span class="wv r7">도시는</span> <span class="wv r7">안쪽부터</span> <span class="wv r6">네</span> <span class="wv r3">겹.</span></span><span class="ln"><span class="wv r1">밖으로</span> <span class="wv r5">갈수록</span> <span class="wv r2">행정과</span> <span class="wv r6">멀어진다.</span></span></p>
+  <h2 class="tt en t-en sec-title sv"><span class="m"><span class="gx" data-t="The Grid">The Grid</span></span><span class="kr-sub">그리드</span></h2>
   <div class="rings holo" aria-hidden="true">
     <svg viewBox="0 0 200 200">
       <g class="sw"><path d="M100 100 L100 4 A96 96 0 0 1 168 32 Z" fill="#f2f1ee" fill-opacity=".05"/></g>
@@ -692,7 +678,7 @@
       <text x="103" y="83" fill="#ff3a2f">A</text>
     </svg>
   </div>
-  <div class="zone" data-z="a"><div class="zl">A<small>CORE DISTRICT</small></div><p><span class="ln"><span class="wv r4">코어</span> <span class="wv r3">지구.</span></span><span class="ln"><span class="wv r3">최상위</span> <span class="wv r3">거주구역.</span></span><span class="ln"><span class="wv r1">글리처</span> <span class="wv r5">가</span> <span class="wv r2">나온</span> <span class="wv r2">적은</span> <span class="wv r3">없다.</span> <b><span class="wv r0">공식적으로는.</span></b></span></p></div>
+  <div class="zone" data-z="a"><div class="zl">A<small>CORE DISTRICT</small></div><p><span class="ln"><span class="wv r4">코어</span> <span class="wv r3">지구.</span></span><span class="ln"><span class="wv r1">글리처가</span> <span class="wv r2">나온</span> <span class="wv r2">적은</span> <span class="wv r3">없다.</span> <b><span class="wv r0">공식적으로는.</span></b></span></p></div>
   <div class="zone" data-z="b"><div class="zl">B<small>CITIZEN SECTOR</small></div><p><span class="ln"><span class="wv r5">일반</span> <span class="wv r2">시민</span> <span class="wv r3">거주구.</span></span><span class="ln"><span class="wv r0">30개</span> <span class="wv r4">구획.</span> <span class="wv r7">네온이</span> <span class="wv r2">거리를</span> <span class="wv r3">물들이고,</span> <span class="wv r1">연체자도</span> <span class="wv r4">어둠에</span> <span class="wv r2">숨을</span> <span class="wv r0">수</span> <span class="wv r4">있는</span> <span class="wv r0">예쁜</span> <span class="wv r2">거짓말</span> <span class="wv r6">같은</span> <span class="wv r1">거리.</span></span><span class="ln"><span class="wv r3">현재</span> <span class="wv r1">3개</span> <span class="wv r6">구획(7,12,17)</span> <span class="wv r5">봉쇄</span> <span class="wv r3">중.</span> <span class="wv r2">사유는</span> <span class="wv r3">"정비"라지만...</span> <b><span class="wv r1">정비치고는</span> <span class="wv r5">총성이</span> <span class="wv r7">잦다.</span></b></span></p></div>
   <div class="zone" data-z="c"><div class="zl">C<small>PUMP TOWN</small></div><p><span class="ln"><span class="wv r4">산업</span> <span class="wv r6">구역,</span> <span class="wv r5">펌프</span> <span class="wv r7">타운.</span></span><span class="ln"><span class="wv r0">댐</span> <span class="wv r7">하청</span> <span class="wv r4">노동자,</span> <span class="wv r0">수배자,</span> <span class="wv r6">갈</span> <span class="wv r5">곳</span> <span class="wv r2">없는</span> <span class="wv r6">사람들의</span> <span class="wv r1">동네.</span></span><span class="ln"><span class="wv r5">글리처</span> <span class="wv r4">발생</span> <span class="wv r2">확률은</span> <span class="wv r0">어느</span> <span class="wv r4">그리드나</span> <span class="wv r0">똑같다.</span></span><span class="ln"><span class="wv r7">다만</span> <span class="wv r0">여긴</span> <span class="wv r3">진압할</span> <span class="wv r4">인력이</span> <span class="wv r1">없어</span> <span class="wv r0">한번</span> <span class="wv r4">생긴</span> <span class="wv r1">놈이</span> <span class="wv r7">그대로</span> <span class="wv r1">눌러사는</span> <span class="wv r1">바람에</span> <span class="wv r5">개체수가</span> <span class="wv r6">많다.</span></span></p></div>
   <div class="zone d" data-z="d"><div class="zl">D<small>LOST BELT</small></div><p><span class="ln"><span class="wv r2">로스트</span> <span class="wv r3">벨트.</span></span><span class="ln"><span class="wv r5">방사능</span> <span class="wv r5">스모그로</span> <span class="wv r0">하늘이</span> <span class="wv r5">보랏빛인</span> <span class="wv r5">폐기</span> <span class="wv r1">구역.</span> <span class="wv r3">뼈대만</span> <span class="wv r4">남은</span> <span class="wv r0">냉각탑과</span> <span class="wv r1">기계</span> <span class="wv r1">잔해가</span> <span class="wv r7">산맥처럼</span> <span class="wv r3">솟아</span> <span class="wv r1">있다.</span></span><span class="ln"><span class="wv r6">사람이</span> <span class="wv r0">거의</span> <span class="wv r1">없으니</span> <span class="wv r4">글리처도</span> <span class="wv r2">거의</span> <span class="wv r1">없다.</span> <span class="wv r3">충돌</span> <span class="wv r5">전</span> <span class="wv r1">문명의</span> <span class="wv r3">잔해에서</span> <span class="wv r3">보물을</span> <span class="wv r0">건져</span> <span class="wv r3">인생을</span> <span class="wv r0">고쳐먹었다는</span> <span class="wv r2">사람의</span> <span class="wv r6">소문도</span> <span class="wv r5">있다.</span></span><span class="ln"><span class="wv r3">확률을</span> <span class="wv r1">묻는다면,</span> <span class="wv r5">글쎄.</span></span><span class="ln"><b><span class="wv r3">방사능</span> <span class="wv r1">차폐</span> <span class="wv r2">구독권부터</span> <span class="wv r2">결제하고</span> <span class="wv r7">생각해</span> <span class="wv r7">보시라.</span></b></span></p></div>
@@ -706,7 +692,7 @@
   <div class="grid2">
     <div class="k mono">NANO GLITCH<b>PSV-01</b></div>
     <div>
-      <p><span class="ln"><span class="wv r1">뉴럴</span> <span class="wv r0">칩은</span> <span class="wv r3">태어날</span> <span class="wv r4">때</span> <span class="wv r2">의무</span> <span class="wv r7">이식된다.</span> <span class="wv r2">신분증이자</span> <span class="wv r0">지갑이자</span> <span class="wv r6">신경계의</span> <span class="wv r3">일부.</span></span><span class="ln"><span class="wv r2">그런데</span> <span class="wv r0">그리드</span> <span class="wv r3">연도</span> <span class="wv r4">102년,</span> <span class="wv r5">어느</span> <span class="wv r3">신경망</span> <span class="wv r2">업데이트에</span> <span class="wv r1">버그가</span> <span class="wv r2">하나</span> <span class="wv r3">있었다.</span> <span class="wv r3">이름하여</span> <b><span class="wv r6">나노</span> <span class="wv r7">글리치,</span> <span class="wv r6">PSV-01.</span></b></span><span class="ln"><span class="wv r1">손이</span> <span class="wv r3">떨리고,</span> <span class="wv r7">살과</span> <span class="wv r1">기계가</span> <span class="wv r3">엉겨</span> <span class="wv r1">붙고.</span> <span class="wv r4">자아가</span> <span class="wv r7">무너지다</span> <span class="wv r0">그</span> <span class="wv r4">끝에</span> <span class="wv r6">남는</span> <span class="wv r3">것을</span> <span class="wv r2">사람들은</span> <b><span class="wv r4">글리처</span></b><span class="wv r7">라고</span> <span class="wv r4">부른다.</span></span></p>
+      <p><span class="ln"><span class="wv r0">그리드</span> <span class="wv r3">연도</span> <span class="wv r4">102년,</span> <span class="wv r5">어느</span> <span class="wv r3">신경망</span> <span class="wv r2">업데이트에</span> <span class="wv r1">버그가</span> <span class="wv r2">하나</span> <span class="wv r3">있었다.</span> <span class="wv r3">이름하여</span> <b><span class="wv r6">나노</span> <span class="wv r7">글리치,</span> <span class="wv r6">PSV-01.</span></b></span><span class="ln"><span class="wv r1">손이</span> <span class="wv r3">떨리고,</span> <span class="wv r7">살과</span> <span class="wv r1">기계가</span> <span class="wv r3">엉겨</span> <span class="wv r1">붙고.</span> <span class="wv r4">자아가</span> <span class="wv r7">무너진다.</span></span></p>
       <div class="cache holo"><span class="mono">CACHE PLAYBACK</span><p><span class="ln"><span class="wv r5">괴물이라고</span> <span class="wv r1">부르면</span> <span class="wv r0">편하다.</span> <span class="wv r2">문제는</span> <span class="wv r6">그</span> <span class="wv r5">중</span> <span class="wv r1">몇은</span> <b><span class="wv r6">말을</span> <span class="wv r5">한다는</span> <span class="wv r0">것.</span> <span class="wv r1">가끔은</span> <span class="wv r1">사람</span> <span class="wv r4">이름을</span> <span class="wv r5">부른다.</span></b></span><span class="ln"><span class="wv r5">하지만</span> <span class="wv r1">지성이</span> <span class="wv r1">남아있는</span> <span class="wv r6">건</span> <span class="wv r7">아니고,</span> <span class="wv r7">그저</span> <span class="wv r4">캐시가</span> <span class="wv r5">재생되는</span> <span class="wv r7">것일</span> <span class="wv r4">뿐이다.</span></span><span class="ln"><span class="wv r0">이</span> <span class="wv r2">바닥에서</span> <span class="wv r1">오래</span> <span class="wv r2">버틴</span> <span class="wv r0">사냥꾼일수록</span> <span class="wv r5">말을</span> <span class="wv r3">아낀다.</span></span></p></div>
     </div>
   </div>
@@ -716,16 +702,15 @@
 <section class="sec">
   <hr class="rule">
   <div class="sec-head mono"><span class="no">(W.3)</span><span class="lb ty"><span class="t">CORE ECONOMY</span></span><span>사냥 경제</span></div>
-  <h2 class="tt en t-en sec-title sv"><span class="m"><span class="gx" data-t="Core">Core</span></span><span class="m i2"><span class="sf gx" data-t="economy">economy</span></span><span class="kr-sub">시체에서 배터리가 나오는 경제학</span></h2>
+  <h2 class="tt en t-en one sec-title sv"><span class="m"><span class="gx" data-t="Core economy">Core economy</span></span><span class="kr-sub">시체에서 배터리가 나오는 경제학</span></h2>
   <div class="grid2">
     <div class="k mono">CORE<b>동력 코어</b></div>
-    <p><span class="ln"><span class="wv r1">글리처의</span> <span class="wv r6">심장부에는</span> <b><span class="wv r5">동력</span> <span class="wv r6">코어</span></b><span class="wv r5">가</span> <span class="wv r0">있다.</span> <span class="wv r2">시장에서는</span> <span class="wv r3">고성능</span> <span class="wv r1">배터리로</span> <span class="wv r3">통한다.</span></span><span class="ln"><span class="wv r7">전기가</span> <span class="wv r4">곧</span> <span class="wv r7">목숨인</span> <span class="wv r0">도시에서,</span> <span class="wv r0">이</span> <span class="wv r3">물건의</span> <span class="wv r4">수요는</span> <span class="wv r1">마를</span> <span class="wv r4">일이</span> <span class="wv r7">없다.</span></span><span class="ln"><span class="wv r1">출처는</span> <span class="wv r3">아무도</span> <span class="wv r0">묻지</span> <span class="wv r6">않는다.</span> <span class="wv r1">아마</span> <span class="wv r5">다들</span> <span class="wv r3">어렴풋</span> <span class="wv r2">알고</span> <span class="wv r1">있을</span> <span class="wv r7">테지.</span></span></p>
+    <p><span class="ln"><span class="wv r7">전기가</span> <span class="wv r4">곧</span> <span class="wv r7">목숨인</span> <span class="wv r0">도시에서,</span> <span class="wv r3">코어의</span> <span class="wv r4">수요는</span> <span class="wv r1">마를</span> <span class="wv r4">일이</span> <span class="wv r7">없다.</span></span><span class="ln"><span class="wv r1">출처는</span> <span class="wv r3">아무도</span> <span class="wv r0">묻지</span> <span class="wv r6">않는다.</span> <span class="wv r1">아마</span> <span class="wv r5">다들</span> <span class="wv r3">어렴풋</span> <span class="wv r2">알고</span> <span class="wv r1">있을</span> <span class="wv r7">테지.</span></span></p>
   </div>
   <div class="grid2">
     <div class="k mono">CONTRACT<b>의뢰</b></div>
     <div>
-      <p><span class="ln"><span class="wv r7">의뢰들은</span> <span class="wv r6">대부분</span> <span class="wv r0">브로커</span> <span class="wv r4">네트워크</span> <b><span class="wv r2">스펙스</span></b><span class="wv r6">를</span> <span class="wv r6">통한</span> <span class="wv r4">것.</span></span><span class="ln"><span class="wv r1">의뢰인은</span> <span class="wv r0">익명,</span> <span class="wv r7">보수는</span> <span class="wv r1">코어</span> <span class="wv r1">반납</span> <span class="wv r3">시</span> <span class="wv r5">자동</span> <span class="wv r4">입금.</span> <span class="wv r5">정보가</span> <span class="wv r7">틀리는</span> <span class="wv r0">날도</span> <span class="wv r7">있다.</span></span><span class="ln"><span class="wv r1">그게</span> <span class="wv r5">싫으면</span> <span class="wv r2">안</span> <span class="wv r7">받으면</span> <span class="wv r2">되는</span> <span class="wv r6">시스템이다.</span></span></p>
-      <p><span class="ln"><span class="wv r7">그렇게</span> <span class="wv r5">코어를</span> <span class="wv r7">뜯어</span> <span class="wv r1">브로커에게</span> <span class="wv r4">넘기고,</span> <span class="wv r7">그</span> <span class="wv r5">보수로</span> <span class="wv r1">살아가는</span> <span class="wv r1">프리랜서들이</span> <span class="wv r3">있다.</span> <b><span class="wv r3">글리처</span> <span class="wv r1">헌터.</span></b></span></p>
+      <p><span class="ln"><span class="wv r1">의뢰인은</span> <span class="wv r0">익명,</span> <span class="wv r7">보수는</span> <span class="wv r1">코어</span> <span class="wv r1">반납</span> <span class="wv r3">시</span> <span class="wv r5">자동</span> <span class="wv r4">입금.</span> <span class="wv r5">정보가</span> <span class="wv r7">틀리는</span> <span class="wv r0">날도</span> <span class="wv r7">있다.</span></span><span class="ln"><span class="wv r1">그게</span> <span class="wv r5">싫으면</span> <span class="wv r2">안</span> <span class="wv r7">받으면</span> <span class="wv r2">되는</span> <span class="wv r6">시스템이다.</span></span></p>
     </div>
   </div>
 </section>
@@ -734,9 +719,9 @@
 <section class="sec">
   <hr class="rule">
   <div class="sec-head mono"><span class="no">(W.4)</span><span class="lb ty"><span class="t">FACTION INDEX</span></span><span>세력</span></div>
-  <h2 class="tt en t-en sec-title sv"><span class="m"><span class="gx" data-t="Factions">Factions</span></span><span class="m i2"><span class="sf gx" data-t="who you’ll meet">who you’ll meet</span></span><span class="kr-sub">이 도시에서 마주칠 사람들</span></h2>
-  <div class="fac"><div class="fh"><b>PULSE</b><span class="fk">펄스</span></div><p><span class="ln"><span class="wv r3">기업의</span> <span class="wv r7">군대,</span> <span class="wv r3">즉</span> <span class="wv r5">사이오닉</span> <span class="wv r1">산하</span> <span class="wv r6">방위</span> <span class="wv r5">병력.</span></span><span class="ln"><span class="wv r5">유전자</span> <span class="wv r5">편집과</span> <span class="wv r4">최상급</span> <span class="wv r0">사이버네틱스로</span> <span class="wv r2">강화된</span> <span class="wv r5">엘리트로,</span> <span class="wv r7">전원</span> <span class="wv r1">칩</span> <span class="wv r2">연동으로</span> <span class="wv r2">감정이</span> <span class="wv r6">억제돼</span> <span class="wv r2">있다.</span></span><span class="ln"><span class="wv r2">검은</span> <span class="wv r2">강화복이</span> <span class="wv r6">현장에</span> <span class="wv r0">보인다면</span> <span class="wv r7">사건은</span> <span class="wv r1">이미</span> <span class="wv r5">끝났다는</span> <span class="wv r2">뜻이다.</span> <span class="wv r4">감정을</span> <span class="wv r2">안정성과</span> <span class="wv r6">맞바꾼</span> <span class="wv r7">이들.</span></span></p></div>
-  <div class="fac"><div class="fh"><b>SPEX</b><span class="fk">스펙스</span></div><p><span class="ln"><span class="wv r4">일감과</span> <span class="wv r4">소문이</span> <span class="wv r2">모이는</span> <span class="wv r5">곳.</span> <span class="wv r0">그리드</span> <span class="wv r3">간</span> <span class="wv r7">이동</span> <span class="wv r7">중개,</span> <span class="wv r2">부품</span> <span class="wv r0">밀거래,</span> <span class="wv r7">글리처</span> <span class="wv r2">코어</span> <span class="wv r2">매입을</span> <span class="wv r5">다루는</span> <span class="wv r4">브로커</span> <span class="wv r5">네트워크이다.</span></span><span class="ln"><span class="wv r7">사냥</span> <span class="wv r0">의뢰도</span> <span class="wv r1">대부분은</span> <span class="wv r4">여기서</span> <span class="wv r3">발행된다.</span> <span class="wv r1">신뢰가</span> <span class="wv r0">아니라</span> <span class="wv r5">이해관계로</span> <span class="wv r5">굴러가는</span> <span class="wv r2">시스템이라</span> <span class="wv r3">정보가</span> <span class="wv r6">틀려도</span> <span class="wv r3">어쩔</span> <span class="wv r7">수는</span> <span class="wv r6">없다.</span></span><span class="ln"><span class="wv r7">기본적으로</span> <span class="wv r6">익명이라</span> <span class="wv r2">애초에</span> <span class="wv r6">누구에게</span> <span class="wv r7">항의해야</span> <span class="wv r3">하는지도</span> <span class="wv r0">모를</span> <span class="wv r2">테다.</span></span></p></div>
+  <h2 class="tt en t-en sec-title sv"><span class="m"><span class="gx" data-t="Factions">Factions</span></span><span class="kr-sub">이 도시에서 마주칠 사람들</span></h2>
+  <div class="fac"><div class="fh"><b>PULSE</b><span class="fk">펄스</span></div><p><span class="ln"><span class="wv r5">유전자</span> <span class="wv r5">편집과</span> <span class="wv r4">최상급</span> <span class="wv r0">사이버네틱스로</span> <span class="wv r2">강화된</span> <span class="wv r5">엘리트로,</span> <span class="wv r7">전원</span> <span class="wv r1">칩</span> <span class="wv r2">연동으로</span> <span class="wv r2">감정이</span> <span class="wv r6">억제돼</span> <span class="wv r2">있다.</span></span><span class="ln"><span class="wv r2">검은</span> <span class="wv r2">강화복이</span> <span class="wv r6">현장에</span> <span class="wv r0">보인다면</span> <span class="wv r7">사건은</span> <span class="wv r1">이미</span> <span class="wv r5">끝났다는</span> <span class="wv r2">뜻이다.</span> <span class="wv r4">감정을</span> <span class="wv r2">안정성과</span> <span class="wv r6">맞바꾼</span> <span class="wv r7">이들.</span></span></p></div>
+  <div class="fac"><div class="fh"><b>SPEX</b><span class="fk">스펙스</span></div><p><span class="ln"><span class="wv r0">신뢰가</span> <span class="wv r1">아니라</span> <span class="wv r3">이해관계로</span> <span class="wv r0">굴러가는</span> <span class="wv r6">곳.</span></span><span class="ln"><span class="wv r0">애초에</span> <span class="wv r3">누구에게</span> <span class="wv r0">항의해야</span> <span class="wv r2">하는지도</span> <span class="wv r4">모를</span> <span class="wv r6">테다.</span></span></p></div>
   <div class="fac"><div class="fh"><b>PUREBORN</b><span class="fk">순수육체주의자</span></div><p><span class="ln"><span class="wv r4">신체</span> <span class="wv r5">개조와</span> <span class="wv r2">뉴럴</span> <span class="wv r7">칩을</span> <span class="wv r0">인간성</span> <span class="wv r1">훼손으로</span> <span class="wv r7">규정하는</span> <span class="wv r2">사람들.</span></span><span class="ln"><span class="wv r7">의무</span> <span class="wv r4">이식된</span> <span class="wv r2">칩을</span> <span class="wv r7">제거하는</span> <span class="wv r4">시술까지</span> <span class="wv r7">시도한다.</span> <span class="wv r5">성공률은</span> <span class="wv r4">낮고</span> <span class="wv r2">후유증은</span> <span class="wv r2">심각하지만,</span> <span class="wv r0">그게</span> <span class="wv r7">'진짜</span> <span class="wv r1">인간'의</span> <span class="wv r2">대가라고</span> <span class="wv r3">믿는다.</span></span><span class="ln"><span class="wv r7">개조된</span> <span class="wv r3">인간을</span> <span class="wv r3">이미</span> <span class="wv r4">죽은</span> <span class="wv r4">사람</span> <span class="wv r6">취급하는</span> <span class="wv r7">부류도</span> <span class="wv r5">있다.</span> <span class="wv r3">이미</span> <span class="wv r3">조금</span> <span class="wv r3">기계인</span> <span class="wv r4">사람</span> <span class="wv r6">입장에선</span> <span class="wv r1">듣기</span> <span class="wv r0">좋은</span> <span class="wv r4">이야기는</span> <span class="wv r6">아니다.</span></span></p></div>
   <div class="fac"><div class="fh"><b>SLAG</b><span class="fk">에코테러리스트</span></div><p><span class="ln"><span class="wv r0">사이오닉에</span> <span class="wv r1">맞선다며</span> <span class="wv r6">발전소와</span> <span class="wv r5">댐을</span> <span class="wv r4">노리는</span> <span class="wv r5">집단.</span></span><span class="ln"><span class="wv r4">기업에겐</span> <span class="wv r4">테러리스트,</span> <span class="wv r6">하위</span> <span class="wv r2">그리드</span> <span class="wv r4">일부</span> <span class="wv r0">주민에겐</span> <span class="wv r6">의적.</span> <span class="wv r1">실제로는</span> <span class="wv r1">둘</span> <span class="wv r2">다</span> <span class="wv r6">아니다.</span> <span class="wv r6">목적을</span> <span class="wv r7">위해서라면</span> <span class="wv r6">민간</span> <span class="wv r5">피해도</span> <span class="wv r5">감수하니까.</span></span><span class="ln"><span class="wv r7">펌프</span> <span class="wv r2">타운</span> <span class="wv r7">일대에</span> <span class="wv r4">거점이</span> <span class="wv r2">많고,</span> <span class="wv r1">가끔</span> <span class="wv r4">스펙스를</span> <span class="wv r1">통해</span> <span class="wv r7">사냥꾼에게</span> <span class="wv r1">호위</span> <span class="wv r2">의뢰를</span> <span class="wv r4">넣기도</span> <span class="wv r6">한다.</span></span></p></div>
 </section>
@@ -756,7 +741,7 @@
 <section class="sec">
   <hr class="rule">
   <div class="sec-head mono"><span class="no">(P.1)</span><span class="lb ty"><span class="t">SCENARIOS</span></span><span>도입부</span></div>
-  <h2 class="tt en t-en sec-title sv"><span class="m"><span class="gx" data-t="Scenarios">Scenarios</span></span><span class="m i2"><span class="sf gx" data-t="how it begins">how it begins</span></span><span class="kr-sub">도입부</span></h2>
+  <h2 class="tt en t-en sec-title sv"><span class="m"><span class="gx" data-t="Scenarios">Scenarios</span></span><span class="kr-sub">도입부</span></h2>
 
   <div class="grid2">
     <div class="k mono">EP.01<b>첫 번째 도입</b></div>
@@ -792,7 +777,7 @@
 <section class="sec">
   <hr class="rule">
   <div class="sec-head mono"><span class="no">(P.2)</span><span class="lb ty"><span class="t">MODELS</span></span><span>추천 모델</span></div>
-  <h2 class="tt en t-en sec-title sv"><span class="m"><span class="gx" data-t="Models">Models</span></span><span class="m i2"><span class="sf gx" data-t="recommended">recommended</span></span><span class="kr-sub">추천 모델</span></h2>
+  <h2 class="tt en t-en sec-title sv"><span class="m"><span class="gx" data-t="Models">Models</span></span><span class="kr-sub">추천 모델</span></h2>
 
   <div class="grid2">
     <div class="k mono">TEST ENV<b>테스트 환경</b></div>
@@ -807,19 +792,19 @@
 <section class="sec">
   <hr class="rule">
   <div class="sec-head mono"><span class="no">(P.3)</span><span class="lb ty"><span class="t">COMMANDS</span></span><span>기능</span></div>
-  <h2 class="tt en t-en sec-title sv"><span class="m"><span class="gx" data-t="Commands">Commands</span></span><span class="m i2"><span class="sf gx" data-t="in-chat keys">in-chat keys</span></span><span class="kr-sub">기능</span></h2>
+  <h2 class="tt en t-en sec-title sv"><span class="m"><span class="gx" data-t="Commands">Commands</span></span><span class="kr-sub">기능</span></h2>
   <div class="cmd"><span class="c"><i>/</i>사건</span><p>전개가 막혔을 때 사건 발생용.<br><code>!사건 일상</code> <code>!사건 소동</code> <code>!사건 위험</code> 세가지로 나뉩니다. 그냥 !사건 만 치셔도 알아서 나옵니다.</p></div>
   <div class="cmd"><span class="c"><i>/</i>임무</span><p>지금 받을 수 있는 의뢰 목록을 출력합니다.</p></div>
   <div class="cmd"><span class="c"><i>/</i>스킵</span><p>현재 진행 중인 사건이 너무 늘어질 때 스킵하고 얼추 마무리된 이후로 이동합니다.</p></div>
-  <div class="cmd"><span class="c"><i>/</i>정신차려</span><p><b>문체 머리깡</b> 용도입니다.</p></div>
-  <div class="cmd"><span class="c"><i>/</i>너누구야</span><p><b>캐해 머리깡</b> 용도입니다.</p></div>
+  <div class="cmd"><span class="c"><i>/</i>뭐라는거야</span><p>문체 <b>머리깡</b> 용도입니다.</p></div>
+  <div class="cmd"><span class="c"><i>/</i>정신차려</span><p>캐해 <b>머리깡</b> 용도입니다.</p></div>
 </section>
 
 <!-- 05 PERSONA -->
 <section class="sec">
   <hr class="rule">
   <div class="sec-head mono"><span class="no">(P.4)</span><span class="lb ty"><span class="t">PERSONA GUIDE</span></span><span>페르소나 가이드</span></div>
-  <h2 class="tt en t-en sec-title sv"><span class="m"><span class="gx" data-t="Persona">Persona</span></span><span class="m i2"><span class="sf gx" data-t="a field guide">a field guide</span></span><span class="kr-sub">페르소나 가이드</span></h2>
+  <h2 class="tt en t-en one sec-title sv"><span class="m"><span class="gx" data-t="Persona guide">Persona guide</span></span><span class="kr-sub">페르소나 가이드</span></h2>
   <div class="grid2">
     <div class="k"></div>
     <div>
@@ -837,7 +822,17 @@
   </div>
   <div class="grid2">
     <div class="k mono acc">NOTE<b>참고</b></div>
-    <div><p><span class="ln"><span class="wv r5">뉴럴</span> <span class="wv r0">칩은</span> <span class="wv r7">전</span> <span class="wv r6">시민</span> <span class="wv r0">의무</span> <span class="wv r4">이식입니다.</span> <span class="wv r2">"칩</span> <span class="wv r5">없음"을</span> <span class="wv r0">고르시려면</span> <span class="wv r6">순수육체주의자거나,</span> <span class="wv r5">Grid-A</span> <span class="wv r3">출신</span> <span class="wv r3">초!상류층</span> <span class="wv r7">설정을</span> <span class="wv r7">주시면</span> <span class="wv r3">됩니다.</span></span></p><p class="nt"><span class="lv">난이도 상</span>순수육체주의자<br><span class="lv">난이도 하</span>PULSE 전/현직 대원</p></div>
+    <div><p><span class="ln"><span class="wv r5">뉴럴</span> <span class="wv r0">칩은</span> <span class="wv r7">전</span> <span class="wv r6">시민</span> <span class="wv r0">의무</span> <span class="wv r4">이식입니다.</span> <span class="wv r2">"칩</span> <span class="wv r5">없음"을</span> <span class="wv r0">고르시려면</span> <span class="wv r6">순수육체주의자거나,</span> <span class="wv r5">Grid-A</span> <span class="wv r3">출신</span> <span class="wv r3">초!상류층</span> <span class="wv r7">설정을</span> <span class="wv r7">주시면</span> <span class="wv r3">됩니다.</span></span></p></div>
+  </div>
+  <div class="grid2">
+    <div class="k mono">RECOMMEND<b>추천 페르소나</b></div>
+    <div class="list">
+      <div><span class="n mono">01</span><div><h4>동료해결사</h4><p>이래저래 엮이기 좋습니다... 군부물/센가물/기타등등 임무가 존재하는 세계관에서 싸우고 다니길 좋아하시는 분이라면 재미있게 플레이하실 것 같습니다. 또 그냥 고양이 찾아주기 같은 소소한 임무만 해도 재밌어요!</p></div></div>
+      <div><span class="n mono">03</span><div><h4>브로커</h4><p>일적으로 이래저래 엮이기 좋습니다22.</p></div></div>
+      <div><span class="n mono">03</span><div><h4>어릴적 구면</h4><p>그가 Grid-C에 살 적 알던 사람. 첫사랑,그냥 친구, 가족... 높은 확률로 세스터스는 처음엔 기억 못 합니다.</p></div></div>
+      <div><span class="n mono">03</span><div><h4>전/현직 펄스 대원</h4><p>이런저런 검문이나 소동을 스무스하게 넘길 수 있어 난이도가 낮습니다.</p></div></div>
+      <div><span class="n mono">04</span><div><h4>순수육체주의자</h4><p>아무런 신체 개조가 없다면 자체 난이도가 제법 높다고 생각합니다. 개조인간과 개조인간을 배제하는 신념을 가진 인간이니 페르소나의 일방적혐관이 될 가능성이 높겠네요... 개인적으로 혐관일 시 정말 개빡치고 패고싶은 남자가 됩니다.</p></div></div>
+    </div>
   </div>
 </section>
 
@@ -860,9 +855,9 @@
     <div>
       <h3>대충... SF사이버펑크디스토피아포스트아포칼립스좀비?크리쳐?액션물!! 입니다...</h3>
       <p class="pf">첫 제작캐라 여러모로 애정 가는 친구인데 이번에 이식하게 되었습니다!</p>
-      <p class="pf">티격태격하기가 제법 빡치고 재미있어요. 정말 무슨 말을 해도 받아치는 은근 기존쎄남자...입니다.<br>
+      <p class="pf">건조한개소리, (얼핏) 날백수같은 남자... 정말 무슨 말을 해도 받아치는 은근 기존쎄라고 생각합니다.<br></p>
             그래서 딱뚝콱 여자아이로 갔을 때 특히 재미있었는데, 꼭 그런것만은 아니고 두루두루 상성이 좋다고 생각해요!</p>
-      <p class="pf">그렇다고 친해지기가 어렵느냐 하면? 그건 아닙니다.<br></p>
+      <p class="pf"><br></p>
       <p class="pf">여튼 즐겨주셨으면 좋겠습니다. 감사합니다!</p>
     </div>
   </div>
