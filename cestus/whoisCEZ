@@ -13,12 +13,26 @@
 
 @property --p{syntax:'<integer>';inherits:false;initial-value:100}
 
+/* ═══════════════════════════════════════════════
+   INTRO TIMELINE (초)
+   0.10  부트 카운트 시작 ─ 1.45 100% 도달
+   1.45  RED HIT 글리치 (0.32s)
+   1.80  CRT 셧다운 (0.55s) ─ 2.35 부트 완전 소멸
+   1.95  히어로 이미지 노출 + 플래시 + 스캔라인
+   2.20  CESTUS 슬램 ─ 2.40 FIXER 슬램
+   2.75  착지 글리치 버스트 (JS)
+   2.80  메타 라인 드로우 ─ 3.05 메타 텍스트
+   4.20  타이틀 상시 글리치 루프 시작
+   ═══════════════════════════════════════════════ */
+
+/* ---------- TOKENS ---------- */
 .fg{
   --bg:#0a0a0a;--ink:#f2f1ee;--txt:rgba(242,241,238,.64);--dim:rgba(242,241,238,.36);--rule:rgba(242,241,238,.12);
-  --acc:#ff3a2f;--acc-rgb:255,58,47;--gc:#00e5ff;--gr:#ff2a55;--orb:'Orbitron','Pretendard Variable',sans-serif;--disp:'Orbitron','Pretendard Variable',sans-serif;
-  --ease:cubic-bezier(.76,0,.24,1);--out:cubic-bezier(.16,1,.3,1);
+  --acc:#ff3a2f;--acc-rgb:255,58,47;--gc:#00e5ff;--gr:#ff2a55;
+  --disp:'Orbitron','Pretendard Variable',sans-serif;
   --sans:'Pretendard Variable','Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
   --mono:'DM Mono',Consolas,Menlo,monospace;
+  --ease:cubic-bezier(.76,0,.24,1);--out:cubic-bezier(.16,1,.3,1);--snap:cubic-bezier(.22,1,.36,1);
   position:relative;max-width:720px;margin:0 auto;overflow:hidden;overflow:clip;background:var(--bg);color:var(--txt);
   font-family:var(--sans);font-size:15px;line-height:1.9;letter-spacing:-.025em;word-break:keep-all;overflow-wrap:anywhere;
   -webkit-font-smoothing:antialiased;box-sizing:border-box
@@ -27,72 +41,74 @@
 .fg p{margin:0}
 .fg b,.fg .em{color:var(--ink);font-weight:600}
 .fg .acc{color:var(--acc)}
+.fg img{color:transparent;font-size:0}
+.fg img.broken{visibility:hidden}
 .mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;font-weight:400}
+.mz{margin:0}.mt14{margin-top:14px}.mt20{margin-top:20px}.mt54{margin-top:40px}
 
-/* ---------- 타이포 컴포지션 ---------- */
+/* ---------- TYPOGRAPHY ---------- */
 .tt{margin:0;font-weight:900;color:var(--ink);letter-spacing:-.105em;line-height:.92}
 .tt .m{display:block;overflow:hidden;padding:0 0 .06em;margin-bottom:-.06em}
 .tt .m>span{display:inline-block}
 .tt .i1{padding-left:16%}
 .tt .i2{padding-left:34%}
-.tt .i3{padding-left:52%}
-.tt .r{text-align:right}
-.tt .lt{font-weight:300;letter-spacing:-.085em}
-.tt .orb{font-family:var(--orb);font-weight:900;letter-spacing:.02em;font-size:.74em}
-.tt .acc{color:var(--acc)}
-.t-xl{font-size:clamp(62px,17vw,124px)}
 .t-l{font-size:clamp(48px,12.4vw,90px)}
-.t-m{font-size:clamp(34px,8.4vw,60px)}
 
-/* 타이핑 라벨 (작게만) */
-.ty{position:relative;display:inline-block;white-space:nowrap;vertical-align:top}
-.ty>.t{display:inline-block}
-.ty::after{content:"";position:absolute;top:.15em;bottom:.15em;left:100%;width:.55em;background:var(--ink);opacity:0}
-
-/* 레다크션 */
-.rd{display:inline-block;padding:0 .04em;background:linear-gradient(var(--acc),var(--acc)) no-repeat 0 0/100% 100%;color:var(--bg)}
-
-.ln{display:block}
-.rule{display:block;height:1px;margin:0;border:0;background:var(--rule);transform-origin:left}
-
-
-
-/* ---------- 영문 디스플레이 타이틀 ---------- */
 .tt.en{width:fit-content;max-width:100%;font-family:var(--disp);font-weight:900;text-transform:uppercase;letter-spacing:.01em;line-height:.98}
-.tt.en .sf{font-family:var(--disp);font-weight:400;letter-spacing:.04em;font-size:.62em;line-height:1.1;white-space:nowrap;color:var(--ink)}
-.tt.en .m.i2{padding-left:0;text-align:right}
 .tt.en .m{padding-bottom:.1em;margin-bottom:-.1em}
+.tt.en .m.i2{padding-left:0;text-align:right}
+.tt.en .sf{font-family:var(--disp);font-weight:400;letter-spacing:.04em;font-size:.62em;line-height:1.1;white-space:nowrap;color:var(--ink)}
 .t-hero{font-size:clamp(56px,16vw,118px)}
 .tt.en.t-hero .sf{font-size:.36em;letter-spacing:.12em}
 .tt.en.t-hero .m.i2{margin-top:.15em}
 .t-en{font-size:clamp(38px,10.6vw,78px)}
 .t-en.one{font-size:clamp(26px,8vw,60px);white-space:nowrap}
+
 .kr-sub{display:flex;align-items:baseline;gap:14px;margin:26px 0 0;font-size:15px;font-weight:600;letter-spacing:-.04em;color:var(--ink)}
-.kr-sub::before{content:"";width:28px;height:1px;background:var(--acc);flex-shrink:0;transform:translateY(-4px)}
-.kr-sub .acc{color:var(--acc)}
+.kr-sub::before{content:"";width:28px;height:1px;background:var(--acc);flex-shrink:0;transform:translateY(-4px);transform-origin:left}
 .sec-title{margin:56px 0 64px}
 .sec-title .kr-sub{font-family:var(--sans);text-transform:none;line-height:1.4}
-/* 에피소드 헤딩 */
+
 .ep-h{margin:0 0 18px;font-family:var(--disp);font-weight:800;font-size:clamp(20px,4.8vw,30px);line-height:1.15;letter-spacing:.02em;text-transform:uppercase;color:var(--ink)}
 .ep-h em{font-style:normal;font-weight:400;color:var(--txt)}
 
+/* 타이핑 라벨 — 스텝 수는 JS가 글자 수(--n)로 지정 */
+.ty{position:relative;display:inline-block;white-space:nowrap;vertical-align:top}
+.ty>.t{display:inline-block}
+.ty::after{content:"";position:absolute;top:.15em;bottom:.15em;left:100%;width:.55em;background:var(--acc);opacity:0}
 
-/* ---------- 단어 단위 랜덤 블러 리빌 / 홀로그램 라이즈 ---------- */
+/* 레다크션 */
+.rd{display:inline-block;padding:0 .04em;background:linear-gradient(var(--acc),var(--acc)) no-repeat 0 0/100% 100%;color:var(--bg)}
+.ln{display:block}
+.rule{display:block;height:1px;margin:0;border:0;background:var(--rule);transform-origin:left}
+
+/* ---------- GLITCH ---------- */
 .wv{display:inline-block}
 .holo{will-change:transform,filter}
-/* ---------- 글리치 (색은 여기서만) ---------- */
+/* FATAL GRID 로고식 RGB 스플릿:
+   빨강/시안 레이어가 본문 뒤에 ±2px로 상시 깔려 있고,
+   주기 끝에서 레이어가 조각나 튀고 본문은 가로로 찢어진다 */
 .gx{position:relative}
-.gx::before,.gx::after{content:attr(data-t);position:absolute;left:0;top:0;opacity:0;pointer-events:none;mix-blend-mode:screen;white-space:nowrap}
-.gx::before{color:var(--gc)}
-.gx::after{color:var(--gr)}
-.ca{text-shadow:-2px 0 rgba(0,229,255,.55),2px 0 rgba(255,42,85,.55)}
-.gt::before{animation:fgGtA 4.6s steps(1) 3.4s infinite}
-.gt::after{animation:fgGtB 4.6s steps(1) 3.4s infinite}
+.gx::before,.gx::after{content:attr(data-t);position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;pointer-events:none;white-space:nowrap;text-shadow:none}
+.gx::before{color:var(--gr);z-index:-1}
+.gx::after{color:var(--gc);z-index:-2}
+/* 영문 디스플레이 타이틀: 상시 스플릿 + 루프 */
+.tt.en{text-shadow:0 0 10px rgba(255,255,255,.3),0 0 40px rgba(0,229,255,.2),0 0 90px rgba(0,229,255,.08)}
+.tt.en .gx::before{animation:fgGR var(--gp,3.4s) steps(1) var(--gd,0s) infinite}
+.tt.en .gx::after{animation:fgGC var(--gp,3.4s) steps(1) var(--gd,0s) infinite}
+.tt.en .gx{animation:fgTear var(--gp,3.4s) steps(1) var(--gd,0s) infinite}
+.tt.en .m+.m .gx{--gd:1.3s}
+.sv .m:first-child .gx{--gp:4.6s}
+.hero .m:first-child .gx{--gd:2.2s}
+.hero .m+.m .gx{--gd:2.4s;--gp:4.1s}
+/* 호버 / 착지 / SKIP 도착: 강한 단발 버스트 */
+.gx.hov::before{animation:fgHovR .6s steps(1) 1 both!important}
+.gx.hov::after{animation:fgHovC .6s steps(1) 1 both!important}
 
-/* ---------- 진행바 ---------- */
+/* ---------- PROGRESS ---------- */
 .pbar{display:none}
 
-/* ---------- 스크롤 밴드 ---------- */
+/* ---------- MARQUEE BAND ---------- */
 .band{position:relative;overflow:hidden;padding:26px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:radial-gradient(ellipse at 50% 50%,rgba(0,229,255,.05),transparent 70%)}
 .band::before,.band::after{content:"";position:absolute;top:0;bottom:0;width:60px;z-index:2;pointer-events:none}
 .band::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
@@ -106,143 +122,51 @@
 .band .tr i:nth-of-type(3){animation:fgNeonB 3.7s steps(1) infinite}
 .band.rev .tr b:nth-of-type(1){animation:fgNeonA 6.1s steps(1) 1.3s infinite}
 
-/* ---------- 고정 씬 ---------- */
-.scene{position:relative}
-.pin{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
-.stmt .wd{display:inline-block;margin-right:.18em}
-.stmt .wd:last-child{margin-right:0}
-.stmt .m{overflow:visible}
-
-/* 월드 그리드 씬 */
-.wg .pin{align-items:center;text-align:center;padding:60px 20px;background:radial-gradient(ellipse at 50% 70%,rgba(242,241,238,.05),transparent 60%)}
-.floor{position:absolute;left:-80%;right:-80%;bottom:-2%;height:120%;background-image:linear-gradient(rgba(242,241,238,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(242,241,238,.22) 1px,transparent 1px);background-size:56px 56px;transform:perspective(700px) rotateX(68deg);transform-origin:50% 100%;-webkit-mask:linear-gradient(0deg,#000 15%,transparent 85%);mask:linear-gradient(0deg,#000 15%,transparent 85%);animation:fgFloor 3.2s linear infinite;pointer-events:none}
-.wg .kick{color:var(--dim);letter-spacing:.42em;margin-bottom:26px;position:relative}
-.wg .ttl{position:relative;font-family:var(--orb);font-weight:900;font-size:clamp(58px,15.5vw,112px);line-height:.98;letter-spacing:.03em;color:#fff}
-.wg .ttl span{display:block}
-.wg .enter{position:relative;display:inline-block;border-radius:999px;text-decoration:none;z-index:2;transition:background .35s var(--ease),color .35s var(--ease),letter-spacing .35s var(--ease);margin-top:34px;padding:12px 26px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);letter-spacing:.16em}
-.wg .enter:hover{background:transparent;color:var(--ink);letter-spacing:.26em}
-.wg .enter::after{display:none}
-.wg .foot2{position:absolute;left:24px;right:24px;bottom:22px;display:flex;justify-content:space-between;color:var(--dim)}
-
-
-/* ---------- JS 인터랙션 ---------- */
-.fg-cur{position:fixed;left:0;top:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:9999;opacity:0;transition:opacity .3s,width .3s var(--out),height .3s var(--out),margin .3s var(--out)}
-.fg-cur.on{opacity:1}
-.fg-cur.big{width:44px;height:44px;margin:-22px 0 0 -22px}
-.fg-trail{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9998}
-.rings svg{transition:transform .5s var(--out);transform-style:preserve-3d}
-.rg{transition:stroke .35s,stroke-opacity .35s,stroke-width .35s}
-.rings.hl-a .rg-a,.rings.hl-b .rg-b,.rings.hl-c .rg-c,.rings.hl-d .rg-d{stroke:#00e5ff;stroke-opacity:1;stroke-width:1.4}
-.zone{transition:background .35s var(--ease)}
-.zone.on{background:linear-gradient(90deg,rgba(242,241,238,.04),transparent)}
-.zone.on .zl{color:var(--acc)}
-.gx.hov::before{animation:fgHovA .55s steps(1) 1 both!important}
-.gx.hov::after{animation:fgHovB .55s steps(1) 1 both!important}
-@keyframes fgHovA{0%{opacity:.95;transform:translate(-6px,0);clip-path:inset(10% 0 60% 0)}25%{opacity:.95;transform:translate(5px,0);clip-path:inset(55% 0 20% 0)}50%{opacity:.9;transform:translate(-3px,0);clip-path:inset(30% 0 45% 0)}75%,100%{opacity:0}}
-@keyframes fgHovB{0%{opacity:.95;transform:translate(6px,0);clip-path:inset(45% 0 30% 0)}25%{opacity:.95;transform:translate(-5px,0);clip-path:inset(5% 0 72% 0)}50%{opacity:.9;transform:translate(3px,0);clip-path:inset(65% 0 10% 0)}75%,100%{opacity:0}}
-/* 스크롤 타임라인 미지원 → JS 리빌 */
-.js-wv .pf{opacity:0;transform:translateY(18px);filter:blur(4px);transition:opacity 1.2s var(--out),transform 1.2s var(--out),filter 1.2s var(--out)}
-.js-wv .pf.on{opacity:1;transform:none;filter:none}
-.js-wv .pf+.pf{transition-delay:.25s}
-.js-wv .wv{opacity:0;filter:blur(6px);transform:translateY(8px);transition:opacity .9s ease,filter .9s ease,transform .9s ease}
-.js-wv .wv.on{opacity:1;filter:none;transform:none}
-.no-sda .io{opacity:0;transform:translate3d(28px,0,0);filter:blur(6px);transition:opacity 1.1s var(--out),transform 1.1s var(--out),filter 1.1s var(--out)}
-.no-sda .io.holo{transform:translateY(60px) scale(.965);filter:blur(14px) brightness(1.4);transition:opacity 1.4s var(--out),transform 1.4s var(--out),filter 1.4s var(--out)}
-.no-sda .io.on{opacity:1;transform:none;filter:none}
-.skip{position:relative;padding:64px 26px 70px;text-align:center;border-bottom:1px solid var(--rule)}
-.skip .mono{display:block;color:var(--acc);margin-bottom:16px;letter-spacing:.2em}
-.skip p{font-size:clamp(16px,4vw,20px);font-weight:600;line-height:1.7;letter-spacing:-.04em;color:var(--ink)}
-.part{padding:90px 26px 40px;border-top:1px solid var(--rule)}
-.part .mono{display:flex;justify-content:space-between;color:var(--dim);margin-bottom:40px}
-.part .mono span:first-child{color:var(--acc)}
-.skip-btn{position:relative;display:inline-flex;align-items:center;gap:14px;margin-top:28px;padding:14px 34px;border:1px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font-family:var(--disp);font-weight:800;font-size:13px;letter-spacing:.32em;cursor:pointer;overflow:hidden;isolation:isolate;transition:color .35s var(--ease),letter-spacing .35s var(--ease)}
-.skip-btn::before{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease);z-index:-1}
-.skip-btn:hover{color:var(--bg);letter-spacing:.42em}
-.skip-btn:hover::before{transform:scaleX(1);transform-origin:left}
-.skip-btn i{font-style:normal;font-family:var(--mono);letter-spacing:0;animation:fgSkA 1.2s steps(2) infinite}
-@keyframes fgSkA{50%{opacity:.3}}
-/* SKIP 오버레이 */
-.fg-sk{position:fixed;inset:0;z-index:100000;pointer-events:none;overflow:hidden;font-family:'Orbitron','Pretendard Variable',sans-serif}
-.fg-sk .bg{position:absolute;inset:0;background:#050506;opacity:0;transition:opacity .18s linear}
-.fg-sk.on .bg{opacity:1}
-.fg-sk canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;opacity:0}
-.fg-sk canvas.on{opacity:1}
-.fg-sk .warp{position:absolute;inset:0;opacity:0;transition:opacity .2s}
-.fg-sk.on .warp{opacity:1}
-.fg-sk .warp i{position:absolute;bottom:-40%;width:1px;background:linear-gradient(0deg,transparent,currentColor,transparent);animation:fgWarp linear infinite}
-@keyframes fgWarp{from{transform:translateY(0)}to{transform:translateY(-180vh)}}
-.fg-sk .core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;opacity:0;width:90vw}
-.fg-sk.on .core{opacity:1}
-.fg-sk .big{position:relative;display:inline-block;font-weight:900;font-size:clamp(64px,19vw,180px);line-height:1;color:#fff;letter-spacing:.04em;text-shadow:-4px 0 rgba(0,229,255,.8),4px 0 rgba(255,42,85,.8);animation:fgSkShake .09s steps(2) infinite}
-.fg-sk .big::before,.fg-sk .big::after{content:attr(data-t);position:absolute;left:0;top:0;mix-blend-mode:screen}
-.fg-sk .big::before{color:#00e5ff;animation:fgSkSliceA .22s steps(1) infinite}
-.fg-sk .big::after{color:#ff2a55;animation:fgSkSliceB .26s steps(1) infinite}
-@keyframes fgSkShake{0%{transform:translate(3px,-1px)}50%{transform:translate(-3px,2px) skewX(-6deg)}100%{transform:translate(1px,0)}}
-@keyframes fgSkSliceA{0%{clip-path:inset(8% 0 70% 0);transform:translate(-14px,0)}33%{clip-path:inset(50% 0 30% 0);transform:translate(10px,0)}66%{clip-path:inset(78% 0 4% 0);transform:translate(-6px,0)}}
-@keyframes fgSkSliceB{0%{clip-path:inset(40% 0 42% 0);transform:translate(12px,0)}33%{clip-path:inset(4% 0 80% 0);transform:translate(-10px,0)}66%{clip-path:inset(62% 0 20% 0);transform:translate(7px,0)}}
-.fg-sk .code{margin-top:18px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.24em;color:rgba(255,255,255,.7)}
-.fg-sk .code b{color:#00e5ff;font-weight:400}
-.fg-sk .bar{width:min(320px,70vw);height:2px;margin:16px auto 0;background:rgba(255,255,255,.12);overflow:hidden}
-.fg-sk .bar i{display:block;height:100%;width:0;background:#fff;box-shadow:0 0 10px #00e5ff}
-.fg-sk .flash{position:absolute;inset:0;background:#fff;opacity:0}
-.fg-sk .flash.go{animation:fgSkFlash .35s ease-out}
-@keyframes fgSkFlash{0%{opacity:.85}100%{opacity:0}}
-.fg-sk.out .bg,.fg-sk.out .warp,.fg-sk.out .core{transition:none}
-.fg-sk.out{animation:fgSkOut .55s cubic-bezier(.76,0,.24,1) forwards}
-@keyframes fgSkOut{0%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 100% 0)}}
-.skip .arr{display:inline-block;margin-top:22px;font-family:var(--mono);color:var(--dim);animation:fgBob 1.6s ease-in-out infinite}
-@keyframes fgBob{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
-.mz{margin:0}.mt54{margin-top:54px}.mt14{margin-top:14px}.mt20{margin-top:20px}.mt26{margin-top:26px}.mt56{margin-top:56px}.bb{border-bottom:1px solid var(--rule)}
-/* ---------- HERO ---------- */
-.hero{position:relative;overflow:hidden}
-.hero-frame{position:relative;width:100%;padding-top:132%;background:#111}
-.hero-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.15) contrast(1.05);animation:fgImgIn 1.4s var(--ease) 2.05s both}
-.hero-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,0) 18%,rgba(10,10,10,0) 46%,rgba(10,10,10,.9) 78%,#0a0a0a 100%)}
-.hero-top{position:absolute;top:22px;left:26px;right:26px;display:grid;grid-template-columns:1fr 1fr 1fr;color:var(--ink);opacity:0;animation:fgIn .4s linear 2.5s forwards}
-.hero-top span:nth-child(2){text-align:center;color:var(--dim)}
-.hero-top span:nth-child(3){text-align:right}
-.hero-top .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acc);margin-right:8px;vertical-align:1px;animation:fgPulse 2s ease-in-out infinite}
-.hero-txt{position:absolute;left:26px;right:26px;bottom:28px}
-.hero .tt .m>span{animation:fgUpT 1s var(--out) both}
-.hero .tt .m:nth-child(1)>span{animation-delay:2.35s}
-.hero .tt .m:nth-child(2)>span{animation-delay:2.47s}
-.hero-meta{display:block;gap:6px 16px;margin-top:22px;padding-top:14px;position:relative;color:var(--dim)}
-.hero-meta::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--rule);transform-origin:left;animation:fgRuleT 1s var(--ease) 2.6s both}
-.hero-meta span{opacity:0;animation:fgIn .5s linear forwards}
-.hero-meta span:nth-child(1){animation-delay:2.9s;color:var(--ink)}
-.hero-meta span:nth-child(2){animation-delay:3s;text-align:right}
-.hero-meta span:nth-child(3){animation-delay:3.1s}
-.hero-meta span:nth-child(4){animation-delay:3.2s;text-align:right}
-
-/* 부트 (기존 유지, 모노톤) */
-.boot{position:fixed;inset:0;z-index:100001;background:#070707;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink);
-  animation:fgBootCol .2s steps(1) 1.45s forwards,fgBootOut .6s var(--ease) 1.9s forwards}
+/* ---------- BOOT ---------- */
+.boot{position:fixed;inset:0;z-index:100001;background:#070707;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink);transform-origin:50% 50%;
+  animation:fgBootHit .32s steps(1) 1.45s forwards,fgBootOff .55s cubic-bezier(.7,0,.3,1) 1.8s forwards}
 .boot-ring{position:relative;width:min(170px,40%);aspect-ratio:1;margin-bottom:34px}
 .boot-ring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .boot-ring .r1{animation:fgSpin 3.2s linear infinite;transform-origin:50% 50%}
 .boot-ring .r2{animation:fgSpin 8s linear infinite reverse;transform-origin:50% 50%}
-.boot-ring .prog{stroke-dasharray:100;stroke-dashoffset:100;animation:fgDash 1.45s cubic-bezier(.45,0,.2,1) .1s forwards}
-.cnt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--sans);font-weight:700;font-size:clamp(26px,6.4vw,38px);letter-spacing:-.06em;counter-reset:p var(--p);animation:fgCount 1.45s cubic-bezier(.45,0,.2,1) .1s both}
+.boot-ring .prog{stroke-dasharray:100;stroke-dashoffset:100;animation:fgDash 1.35s cubic-bezier(.45,0,.2,1) .1s forwards}
+.cnt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--sans);font-weight:700;font-size:clamp(26px,6.4vw,38px);letter-spacing:-.06em;counter-reset:p var(--p);animation:fgCount 1.35s cubic-bezier(.45,0,.2,1) .1s both}
 .cnt::after{content:counter(p) "%"}
 .boot-bar{width:min(360px,72%)}
 .boot-bar .h{display:flex;justify-content:space-between;margin-bottom:10px}
-.boot-bar .h span:last-child{color:rgba(242,241,238,.5)}
 .seg{position:relative;height:2px;background:rgba(255,255,255,.12)}
-.seg::after{content:"";position:absolute;inset:0;background:currentColor;transform-origin:left;transform:scaleX(0);animation:fgBar 1.45s cubic-bezier(.45,0,.2,1) .1s forwards}
+.seg::after{content:"";position:absolute;inset:0;background:currentColor;transform-origin:left;transform:scaleX(0);animation:fgBar 1.35s cubic-bezier(.45,0,.2,1) .1s forwards}
 .boot-bar .f{display:flex;justify-content:space-between;margin-top:10px;color:rgba(242,241,238,.4)}
 
-/* ---------- STATEMENT (명대사) ---------- */
+/* ---------- HERO ---------- */
+.hero{position:relative;overflow:hidden}
+.hero-frame{position:relative;width:100%;padding-top:132%;background:radial-gradient(ellipse at 50% 40%,rgba(242,241,238,.06),transparent 65%),#0d0d0e}
+.hero-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.15) contrast(1.05);animation:fgImgIn 1.7s var(--out) 1.95s both}
+/* 셧다운 직후 플래시 + 스캔라인 */
+.hero-frame::before,.hero-frame::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none}
+.hero-frame::before{background:#fff;opacity:0;animation:fgFlash .6s ease-out 2.05s both}
+.hero-frame::after{background:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 1px,transparent 1px 3px);opacity:.3;animation:fgScan 1.6s steps(8) 1.95s both}
+.hero-shade{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,0) 18%,rgba(10,10,10,0) 46%,rgba(10,10,10,.9) 78%,#0a0a0a 100%)}
+.hero-txt{position:absolute;z-index:3;left:26px;right:26px;bottom:28px}
+.hero .tt .m:nth-child(1)>span{animation:fgSlam .95s var(--out) 2.2s both,fgCa 1.3s var(--out) 2.2s both,fgTear var(--gp,3.4s) steps(1) var(--gd) infinite}
+.hero .tt .m:nth-child(2)>span{animation:fgSlam .95s var(--out) 2.4s both,fgTear var(--gp,3.4s) steps(1) var(--gd) infinite}
+.hero-meta{position:relative;display:block;margin-top:22px;padding-top:14px;color:var(--dim)}
+.hero-meta::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--acc);transform-origin:left;animation:fgRuleT .9s var(--ease) 2.8s both,fgRuleCol .6s linear 3.7s forwards}
+.hero-meta span{color:var(--ink);opacity:0;animation:fgIn .5s linear 3.05s forwards}
+
+/* ---------- STATEMENT (pinned) ---------- */
+.scene{position:relative}
+.pin{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
 .stmt .stmt-in{padding:0 26px}
-.stmt-top{display:flex;justify-content:space-between;margin-bottom:46px;color:var(--dim)}
-.stmt-top span:first-child{color:var(--ink)}
-.stmt-foot{display:flex;justify-content:space-between;margin-top:46px;color:var(--dim)}
+.stmt .m{overflow:visible}
+.stmt .wd{display:inline-block;margin-right:.18em}
+.stmt .wd:last-child{margin-right:0}
 
 /* ---------- SECTION ---------- */
 .sec{position:relative;padding:28px 26px 84px}
 .sec-head{display:grid;grid-template-columns:64px 1fr auto;align-items:baseline;padding:0 0 14px;color:var(--dim)}
 .sec-head .no{color:var(--acc)}
 .sec-head .lb{color:var(--ink)}
-.sec-title{margin:56px 0 64px}
 .grid2{display:grid;grid-template-columns:30% 1fr;gap:0 24px;padding:26px 0;position:relative}
 .grid2::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--rule);transform-origin:left}
 .grid2>.k{color:var(--dim);padding-top:3px}
@@ -251,8 +175,21 @@
 .grid2 h3.acc{color:var(--acc)}
 .grid2 p+p{margin-top:14px}
 .lead{font-size:18px;line-height:1.7;color:var(--ink);font-weight:500;letter-spacing:-.045em}
+.aside{margin-top:18px;font-size:13.5px;color:var(--dim)}
 
 /* 리스트 */
+.list{list-style:none;margin:0;padding:0}
+.list>div,.list>li{position:relative;display:grid;grid-template-columns:34px 1fr;gap:0 12px;padding:16px 0}
+.list>div::before,.list>li::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--rule);transform-origin:left}
+.grid2>.list>:first-child::before,.grid2>div>.form:first-child>:first-child::before{display:none}
+.grid2>.list>:first-child,.grid2>div>.form:first-child>:first-child{padding-top:0}
+.list .n{color:var(--dim);padding-top:4px}
+.list .v{color:var(--ink)}
+.list .v small{display:block;font-size:14px;color:var(--txt);margin-top:4px}
+.list h4{margin:0 0 4px;font-weight:700;font-size:16.5px;letter-spacing:-.045em;color:var(--ink);line-height:1.5}
+.list p{font-size:14.5px}
+
+/* 트랙 */
 .trk{grid-template-columns:34px 1fr auto!important;align-items:start;transition:background .4s var(--ease),padding .4s var(--ease)}
 .trk .v{color:var(--ink);text-decoration:none;display:block}
 .trk .v::after{content:"";position:absolute;inset:0}
@@ -265,33 +202,16 @@
 .trk:hover .tt1{color:var(--acc);transform:translateX(4px)}
 .trk:hover .sw small{transform:translateY(-100%)}
 .trk:hover .ic{color:var(--acc);transform:translate(3px,-3px)}
-.list.mt54{margin-top:40px}
-.nt{margin-top:16px;font-size:14px;line-height:2;color:var(--ink)}
-.nt .lv{display:inline-block;min-width:5.2em;margin-right:12px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--dim)}
-.grid2>.list>:first-child::before,.grid2>div>.form:first-child>:first-child::before{display:none}
-.grid2>.list>:first-child,.grid2>div>.form:first-child>:first-child{padding-top:0}
-.list>div,.list>li{position:relative;display:grid;grid-template-columns:34px 1fr;gap:0 12px;padding:16px 0}
-.list>div::before,.list>li::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--rule)}
-.list{list-style:none;margin:0;padding:0}
-.list .n{color:var(--dim);padding-top:4px}
-.list .v{color:var(--ink)}
-.list .v small{display:block;font-size:14px;color:var(--txt);margin-top:4px}
-.list h4{margin:0 0 4px;font-weight:700;font-size:16.5px;letter-spacing:-.045em;color:var(--ink);line-height:1.5}
-.list p{font-size:14.5px}
 
-.kw-row{display:flex;flex-wrap:wrap;gap:0 18px;margin:0 0 22px;font-weight:700;font-size:clamp(22px,5.4vw,30px);letter-spacing:-.06em;color:var(--ink);line-height:1.35}
+/* 키워드 */
 .kw-wrap{container-type:inline-size}
-.kw-row{flex-wrap:nowrap!important;white-space:nowrap;gap:0 .5em!important;font-size:clamp(14px,4.2vw,20px)!important}
-@supports (font-size:1cqi){.kw-row{font-size:min(28px,4.7cqi)!important}}
-.kw-row span{white-space:nowrap}
+.kw-row{display:flex;flex-wrap:nowrap;white-space:nowrap;gap:0 .5em;margin:0 0 22px;font-weight:700;font-size:clamp(14px,4.2vw,20px);letter-spacing:-.06em;color:var(--ink);line-height:1.35}
+@supports (font-size:1cqi){.kw-row{font-size:min(28px,4.7cqi)}}
 .kw-row span:not(:last-child)::after{content:"/";margin-left:.5em;color:var(--dim);font-weight:300}
-
-.ep-t{margin:0 0 18px}
-.aside{margin-top:18px;font-size:13.5px;color:var(--dim)}
 
 /* 모델 */
 .mdl{position:relative;padding:22px 0}
-.mdl::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--rule)}
+.mdl::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--rule);transform-origin:left}
 .mdl-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}
 .mdl-h .n{font-family:var(--disp);font-weight:700;font-size:clamp(16px,4vw,22px);letter-spacing:.02em;text-transform:uppercase;color:var(--ink);line-height:1.3}
 .mdl-h .g{flex-shrink:0;color:var(--dim)}
@@ -299,12 +219,14 @@
 .mdl-h .g.good{color:var(--ink)}
 .mdl .bar{position:relative;height:1px;margin:0 0 12px;background:rgba(242,241,238,.1)}
 .mdl .bar i{position:absolute;left:0;top:-.5px;height:2px;background:var(--ink);transform-origin:left}
-.mdl .bar.b5 i{width:100%;background:var(--acc)}.mdl .bar.b4 i{width:76%}.mdl .bar.b3 i{width:52%;background:rgba(242,241,238,.5)}
+.mdl .bar.b5 i{width:100%;background:var(--acc);box-shadow:0 0 10px rgba(var(--acc-rgb),.6)}
+.mdl .bar.b4 i{width:76%}
+.mdl .bar.b3 i{width:52%;background:rgba(242,241,238,.5)}
 .mdl p{font-size:14.5px}
 
 /* 커맨드 */
 .cmd{position:relative;display:grid;grid-template-columns:30% 1fr;gap:0 24px;padding:22px 0}
-.cmd::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--rule)}
+.cmd::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--rule);transform-origin:left}
 .cmd .c{font-weight:800;font-size:28px;letter-spacing:-.07em;color:var(--ink);line-height:1.15}
 .cmd .c i{font-style:normal;color:var(--acc)}
 .cmd p{font-size:14.5px}
@@ -312,7 +234,7 @@
 
 /* 폼 */
 .form>div{position:relative;display:grid;grid-template-columns:42% 1fr;gap:0 16px;padding:12px 0}
-.form>div::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--rule)}
+.form>div::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--rule);transform-origin:left}
 .form b{font-weight:600}
 .form span{color:var(--dim);font-size:13.5px}
 
@@ -320,21 +242,9 @@
 .foot span:first-child{color:var(--ink)}
 .foot.end{justify-content:center;align-items:center;letter-spacing:.3em;min-height:38vh}
 
-/* ---------- 전환 ---------- */
-.switch{position:relative;padding:90px 26px 80px;display:flex;flex-direction:column;align-items:center;color:var(--ink);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.switch .boot-ring{width:120px;margin-bottom:28px}
-.switch .cnt{font-size:24px}
-.switch .boot-bar{width:min(340px,88%)}
-
 /* ---------- WORLD ---------- */
-.wtitle{padding:70px 26px 60px}
-.wtitle .sub{display:flex;justify-content:space-between;margin-top:40px;color:var(--dim)}
-.wtitle .sub span:first-child{color:var(--ink)}
 .whero{position:relative;overflow:hidden;margin:0 26px}
 .whero .img{overflow:hidden;background:radial-gradient(ellipse at 50% 120%,rgba(242,241,238,.07),transparent 60%),linear-gradient(rgba(242,241,238,.05) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(242,241,238,.05) 1px,transparent 1px) 0 0/40px 40px,#0d0d0e}
-.fg img{color:transparent;font-size:0}
-.fg img.broken{visibility:hidden}
-.hero-frame{background:radial-gradient(ellipse at 50% 40%,rgba(242,241,238,.06),transparent 65%),#0d0d0e}
 .whero img{width:100%;height:440px;object-fit:cover;display:block;filter:grayscale(.2)}
 .whero-cap{display:flex;justify-content:space-between;padding:12px 0 0;color:var(--dim)}
 .whero-cap em{font-style:normal;color:var(--acc)}
@@ -342,10 +252,7 @@
 .wstory{padding:54px 26px 30px}
 .wstory .tt{margin-bottom:40px}
 
-.wdoc{position:relative;margin-top:18px;max-width:420px;font-size:12.5px;line-height:1.8;color:var(--dim)}
-.wdoc b{display:block;margin-bottom:4px;font-size:13px;font-weight:600;color:var(--ink)}
 .wlink{padding:30px 26px 80px;text-align:center}
-.wlink p{margin-top:16px}
 .wlink a{display:inline-flex;gap:18px;justify-content:space-between;align-items:center;padding:12px 24px;border:1px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;letter-spacing:-.03em;transition:background .35s var(--ease),color .35s}
 .wlink a span:last-child{font-weight:300;transition:transform .45s var(--ease)}
 .wlink a:hover{background:var(--ink);color:var(--bg)}
@@ -356,163 +263,203 @@
 .chain div{position:relative;padding-top:14px}
 .chain div::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--rule)}
 .chain div::after{content:"";position:absolute;top:0;left:0;width:100%;height:1px;background:var(--ink);transform-origin:left}
+.chain div:last-child::after{background:var(--acc);box-shadow:0 0 8px rgba(var(--acc-rgb),.7)}
 .chain .mono{display:block;color:var(--dim)}
 .chain b{display:block;font-weight:700;font-size:clamp(17px,4.4vw,24px);letter-spacing:-.06em;line-height:1.35}
 
-/* 링 */
-.rings{width:min(300px,84%);aspect-ratio:1;margin:20px auto 30px}
-.rings svg{width:100%;height:100%;overflow:visible;display:block}
-.rings .rot{transform-origin:50% 50%;animation:fgSpin 60s linear infinite}
-.rings .rot2{transform-origin:50% 50%;animation:fgSpin 40s linear infinite reverse}
-.rings .sw{transform-origin:50% 50%;animation:fgSpin 7s linear infinite}
-.rings text{font-family:'DM Mono',monospace;font-size:5.6px;letter-spacing:.6px}
-
-.zone{position:relative;display:grid;grid-template-columns:30% 1fr;gap:0 24px;padding:24px 0}
-.zone::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--rule)}
-.zone .zl{font-family:var(--disp);font-weight:900;font-size:58px;line-height:.85;letter-spacing:0;color:var(--ink)}
+.zone{position:relative;display:grid;grid-template-columns:30% 1fr;gap:0 24px;padding:24px 0;transition:background .35s var(--ease)}
+.zone::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--rule);transform-origin:left}
+.zone .zl{font-family:var(--disp);font-weight:900;font-size:58px;line-height:.85;letter-spacing:0;color:var(--ink);transition:color .3s}
 .zone .zl small{display:block;margin-top:14px;font-family:var(--mono);font-size:10.5px;font-weight:400;letter-spacing:.04em;color:var(--dim)}
 .zone.d .zl{color:var(--dim)}
 .zone p{font-size:14.5px}
+.zone.on{background:linear-gradient(90deg,rgba(242,241,238,.04),transparent)}
+.zone.on .zl{color:var(--acc)}
 
 .cache{margin-top:22px;padding:18px 0 0;border-top:1px solid rgba(var(--acc-rgb),.5)}
 .cache .mono{color:var(--acc);display:block;margin-bottom:8px}
 
-.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:0 12px;margin:4px 0 24px;position:relative}
-.flow div{position:relative;padding-top:16px}
-.flow div::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--rule)}
-.flow div::after{content:"";position:absolute;top:-3px;left:0;width:7px;height:7px;border-radius:50%;background:var(--ink)}
-.flow div:last-child::after{background:var(--acc)}
-.flow .mono{display:block;color:var(--dim)}
-.flow b{font-weight:700;font-size:16px;letter-spacing:-.05em}
-
 .fac{position:relative;padding:24px 0}
-.fac::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--rule)}
+.fac::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--rule);transform-origin:left}
 .fac .fh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
 .fac .fh b{font-family:var(--disp);font-weight:800;font-size:clamp(28px,7vw,44px);letter-spacing:.01em;line-height:1.1}
 .fac .fh .fk{font-size:14px;font-weight:600;color:var(--txt)}
-.fac .fh .mono{color:var(--dim)}
 .fac p{font-size:14.5px}
 
-/* ---------- 스크롤 연동 ---------- */
-@supports (animation-timeline: view()){
-  /* 진행바 */
-  .pbar{display:block;position:sticky;top:0;z-index:60;height:2px;margin-bottom:-2px;background:var(--ink);transform-origin:left;animation:fgBar linear both;animation-timeline:scroll(nearest)}
-  /* 섹션 타이틀 글리치 버스트 */
-  .sv .gx::before{animation:fgGxA linear both;animation-timeline:view();animation-range:entry 30% cover 55%}
-  .sv .gx::after{animation:fgGxB linear both;animation-timeline:view();animation-range:entry 30% cover 55%}
+/* ---------- SKIP ---------- */
+.skip{position:relative;padding:64px 26px 70px;text-align:center;border-bottom:1px solid var(--rule)}
+.skip p{font-size:clamp(16px,4vw,20px);font-weight:600;line-height:1.7;letter-spacing:-.04em;color:var(--ink)}
+.skip .arr{display:inline-block;margin-top:22px;font-family:var(--mono);color:var(--dim);animation:fgBob 1.6s ease-in-out infinite}
+.skip-btn{position:relative;display:inline-flex;align-items:center;gap:14px;margin-top:28px;padding:14px 34px;border:1px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font-family:var(--disp);font-weight:800;font-size:13px;letter-spacing:.32em;cursor:pointer;overflow:hidden;isolation:isolate;transition:color .35s var(--ease),letter-spacing .35s var(--ease)}
+.skip-btn::before{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease);z-index:-1}
+.skip-btn:hover{color:var(--bg);letter-spacing:.42em}
+.skip-btn:hover::before{transform:scaleX(1);transform-origin:left}
+.skip-btn{text-shadow:-1.5px 0 rgba(255,42,77,.7),1.5px 0 rgba(0,229,255,.7);animation:fgBtnJit 2.8s steps(1) 1.2s infinite}
+.skip-btn:hover{text-shadow:-2.5px 0 rgba(255,42,77,.9),2.5px 0 rgba(0,229,255,.9)}
+.skip-btn i{font-style:normal;font-family:var(--mono);letter-spacing:0;animation:fgSkA 1.2s steps(2) infinite}
+.part{padding:90px 26px 40px;border-top:1px solid var(--rule)}
+.part .mono{display:flex;justify-content:space-between;color:var(--dim);margin-bottom:40px}
+.part .mono span:first-child{color:var(--acc)}
 
-  /* 행 슬라이드 인 */
-  .list>div,.list>li,.mdl,.cmd,.form>div,.zone,.fac,.grid2>.k,.chain div,.flow div{animation:fgSlideIn both;animation-timing-function:cubic-bezier(.22,1,.36,1);animation-timeline:view();animation-range:entry 0% cover 32%}
-  .ep-h{animation:fgWipe linear both;animation-timeline:view();animation-range:entry 20% entry 75%}
-  .kr-sub{animation:fgSlideIn both;animation-timing-function:cubic-bezier(.22,1,.36,1);animation-timeline:view();animation-range:entry 10% entry 70%}
-  /* 히어로 이탈 패럴랙스 */
-  .hero-txt{animation:fgHeroOut linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
-  .hero-frame img{animation:fgImgIn 1.4s var(--ease) 2.05s both,fgImgOut linear both;animation-timeline:auto,view();animation-range:normal,exit 0% exit 100%}
-  /* 밴드 */
-  /* 고정 씬 */
-  .scene.stmt{height:230vh;view-timeline-name:--st}
-  .scene.wg{height:210vh;view-timeline-name:--wg}
+/* SKIP 오버레이 (body에 생성) */
+.fg-sk{position:fixed;inset:0;z-index:100000;pointer-events:none;overflow:hidden;font-family:'Orbitron','Pretendard Variable',sans-serif}
+.fg-sk .bg{position:absolute;inset:0;background:#050506;opacity:0;transition:opacity .14s linear}
+.fg-sk.on .bg{opacity:1}
+.fg-sk canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;opacity:0}
+.fg-sk canvas.on{opacity:1}
+.fg-sk .warp{position:absolute;inset:0;opacity:0;transition:opacity .2s}
+.fg-sk.on .warp{opacity:1}
+.fg-sk .warp i{position:absolute;bottom:-40%;width:1px;background:linear-gradient(0deg,transparent,currentColor,transparent);animation:fgWarp linear infinite}
+.fg-sk .core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;opacity:0;width:90vw}
+.fg-sk.on .core{opacity:1}
+.fg-sk .big{position:relative;display:inline-block;font-weight:900;font-size:clamp(64px,19vw,180px);line-height:1;color:#fff;letter-spacing:.04em;text-shadow:-4px 0 rgba(0,229,255,.8),4px 0 rgba(255,42,85,.8);animation:fgSkShake .09s steps(2) infinite}
+.fg-sk .big::before,.fg-sk .big::after{content:attr(data-t);position:absolute;left:0;top:0;mix-blend-mode:screen}
+.fg-sk .big::before{color:#00e5ff;animation:fgSkSliceA .22s steps(1) infinite}
+.fg-sk .big::after{color:#ff2a55;animation:fgSkSliceB .26s steps(1) infinite}
+.fg-sk .code{margin-top:18px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.24em;color:rgba(255,255,255,.7)}
+.fg-sk .code b{color:#00e5ff;font-weight:400}
+.fg-sk .bar{width:min(320px,70vw);height:2px;margin:16px auto 0;background:rgba(255,255,255,.12);overflow:hidden}
+.fg-sk .bar i{display:block;height:100%;width:0;background:#fff;box-shadow:0 0 10px #00e5ff;transition:width .1s linear}
+.fg-sk .flash{position:absolute;inset:0;background:#fff;opacity:0}
+.fg-sk .flash.go{animation:fgSkFlash .35s ease-out}
+.fg-sk.out .bg,.fg-sk.out .warp,.fg-sk.out .core{transition:none}
+.fg-sk.out{animation:fgSkOut .5s cubic-bezier(.76,0,.24,1) forwards}
+
+/* ---------- CURSOR (데스크톱, body에 생성) ---------- */
+.fg-cur{position:fixed;left:0;top:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:9999;opacity:0;transition:opacity .3s,width .3s var(--out),height .3s var(--out),margin .3s var(--out)}
+.fg-cur.on{opacity:1}
+.fg-cur.big{width:44px;height:44px;margin:-22px 0 0 -22px}
+.fg-trail{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9998}
+
+/* ---------- JS 리빌 (모든 브라우저) ---------- */
+.js-wv .pf{opacity:0;transform:translateY(18px);filter:blur(4px);transition:opacity .6s var(--out),transform .6s var(--out),filter .6s var(--out)}
+.js-wv .pf.on{opacity:1;transform:none;filter:none}
+.js-wv .wv{opacity:0;filter:blur(5px);transform:translateY(6px);transition:opacity .45s var(--out),filter .45s var(--out),transform .45s var(--out)}
+.js-wv .wv.on{opacity:1;filter:none;transform:none}
+/* 스크롤 타임라인 미지원 폴백 */
+.no-sda .io{opacity:0;transform:translate3d(40px,0,0);filter:blur(8px);transition:opacity 1s var(--out),transform 1s var(--out),filter 1s var(--out)}
+.no-sda .io.holo{transform:translateY(60px) scale(.96);filter:blur(14px) brightness(1.6);transition-duration:1.3s}
+.no-sda .io.on{opacity:1;transform:none;filter:none}
+
+/* ---------- SCROLL-DRIVEN ---------- */
+@supports (animation-timeline: view()){
+  .pbar{display:block;position:sticky;top:0;z-index:60;height:2px;margin-bottom:-2px;background:var(--ink);transform-origin:left;animation:fgBar linear both;animation-timeline:scroll(root)}
+
+  /* 히어로 이탈 — Out은 forwards만: 'both'면 인트로 애니메이션을 덮어써 버림 */
+  .hero-txt{animation:fgHeroOut linear forwards;animation-timeline:view();animation-range:exit 0% exit 100%}
+  .hero-frame img{animation:fgImgIn 1.7s var(--out) 1.95s both,fgImgOut linear forwards;animation-timeline:auto,view();animation-range:normal,exit 0% exit 100%}
+
+  /* 명대사 핀 씬: 단어 순차 점등 → 글리치 */
+  .scene.stmt{height:250vh;view-timeline-name:--st}
   .scene>.pin{position:sticky;top:0;height:100vh;min-height:0}
   .stmt .wd{color:rgba(242,241,238,.12);animation:fgWd linear both;animation-timeline:--st}
-  .stmt .wd:nth-of-type(1){animation-range:contain 0% contain 10%}
-  .stmt .m:nth-child(2) .wd{animation-range:contain 10% contain 22%}
-  .stmt .m:nth-child(3) .wd:nth-of-type(1){animation-range:contain 24% contain 34%}
-  .stmt .m:nth-child(3) .wd:nth-of-type(2){animation-range:contain 32% contain 40%}
-  .stmt .m:nth-child(4) .wd:nth-of-type(1){animation-range:contain 40% contain 48%}
-  .stmt .m:nth-child(4) .wd:nth-of-type(2){animation-range:contain 46% contain 58%}
-  .stmt .m:nth-child(1){animation:fgDriftL2 linear both;animation-timeline:--st;animation-range:contain 0% contain 100%}
-  .stmt .m:nth-child(2){animation:fgDriftR2 linear both;animation-timeline:--st;animation-range:contain 0% contain 100%}
-  .stmt .m:nth-child(3){animation:fgDriftL2 linear both;animation-timeline:--st;animation-range:contain 0% contain 100%}
-  .stmt .m:nth-child(4){animation:fgDriftR2 linear both;animation-timeline:--st;animation-range:contain 0% contain 100%}
-  .stmt .gx::before{animation:fgGxA linear both;animation-timeline:--st;animation-range:contain 55% contain 85%}
-  .stmt .gx::after{animation:fgGxB linear both;animation-timeline:--st;animation-range:contain 55% contain 85%}
-  .stmt .stmt-foot{animation:fgFadeIn linear both;animation-timeline:--st;animation-range:contain 60% contain 75%}
-  .wg .ttl{animation:fgWgT linear both;animation-timeline:--wg;animation-range:contain 0% contain 70%}
-  .wg .kick,.wg .enter,.wg .wdoc{animation:fgFadeIn linear both;animation-timeline:--wg;animation-range:contain 30% contain 55%}
-  .wg .ttl .gx::before{animation:fgGxA linear both;animation-timeline:--wg;animation-range:contain 20% contain 90%}
-  .wg .ttl .gx::after{animation:fgGxB linear both;animation-timeline:--wg;animation-range:contain 20% contain 90%}
-  .wg .floor{animation:fgFloor 3.2s linear infinite,fgFloorIn linear both;animation-timeline:auto,--wg;animation-range:normal,contain 0% contain 50%}
-  .sv .m>span{animation:fgUpT linear both;animation-timeline:view();animation-range:entry 10% entry 70%}
-  .sv .m:nth-child(2)>span{animation-range:entry 18% entry 78%}
-  .sv .m:nth-child(3)>span{animation-range:entry 26% entry 86%}
-  .sv .m:nth-child(4)>span{animation-range:entry 34% entry 94%}
-  .ty>.t{clip-path:inset(0 100% 0 0);animation:fgType linear both;animation-timing-function:steps(14);animation-timeline:view();animation-range:entry 40% entry 90%}
-  .ty::after{animation:fgCurS linear both;animation-timing-function:steps(14);animation-timeline:view();animation-range:entry 40% entry 90%}
-  .rd{animation:fgRd linear both;animation-timeline:view();animation-range:entry 60% cover 40%}
-  .holo{animation:fgHolo linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
-  .grid2::before,.list>div::before,.list>li::before,.mdl::before,.cmd::before,.form>div::before,.zone::before,.fac::before,.rule,.chain div::after{animation:fgRuleT linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
-  .chain div:nth-child(2)::after{animation-range:entry 20% entry 80%}
-  .chain div:nth-child(3)::after{animation-range:entry 40% entry 100%}
-  .mdl .bar i{animation:fgRuleT linear both;animation-timeline:view();animation-range:entry 30% cover 40%}
-  .rv{animation:fgRise linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+  .stmt .m:nth-child(1) .wd{animation-range:contain 2% contain 14%}
+  .stmt .m:nth-child(2) .wd{animation-range:contain 14% contain 26%}
+  .stmt .m:nth-child(3) .wd:nth-of-type(1){animation-range:contain 28% contain 37%}
+  .stmt .m:nth-child(3) .wd:nth-of-type(2){animation-range:contain 35% contain 43%}
+  .stmt .m:nth-child(4) .wd:nth-of-type(1){animation-range:contain 46% contain 53%}
+  .stmt .m:nth-child(4) .wd:nth-of-type(2){animation-range:contain 52% contain 62%}
+  .stmt .m:nth-child(odd){animation:fgDriftL linear both;animation-timeline:--st;animation-range:contain 0% contain 100%}
+  .stmt .m:nth-child(even){animation:fgDriftR linear both;animation-timeline:--st;animation-range:contain 0% contain 100%}
+  .stmt .gx::before{animation:fgGxA linear both;animation-timeline:--st;animation-range:contain 62% contain 92%}
+  .stmt .gx::after{animation:fgGxB linear both;animation-timeline:--st;animation-range:contain 62% contain 92%}
+
+  /* 섹션 타이틀: 스큐 슬램 + 글리치 버스트 */
+  .sv .m>span{animation:fgSlam linear both,fgTear var(--gp,3.4s) steps(1) var(--gd,0s) infinite;animation-timeline:view(),auto;animation-range:entry 10% entry 65%,normal}
+  .sv .m:nth-child(2)>span{animation-range:entry 20% entry 75%,normal}
+  .kr-sub{animation:fgSlideIn linear both;animation-timeline:view();animation-range:entry 20% entry 80%}
+  .kr-sub::before{animation:fgRuleT linear both;animation-timeline:view();animation-range:entry 40% entry 100%}
+  .ep-h{animation:fgWipe linear both;animation-timeline:view();animation-range:entry 20% entry 75%}
+
+  /* 행: 화면에 다 들어오면 이미 완료 (기존 cover 32%는 읽는 중에도 흐릿했음) */
+  .list>div,.list>li,.mdl,.cmd,.form>div,.zone,.fac,.grid2>.k,.chain div{animation:fgSlideIn linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+  .chain div:nth-child(2){animation-range:entry 8% entry 55%}
+  .chain div:nth-child(3){animation-range:entry 16% entry 65%}
+  .grid2::before,.list>div::before,.list>li::before,.mdl::before,.cmd::before,.form>div::before,.zone::before,.fac::before,.rule,.chain div::after{animation:fgRuleT linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+  .chain div:nth-child(2)::after{animation-range:entry 20% entry 90%}
+  .chain div:nth-child(3)::after{animation-range:entry 40% cover 20%}
+  .mdl .bar i{animation:fgBarFill linear both;animation-timeline:view();animation-range:entry 40% cover 35%}
+
+  .ty>.t{clip-path:inset(0 100% 0 0);animation:fgType both;animation-timing-function:steps(var(--n,12));animation-timeline:view();animation-range:entry 40% entry 90%}
+  .ty::after{animation:fgCurS both;animation-timing-function:steps(var(--n,12));animation-timeline:view();animation-range:entry 40% entry 100%}
+  .rd{animation:fgRd linear both;animation-timeline:view();animation-range:entry 70% cover 40%}
+  .holo{animation:fgHolo linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+  .rv{animation:fgRise linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
   .whero img{animation:fgScale linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
-  .switch .prog{animation:fgDash linear both;animation-timeline:view();animation-range:entry 20% cover 50%}
-  .switch .prog{stroke-dashoffset:100}
-  .switch .cnt{animation:fgCount linear both;animation-timeline:view();animation-range:entry 20% cover 50%}
-  .switch .seg::after{animation:fgBar linear both;animation-timeline:view();animation-range:entry 20% cover 50%}
-  .switch{animation:fgSwCol linear both;animation-timeline:view();animation-range:entry 20% cover 52%}
 }
-.switch .prog{stroke-dashoffset:0}
-.switch .seg::after{transform:none}
 
 /* ---------- KEYFRAMES ---------- */
-@keyframes fgWv{from{opacity:0;filter:blur(5px);transform:translateY(6px)}to{opacity:1;filter:none;transform:none}}
-@keyframes fgHolo{from{opacity:0;filter:blur(14px) brightness(1.4);transform:translateY(60px) scale(.965)}to{opacity:1;filter:none;transform:none}}
-@keyframes fgSlideIn{0%{opacity:0;transform:translate3d(28px,0,0);filter:blur(6px)}60%{filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
-@keyframes fgWipe{from{clip-path:inset(0 100% 0 0);transform:translateX(-12px)}to{clip-path:inset(0 0 0 0);transform:none}}
-@keyframes fgGxA{0%,30%{opacity:0;transform:none;clip-path:inset(0)}31%{opacity:.95;transform:translate(-7px,0);clip-path:inset(12% 0 58% 0)}34%{opacity:.95;transform:translate(5px,0);clip-path:inset(60% 0 14% 0)}37%{opacity:.9;transform:translate(-3px,0);clip-path:inset(34% 0 40% 0)}40%,68%{opacity:0}69%{opacity:.9;transform:translate(6px,0);clip-path:inset(70% 0 6% 0)}72%,100%{opacity:0}}
-@keyframes fgGxB{0%,31%{opacity:0;transform:none;clip-path:inset(0)}32%{opacity:.95;transform:translate(7px,0);clip-path:inset(48% 0 26% 0)}35%{opacity:.95;transform:translate(-6px,0);clip-path:inset(6% 0 70% 0)}38%{opacity:.9;transform:translate(3px,0);clip-path:inset(22% 0 52% 0)}41%,69%{opacity:0}70%{opacity:.9;transform:translate(-5px,0);clip-path:inset(18% 0 60% 0)}73%,100%{opacity:0}}
-@keyframes fgGtA{0%,88%,100%{opacity:0;transform:none}89%{opacity:.95;transform:translate(-6px,0);clip-path:inset(15% 0 55% 0)}91%{opacity:.95;transform:translate(5px,0);clip-path:inset(58% 0 18% 0)}93%{opacity:0}}
-@keyframes fgGtB{0%,88%,100%{opacity:0;transform:none}90%{opacity:.95;transform:translate(6px,0);clip-path:inset(40% 0 35% 0)}92%{opacity:.95;transform:translate(-4px,0);clip-path:inset(5% 0 72% 0)}94%{opacity:0}}
-@keyframes fgDriftL{from{transform:translateX(-4%)}to{transform:translateX(3%)}}
-@keyframes fgDriftR{from{transform:translateX(5%)}to{transform:translateX(-4%)}}
-@keyframes fgDriftL2{from{transform:translateX(-10%)}to{transform:translateX(4%)}}
-@keyframes fgDriftR2{from{transform:translateX(12%)}to{transform:translateX(-3%)}}
-@keyframes fgHeroOut{from{transform:none;opacity:1}to{transform:translateY(-38%);opacity:0}}
-@keyframes fgImgOut{from{transform:none;filter:none}to{transform:scale(1.14);filter:brightness(.35) grayscale(1)}}
-@keyframes fgMarq{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
-@keyframes fgNeonA{0%,100%{opacity:1}71%{opacity:.25;text-shadow:none}72%{opacity:1}74%{opacity:.4;text-shadow:none}75%{opacity:1}}
-@keyframes fgNeonB{0%,100%{opacity:1}40%{opacity:.15;text-shadow:none}43%{opacity:1}}
-@keyframes fgWd{from{color:rgba(242,241,238,.12)}to{color:var(--ink)}}
-@keyframes fgFadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@keyframes fgFloor{from{background-position:0 0}to{background-position:0 56px}}
-@keyframes fgFloorIn{from{opacity:0;transform:perspective(700px) rotateX(84deg)}to{opacity:1;transform:perspective(700px) rotateX(68deg)}}
-@keyframes fgWgT{0%{transform:scale(.62);letter-spacing:.4em;opacity:0;filter:blur(8px)}35%{opacity:1;filter:none}100%{transform:scale(1);letter-spacing:.03em;opacity:1}}
-
-@keyframes fgUpT{from{transform:translateY(108%)}to{transform:none}}
-@keyframes fgType{to{clip-path:inset(0 0 0 0)}}
-@keyframes fgCurS{0%{left:0;opacity:1}90%{opacity:1}100%{left:100%;opacity:0}}
-@keyframes fgRd{from{background-size:0% 100%;color:inherit}to{background-size:100% 100%;color:var(--bg)}}
-@keyframes fgLine{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@keyframes fgRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-@keyframes fgRuleT{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes fgClip{from{clip-path:inset(30% 0 30% 0)}to{clip-path:inset(0 0 0 0)}}
-@keyframes fgScale{from{transform:scale(1.18)}to{transform:scale(1)}}
-@keyframes fgImgIn{from{clip-path:inset(100% 0 0 0);transform:scale(1.12)}to{clip-path:inset(0 0 0 0);transform:none}}
-@keyframes fgIn{to{opacity:1}}
-@keyframes fgPulse{50%{opacity:.3}}
-@keyframes fgBlink{50%{opacity:0}}
-@keyframes fgSpin{to{transform:rotate(360deg)}}
+/* 인트로 */
 @keyframes fgCount{from{--p:0}to{--p:100}}
 @keyframes fgDash{to{stroke-dashoffset:0}}
 @keyframes fgBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes fgBootCol{to{color:var(--acc)}}
-@keyframes fgSwCol{0%,92%{color:var(--ink)}100%{color:var(--acc)}}
-@keyframes fgBootOut{0%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 100% 0);visibility:hidden}}
+@keyframes fgBootHit{0%{color:var(--acc);transform:translate(-8px,0) skewX(-10deg)}20%{transform:translate(7px,3px) skewX(6deg)}40%{transform:translate(-4px,-2px)}60%{transform:translate(3px,1px) skewX(-3deg)}80%,100%{color:var(--acc);transform:none}}
+@keyframes fgBootOff{0%{transform:none;filter:none}45%{transform:scale(1,.004);filter:brightness(4)}78%{transform:scale(0,.004);filter:brightness(4);opacity:1}100%{transform:scale(0,0);opacity:0;visibility:hidden}}
+@keyframes fgImgIn{0%{transform:scale(1.35);filter:grayscale(1) brightness(2.6) blur(16px)}35%{filter:grayscale(.5) brightness(1.2) blur(3px)}100%{transform:none;filter:grayscale(.15) contrast(1.05)}}
+@keyframes fgFlash{0%{opacity:.7}100%{opacity:0}}
+@keyframes fgScan{0%{opacity:1;background-position:0 0}100%{opacity:.3;background-position:0 24px}}
+@keyframes fgSlam{0%{transform:translateY(115%) skewY(9deg);filter:blur(8px)}65%{filter:none}100%{transform:none;filter:none}}
+@keyframes fgCa{0%{text-shadow:-22px 0 rgba(255,42,85,.9),22px 0 rgba(0,229,255,.9)}100%{text-shadow:0 0 10px rgba(255,255,255,.3),0 0 40px rgba(0,229,255,.2),0 0 90px rgba(0,229,255,.08)}}
+@keyframes fgRuleCol{to{background:var(--rule)}}
+@keyframes fgIn{to{opacity:1}}
+/* 스크롤 */
+@keyframes fgHeroOut{from{transform:none;opacity:1}to{transform:translateY(-38%);opacity:0}}
+@keyframes fgImgOut{from{transform:none;filter:grayscale(.15) contrast(1.05)}to{transform:scale(1.14);filter:brightness(.35) grayscale(1)}}
+@keyframes fgWd{from{color:rgba(242,241,238,.12)}to{color:var(--ink)}}
+@keyframes fgDriftL{from{transform:translateX(-10%)}to{transform:translateX(4%)}}
+@keyframes fgDriftR{from{transform:translateX(12%)}to{transform:translateX(-3%)}}
+@keyframes fgSlideIn{0%{opacity:0;transform:translate3d(40px,0,0);filter:blur(8px)}55%{filter:none}100%{opacity:1;transform:none;filter:none}}
+@keyframes fgWipe{from{clip-path:inset(0 100% 0 0);transform:translateX(-14px)}to{clip-path:inset(0 0 0 0);transform:none}}
+@keyframes fgHolo{from{opacity:0;filter:blur(14px) brightness(1.6);transform:translateY(60px) scale(.96)}to{opacity:1;filter:none;transform:none}}
+@keyframes fgRuleT{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes fgBarFill{0%{transform:scaleX(0)}80%{transform:scaleX(1.04)}100%{transform:scaleX(1)}}
+@keyframes fgType{to{clip-path:inset(0 0 0 0)}}
+@keyframes fgCurS{0%{left:0;opacity:1}85%{left:100%;opacity:1}100%{left:100%;opacity:0}}
+@keyframes fgRd{from{background-size:0% 100%;color:inherit}to{background-size:100% 100%;color:var(--bg)}}
+@keyframes fgRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fgScale{from{transform:scale(1.18)}to{transform:scale(1)}}
+/* 글리치 */
+@keyframes fgGxA{0%,30%{opacity:0;transform:none;clip-path:inset(0)}31%{opacity:1;transform:translate(-8px,-2px);clip-path:inset(12% 0 58% 0)}33%{transform:translate(6px,1px);clip-path:inset(64% 0 8% 0)}35%{transform:translate(-10px,0);clip-path:inset(38% 0 34% 0)}37%{transform:translate(4px,2px);clip-path:inset(4% 0 78% 0)}39%{opacity:.85;transform:translate(-2px,0);clip-path:inset(0)}41%,66%{opacity:0}67%{opacity:1;transform:translate(-9px,0);clip-path:inset(70% 0 6% 0)}69%{transform:translate(5px,1px);clip-path:inset(20% 0 55% 0)}71%,100%{opacity:0}}
+@keyframes fgGxB{0%,30%{opacity:0;transform:none;clip-path:inset(0)}31%{opacity:1;transform:translate(9px,2px);clip-path:inset(58% 0 12% 0)}33%{transform:translate(-6px,-1px);clip-path:inset(8% 0 64% 0)}35%{transform:translate(11px,0);clip-path:inset(34% 0 38% 0)}37%{transform:translate(-4px,-2px);clip-path:inset(78% 0 4% 0)}39%{opacity:.85;transform:translate(2px,0);clip-path:inset(0)}41%,66%{opacity:0}67%{opacity:1;transform:translate(8px,0);clip-path:inset(10% 0 66% 0)}69%{transform:translate(-5px,-1px);clip-path:inset(48% 0 30% 0)}71%,100%{opacity:0}}
+/* 로고식: 0~86% 정지(±2px 스플릿), 87~97% 조각 튐 */
+@keyframes fgGR{0%,86%,100%{opacity:.85;transform:translate(-2px,0);clip-path:inset(0 0 0 0)}87%{opacity:1;transform:translate(-8px,-2px);clip-path:inset(12% 0 58% 0)}89%{opacity:1;transform:translate(6px,1px);clip-path:inset(64% 0 8% 0)}91%{opacity:1;transform:translate(-10px,0);clip-path:inset(38% 0 34% 0)}93%{opacity:1;transform:translate(4px,2px);clip-path:inset(4% 0 78% 0)}95%{opacity:1;transform:translate(-5px,-1px);clip-path:inset(72% 0 6% 0)}97%{opacity:.85;transform:translate(-2px,0);clip-path:inset(0 0 0 0)}}
+@keyframes fgGC{0%,86%,100%{opacity:.85;transform:translate(2px,0);clip-path:inset(0 0 0 0)}87%{opacity:1;transform:translate(9px,2px);clip-path:inset(58% 0 12% 0)}89%{opacity:1;transform:translate(-6px,-1px);clip-path:inset(8% 0 64% 0)}91%{opacity:1;transform:translate(11px,0);clip-path:inset(34% 0 38% 0)}93%{opacity:1;transform:translate(-4px,-2px);clip-path:inset(78% 0 4% 0)}95%{opacity:1;transform:translate(6px,1px);clip-path:inset(6% 0 72% 0)}97%{opacity:.85;transform:translate(2px,0);clip-path:inset(0 0 0 0)}}
+/* 본문 가로 찢김 (transform은 등장 애니메이션 몫이라 translate 속성만 사용) */
+@keyframes fgTear{0%,86%,100%{clip-path:none;translate:none}87.5%{translate:3px 0}88%{clip-path:polygon(0 0,100% 0,100% 32%,0 32%,0 38%,100% 38%,100% 100%,0 100%)}90%{translate:-4px 0}92%{clip-path:polygon(0 0,100% 0,100% 61%,0 61%,0 67%,100% 67%,100% 100%,0 100%);translate:2px 0}94%{translate:none}96%{clip-path:none}}
+/* 단발 버스트 (호버/착지) */
+@keyframes fgHovR{0%{opacity:1;transform:translate(-12px,-2px);clip-path:inset(12% 0 58% 0)}15%{opacity:1;transform:translate(9px,1px);clip-path:inset(64% 0 8% 0)}30%{opacity:1;transform:translate(-14px,0);clip-path:inset(38% 0 34% 0)}45%{opacity:1;transform:translate(5px,2px);clip-path:inset(4% 0 78% 0)}60%{opacity:1;transform:translate(-7px,-1px);clip-path:inset(72% 0 6% 0)}80%,100%{opacity:.85;transform:translate(-2px,0);clip-path:inset(0 0 0 0)}}
+@keyframes fgHovC{0%{opacity:1;transform:translate(13px,2px);clip-path:inset(58% 0 12% 0)}15%{opacity:1;transform:translate(-9px,-1px);clip-path:inset(8% 0 64% 0)}30%{opacity:1;transform:translate(15px,0);clip-path:inset(34% 0 38% 0)}45%{opacity:1;transform:translate(-6px,-2px);clip-path:inset(78% 0 4% 0)}60%{opacity:1;transform:translate(8px,1px);clip-path:inset(6% 0 72% 0)}80%,100%{opacity:.85;transform:translate(2px,0);clip-path:inset(0 0 0 0)}}
+@keyframes fgBtnJit{0%,88%,100%{transform:none}89%{transform:translateX(3px)}91%{transform:translateX(-3px)}93%{transform:translateX(1px)}}
+/* 루프 */
+@keyframes fgMarq{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@keyframes fgNeonA{0%,100%{opacity:1}71%{opacity:.25;text-shadow:none}72%{opacity:1}74%{opacity:.4;text-shadow:none}75%{opacity:1}}
+@keyframes fgNeonB{0%,100%{opacity:1}40%{opacity:.15;text-shadow:none}43%{opacity:1}}
+@keyframes fgSpin{to{transform:rotate(360deg)}}
+@keyframes fgBlink{50%{opacity:0}}
+@keyframes fgBob{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
+@keyframes fgSkA{50%{opacity:.3}}
+/* SKIP */
+@keyframes fgWarp{from{transform:translateY(0)}to{transform:translateY(-180vh)}}
+@keyframes fgSkShake{0%{transform:translate(3px,-1px)}50%{transform:translate(-3px,2px) skewX(-6deg)}100%{transform:translate(1px,0)}}
+@keyframes fgSkSliceA{0%{clip-path:inset(8% 0 70% 0);transform:translate(-14px,0)}33%{clip-path:inset(50% 0 30% 0);transform:translate(10px,0)}66%{clip-path:inset(78% 0 4% 0);transform:translate(-6px,0)}}
+@keyframes fgSkSliceB{0%{clip-path:inset(40% 0 42% 0);transform:translate(12px,0)}33%{clip-path:inset(4% 0 80% 0);transform:translate(-10px,0)}66%{clip-path:inset(62% 0 20% 0);transform:translate(7px,0)}}
+@keyframes fgSkFlash{0%{opacity:.85}100%{opacity:0}}
+@keyframes fgSkOut{0%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 100% 0)}}
 
+/* ---------- RESPONSIVE ---------- */
 @media (max-width:520px){
-  .sec,.stmt,.wtitle,.wstory{padding-left:20px;padding-right:20px}
-  .whero{margin:0 20px}.wlink{padding-left:20px;padding-right:20px}
-  .hero-txt{left:20px;right:20px}.hero-top{left:20px;right:20px}
+  .sec,.stmt .stmt-in,.wstory,.wlink{padding-left:20px;padding-right:20px}
+  .whero{margin:0 20px}
+  .hero-txt{left:20px;right:20px}
   .grid2,.cmd,.zone{grid-template-columns:1fr}
   .grid2>.k{margin-bottom:10px}
   .zone .zl{font-size:48px;margin-bottom:10px}
   .zone .zl small{display:inline;margin-left:12px}
   .form>div{grid-template-columns:1fr}
-  .tt .i3{padding-left:30%}.tt .i2{padding-left:22%}
+  .tt .i2{padding-left:22%}
 }
 @media (prefers-reduced-motion:reduce){
-  .fg *,.fg *::before,.fg *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important}
+  .fg *,.fg *::before,.fg *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important}
 }
 </style>
 
@@ -525,7 +472,7 @@
   <div class="hero-frame"><img src="https://i.postimg.cc/PrGg5GKG/head.jpg" alt="" aria-hidden="true"></div>
   <div class="hero-shade"></div>
   <div class="hero-txt">
-    <h1 class="tt en t-hero"><span class="m"><span class="ca gx gt" data-t="CESTUS">Cestus</span></span><span class="m i2"><span class="sf gx" data-t="Fixer">Fixer</span></span></h1>
+    <h1 class="tt en t-hero"><span class="m"><span class="gx" data-t="CESTUS">Cestus</span></span><span class="m i2"><span class="sf gx" data-t="Fixer">Fixer</span></span></h1>
     <div class="hero-meta mono"><span>세스터스 — 프리랜서 해결사</span></div>
   </div>
   <div class="boot">
@@ -662,22 +609,6 @@
   <hr class="rule">
   <div class="sec-head mono"><span class="no">(W.1)</span><span class="lb ty"><span class="t">SUBSCRIBER ZONING</span></span><span>그리드</span></div>
   <h2 class="tt en t-en sec-title sv"><span class="m"><span class="gx" data-t="The Grid">The Grid</span></span><span class="kr-sub">그리드</span></h2>
-  <div class="rings holo" aria-hidden="true">
-    <svg viewBox="0 0 200 200">
-      <g class="sw"><path d="M100 100 L100 4 A96 96 0 0 1 168 32 Z" fill="#f2f1ee" fill-opacity=".05"/></g>
-      <g class="rot"><circle class="rg rg-d" cx="100" cy="100" r="96" fill="none" stroke="#f2f1ee" stroke-opacity=".3" stroke-width=".4" stroke-dasharray="1 3"/></g>
-      <g class="rot2"><circle class="rg rg-c" cx="100" cy="100" r="72" fill="none" stroke="#f2f1ee" stroke-opacity=".35" stroke-width=".4" stroke-dasharray="12 4"/></g>
-      <circle class="rg rg-b" cx="100" cy="100" r="48" fill="none" stroke="#f2f1ee" stroke-opacity=".6" stroke-width=".5"/>
-      <circle class="rg rg-a" cx="100" cy="100" r="22" fill="none" stroke="#ff3a2f" stroke-width=".8"/>
-      <circle cx="100" cy="100" r="2" fill="#ff3a2f"/>
-      <line x1="100" y1="-4" x2="100" y2="204" stroke="#f2f1ee" stroke-opacity=".1" stroke-width=".3"/>
-      <line x1="-4" y1="100" x2="204" y2="100" stroke="#f2f1ee" stroke-opacity=".1" stroke-width=".3"/>
-      <text x="103" y="9" fill="#f2f1ee" fill-opacity=".45">D</text>
-      <text x="103" y="33" fill="#f2f1ee" fill-opacity=".55">C</text>
-      <text x="103" y="57" fill="#f2f1ee" fill-opacity=".75">B</text>
-      <text x="103" y="83" fill="#ff3a2f">A</text>
-    </svg>
-  </div>
   <div class="zone" data-z="a"><div class="zl">A<small>CORE DISTRICT</small></div><p><span class="ln"><span class="wv r4">코어</span> <span class="wv r3">지구.</span></span><span class="ln"><span class="wv r1">글리처가</span> <span class="wv r2">나온</span> <span class="wv r2">적은</span> <span class="wv r3">없다.</span> <b><span class="wv r0">공식적으로는.</span></b></span></p></div>
   <div class="zone" data-z="b"><div class="zl">B<small>CITIZEN SECTOR</small></div><p><span class="ln"><span class="wv r5">일반</span> <span class="wv r2">시민</span> <span class="wv r3">거주구.</span></span><span class="ln"><span class="wv r0">30개</span> <span class="wv r4">구획.</span> <span class="wv r7">네온이</span> <span class="wv r2">거리를</span> <span class="wv r3">물들이고,</span> <span class="wv r1">연체자도</span> <span class="wv r4">어둠에</span> <span class="wv r2">숨을</span> <span class="wv r0">수</span> <span class="wv r4">있는</span> <span class="wv r0">예쁜</span> <span class="wv r2">거짓말</span> <span class="wv r6">같은</span> <span class="wv r1">거리.</span></span><span class="ln"><span class="wv r3">현재</span> <span class="wv r1">3개</span> <span class="wv r6">구획(7,12,17)</span> <span class="wv r5">봉쇄</span> <span class="wv r3">중.</span> <span class="wv r2">사유는</span> <span class="wv r3">"정비"라지만...</span> <b><span class="wv r1">정비치고는</span> <span class="wv r5">총성이</span> <span class="wv r7">잦다.</span></b></span></p></div>
   <div class="zone" data-z="c"><div class="zl">C<small>PUMP TOWN</small></div><p><span class="ln"><span class="wv r4">산업</span> <span class="wv r6">구역,</span> <span class="wv r5">펌프</span> <span class="wv r7">타운.</span></span><span class="ln"><span class="wv r0">댐</span> <span class="wv r7">하청</span> <span class="wv r4">노동자,</span> <span class="wv r0">수배자,</span> <span class="wv r6">갈</span> <span class="wv r5">곳</span> <span class="wv r2">없는</span> <span class="wv r6">사람들의</span> <span class="wv r1">동네.</span></span><span class="ln"><span class="wv r5">글리처</span> <span class="wv r4">발생</span> <span class="wv r2">확률은</span> <span class="wv r0">어느</span> <span class="wv r4">그리드나</span> <span class="wv r0">똑같다.</span></span><span class="ln"><span class="wv r7">다만</span> <span class="wv r0">여긴</span> <span class="wv r3">진압할</span> <span class="wv r4">인력이</span> <span class="wv r1">없어</span> <span class="wv r0">한번</span> <span class="wv r4">생긴</span> <span class="wv r1">놈이</span> <span class="wv r7">그대로</span> <span class="wv r1">눌러사는</span> <span class="wv r1">바람에</span> <span class="wv r5">개체수가</span> <span class="wv r6">많다.</span></span></p></div>
@@ -854,10 +785,8 @@
     <div>
       <h3>대충... SF사이버펑크디스토피아포스트아포칼립스좀비?크리쳐?액션물!! 입니다...</h3>
       <p class="pf">첫 제작캐라 여러모로 애정 가는 친구인데 이번에 이식하게 되었습니다!</p>
-      <p class="pf">건조한개소리, (얼핏) 날백수같은 남자... 정말 무슨 말을 해도 받아치는 은근 기존쎄라고 생각합니다.<br></p>
-            그래서 딱뚝콱 여자아이로 갔을 때 특히 재미있었는데, 꼭 그런것만은 아니고 두루두루 상성이 좋다고 생각해요!</p>
-      <p class="pf"><br></p>
-      <p class="pf">여튼 즐겨주셨으면 좋겠습니다. 감사합니다!</p>
+      <p class="pf">건조한개소리, (얼핏) 날백수같은 남자... 정말 무슨 말을 해도 받아치는 은근 기존쎄라고 생각합니다.<br>친해지기 쉽고 어떤 성격의 페르소나던 두루두루 상성이 좋다고 생각해요!</p>
+      <p class="pf mt20">여튼 즐겨주셨으면 좋겠습니다. 감사합니다!</p>
     </div>
   </div>
 </section>
@@ -874,59 +803,59 @@ if(!root)return;
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
 var fine=window.matchMedia&&matchMedia('(pointer:fine)').matches;
 var sda=window.CSS&&CSS.supports&&CSS.supports('animation-timeline: view()');
+var T_SLAM=2200,T_LAND=2750; /* CSS 인트로 타임라인과 맞춤 */
 function $$(q,el){return Array.prototype.slice.call((el||root).querySelectorAll(q))}
+function glitch(el){if(!el)return;el.classList.remove('hov');void el.offsetWidth;el.classList.add('hov')}
 
-/* 0. 이미지 로드 실패 시 대체 배경만 보이도록 */
+/* 0. 이미지 로드 실패 시 대체 배경만 */
 $$('img').forEach(function(im){
   function bad(){im.classList.add('broken')}
   if(im.complete&&im.naturalWidth===0)bad();else im.addEventListener('error',bad);
 });
+
 /* 1. 타이틀 디코딩 */
 var CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&/<>=+_';
 function scramble(el){
   if(reduce||el._run)return;el._run=1;
-  var fin=el.textContent,len=fin.length,start=performance.now(),dur=520+len*28;
+  var fin=el.textContent,fd=el.getAttribute('data-t'),len=fin.length,start=performance.now(),dur=560+len*30;
   (function f(t){
     var p=Math.min(1,(t-start)/dur),out='';
     for(var i=0;i<len;i++){
       var c=fin[i];
-      if(c===' '||c===','||c==='.'||c==='’'){out+=c;continue}
-      out+= (i/len < p*1.15-0.12) ? c : CH[(Math.random()*CH.length)|0];
+      if(c===' '||c===','||c==='.'){out+=c;continue}
+      out+=(i/len<p*1.15-.12)?c:CH[(Math.random()*CH.length)|0];
     }
-    el.textContent=out;
-    if(p<1)requestAnimationFrame(f);else{el.textContent=fin;el._run=0}
+    el.textContent=out;if(fd!=null)el.setAttribute('data-t',out); /* RGB 레이어도 같이 디코딩 */
+    if(p<1)requestAnimationFrame(f);else{el.textContent=fin;if(fd!=null)el.setAttribute('data-t',fd);el._run=0}
   })(start);
 }
+var hero=root.querySelector('.hero');
 var scr=$$('.tt.en .m>span').filter(function(e){return e.children.length===0});
+var heroScr=scr.filter(function(e){return hero&&hero.contains(e)});
+/* 히어로는 부트가 끝난 뒤 슬램과 동시에 (기존엔 부트 화면 뒤에서 이미 끝나 있었음) */
+heroScr.forEach(function(e,i){setTimeout(function(){scramble(e)},T_SLAM+i*200)});
+if(!reduce)setTimeout(function(){$$('.gx',hero).forEach(glitch)},T_LAND);
 var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){scramble(e.target);so.unobserve(e.target)}})},{threshold:.6});
-scr.forEach(function(e){so.observe(e)});
+scr.forEach(function(e){if(heroScr.indexOf(e)<0)so.observe(e)});
 
-/* 2. 글리치 호버 */
+/* 2. 타이핑 라벨: 글자 수만큼 스텝 */
+$$('.ty').forEach(function(t){var s=t.querySelector('.t');if(s)t.style.setProperty('--n',Math.max(4,s.textContent.length))});
+
+/* 3. 글리치 호버 */
 $$('.gx').forEach(function(g){
-  g.addEventListener('mouseenter',function(){
-    g.classList.remove('hov');void g.offsetWidth;g.classList.add('hov');
-  });
+  g.addEventListener('mouseenter',function(){glitch(g)});
   g.addEventListener('animationend',function(){g.classList.remove('hov')});
 });
 
-/* 3. 그리드 구역 ↔ 동심원 */
-var rings=root.querySelector('.rings');
+/* 4. 그리드 구역 행 하이라이트 */
 $$('.zone[data-z]').forEach(function(z){
-  z.addEventListener('mouseenter',function(){z.classList.add('on');rings&&rings.classList.add('hl-'+z.dataset.z)});
-  z.addEventListener('mouseleave',function(){z.classList.remove('on');rings&&rings.classList.remove('hl-'+z.dataset.z)});
+  z.addEventListener('mouseenter',function(){z.classList.add('on')});
+  z.addEventListener('mouseleave',function(){z.classList.remove('on')});
 });
-if(rings&&fine){
-  var svg=rings.querySelector('svg');
-  rings.addEventListener('mousemove',function(e){
-    var r=rings.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-    svg.style.transform='perspective(700px) rotateX('+(38-y*14)+'deg) rotateZ('+(x*10)+'deg)';
-  });
-  rings.addEventListener('mouseleave',function(){svg.style.transform=''});
-}
 
-/* 4. 마우스 패럴랙스 + 커서/트레일 (데스크톱) */
+/* 5. 커서 / 트레일 (데스크톱) */
 if(fine&&!reduce){
-  var mx=0,my=0,sx=0,sy=0,cx=-99,cy=-99,inside=false;
+  var cx=-99,cy=-99,inside=false;
   var cur=document.createElement('div');cur.className='fg-cur';document.body.appendChild(cur);
   var cv=document.createElement('canvas');cv.className='fg-trail';document.body.appendChild(cv);
   var ctx=cv.getContext('2d'),pts=[],dpr=Math.min(window.devicePixelRatio||1,2);
@@ -935,24 +864,15 @@ if(fine&&!reduce){
   root.addEventListener('mouseenter',function(){inside=true;cur.classList.add('on')});
   root.addEventListener('mouseleave',function(){inside=false;cur.classList.remove('on')});
   addEventListener('mousemove',function(e){
-    cx=e.clientX;cy=e.clientY;mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;
+    cx=e.clientX;cy=e.clientY;
     if(inside)pts.push({x:cx,y:cy,t:performance.now()});
   });
   $$('a,.gx,.zone,.mdl,.fac').forEach(function(a){
     a.addEventListener('mouseenter',function(){cur.classList.add('big')});
     a.addEventListener('mouseleave',function(){cur.classList.remove('big')});
   });
-  var px=[
-    [root.querySelector('.hero-txt'),-16,-10],
-    [root.querySelector('.hero-frame img'),10,8],
-    [root.querySelector('.wg .ttl'),-22,-14],
-    [root.querySelector('.wg .floor'),30,0],
-    [root.querySelector('.stmt blockquote'),-10,-6]
-  ].filter(function(a){return a[0]});
   (function loop(){
     requestAnimationFrame(loop);
-    sx+=(mx-sx)*.06;sy+=(my-sy)*.06;
-    for(var i=0;i<px.length;i++)px[i][0].style.translate=(sx*px[i][1]).toFixed(2)+'px '+(sy*px[i][2]).toFixed(2)+'px';
     cur.style.transform='translate('+cx+'px,'+cy+'px)';
     var now=performance.now();
     while(pts.length&&now-pts[0].t>420)pts.shift();
@@ -969,40 +889,44 @@ if(fine&&!reduce){
   })();
 }
 
-/* 5. 문단: 단어 단위 랜덤 순서 블러 리빌 (모든 브라우저) */
+/* 6. 문단: 단어 단위 랜덤 순서 블러 리빌 */
 root.classList.add('js-wv');
 var wio=new IntersectionObserver(function(es){
+  var pfN=0;
   es.forEach(function(e){
     if(!e.isIntersecting)return;wio.unobserve(e.target);
-    if(e.target.classList.contains('pf')){e.target.classList.add('on');return}
+    if(e.target.classList.contains('pf')){
+      /* 같은 시점에 들어온 문단끼리만 순차 지연 */
+      var tg=e.target;setTimeout(function(){tg.classList.add('on')},(pfN++)*90);return;
+    }
     var ws=$$('.wv',e.target);
     if(reduce){ws.forEach(function(w){w.classList.add('on')});return}
     for(var i=ws.length-1;i>0;i--){var j=(Math.random()*(i+1))|0,t=ws[i];ws[i]=ws[j];ws[j]=t}
-    var per=Math.min(80,Math.max(30,900/Math.max(ws.length,1)));
-    ws.forEach(function(w,k){setTimeout(function(){w.classList.add('on')},k*per+Math.random()*40)});
+    var per=Math.min(28,Math.max(8,280/Math.max(ws.length,1))); /* 한 줄 전체가 ~0.3초 안에 */
+    ws.forEach(function(w,k){setTimeout(function(){w.classList.add('on')},k*per+Math.random()*20)});
   });
-},{threshold:0,rootMargin:'0px 0px -18% 0px'});
+},{threshold:0,rootMargin:'0px 0px 8% 0px'}); /* 화면에 들어오기 직전에 시작 */
 $$('.ln,.pf').forEach(function(e){wio.observe(e)});
+
 /* 스크롤 타임라인 미지원 → 행/이미지 리빌 */
 if(!sda){
   root.classList.add('no-sda');
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);e.target.classList.add('on')}})},{threshold:0,rootMargin:'0px 0px -12% 0px'});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);e.target.classList.add('on')}})},{threshold:0,rootMargin:'0px 0px 5% 0px'});
   $$('.list>div,.list>li,.mdl,.cmd,.form>div,.zone,.fac,.grid2>.k,.chain div,.holo').forEach(function(e){e.classList.add('io');io.observe(e)});
 }
-/* 6. SKIP — 화려한 연출 + 실제로는 스크롤 이동만 */
+
+/* 7. SKIP — 연출 후 스크롤 이동 */
 (function(){
   var btn=root.querySelector('.skip-btn');if(!btn)return;
   var target=root.querySelector(btn.getAttribute('data-skip'));if(!target)return;
   var busy=false,sleep=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
-  function jump(){
-    var sc=target.closest?null:null;
-    try{target.scrollIntoView({behavior:'instant',block:'start'})}catch(e){target.scrollIntoView(true)}
-  }
+  function jump(){try{target.scrollIntoView({behavior:'instant',block:'start'})}catch(e){target.scrollIntoView(true)}}
   btn.addEventListener('click',function(){
     if(busy)return;busy=true;
     if(reduce){target.scrollIntoView({behavior:'smooth',block:'start'});busy=false;return}
+    var steps=['W.1 THE GRID','W.2 GLITCHER','W.3 CORE','W.4 FACTIONS','P.1 SCENARIOS'];
     var ov=document.createElement('div');ov.className='fg-sk';
-    ov.innerHTML='<div class="bg"></div><div class="warp"></div><canvas></canvas><div class="core"><div class="big" data-t="SKIP">SKIP</div><div class="code">REROUTING → <b>W.1</b></div><div class="bar"><i></i></div></div><div class="flash"></div>';
+    ov.innerHTML='<div class="bg"></div><div class="warp"></div><canvas></canvas><div class="core"><div class="big" data-t="SKIP">SKIP</div><div class="code">REROUTING → <b>'+steps[0]+'</b></div><div class="bar"><i></i></div></div><div class="flash"></div>';
     document.body.appendChild(ov);
     var warp=ov.querySelector('.warp'),cv=ov.querySelector('canvas'),code=ov.querySelector('.code b'),bar=ov.querySelector('.bar i'),flash=ov.querySelector('.flash');
     var cols=['#ffffff','#00e5ff','#ff2a55','rgba(255,255,255,.5)'];
@@ -1017,34 +941,34 @@ if(!sda){
       warp.appendChild(l);
     }
     var ctx=cv.getContext('2d');
-    function burst(dur){return new Promise(function(res){
+    function burst(dur,mid){return new Promise(function(res){
       cv.width=Math.max(1,(innerWidth/4)|0);cv.height=Math.max(1,(innerHeight/4)|0);cv.classList.add('on');
-      var st=performance.now();
+      var st=performance.now(),fired=false;
       (function f(){
         var img=ctx.createImageData(cv.width,cv.height),d=img.data;
         for(var k=0;k<d.length;k+=4){var v=Math.random()*255,m=Math.random();d[k]=m>.66?v:v*.25;d[k+1]=m<.33?v*.9:v*.3;d[k+2]=m<.33?v:v*.35;d[k+3]=255}
         ctx.putImageData(img,0,0);
         for(var b=0;b<5;b++){var y=(Math.random()*cv.height)|0,h=2+((Math.random()*8)|0),sh=((Math.random()-.5)*cv.width*.4)|0;ctx.putImageData(ctx.getImageData(0,y,cv.width,h),sh,y)}
-        if(performance.now()-st<dur)requestAnimationFrame(f);else{cv.classList.remove('on');res()}
+        var el=performance.now()-st;
+        if(mid&&!fired&&el>dur/2){fired=true;mid()}
+        if(el<dur)requestAnimationFrame(f);else{cv.classList.remove('on');res()}
       })();
     })}
-    var steps=['W.1 THE GRID','W.2 GLITCHER','W.3 CORE','W.4 FACTIONS','P.1 SCENARIOS'];
     (async function(){
-      await burst(180);
+      await burst(160);
       ov.classList.add('on');
+      /* 가속: 뒤로 갈수록 빨라지는 경유 표시 */
       for(var s=0;s<steps.length;s++){
         code.textContent=steps[s];bar.style.width=((s+1)/steps.length*100)+'%';
-        await sleep(150);
+        await sleep(190-s*30);
       }
-      await burst(140);
-      jump();
-      await sleep(60);
+      await burst(160,jump); /* 노이즈에 가려진 상태에서 이동 */
       flash.classList.add('go');
-      await sleep(120);
+      await sleep(110);
       ov.classList.add('out');
-      await sleep(600);
+      await sleep(520);
       ov.remove();busy=false;
-      var t=target.querySelector('.gx');if(t){t.classList.remove('hov');void t.offsetWidth;t.classList.add('hov')}
+      glitch(target.querySelector('.gx'));
     })();
   });
 })();
