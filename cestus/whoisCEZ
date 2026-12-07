@@ -15,14 +15,13 @@
 
 /* ═══════════════════════════════════════════════
    INTRO TIMELINE (초)
-   0.10  부트 카운트 시작 ─ 1.45 100% 도달
-   1.45  RED HIT 글리치 (0.32s)
-   1.80  CRT 셧다운 (0.55s) ─ 2.35 부트 완전 소멸
-   1.95  히어로 이미지 노출 + 플래시 + 스캔라인
-   2.20  CESTUS 슬램 ─ 2.40 FIXER 슬램
-   2.75  착지 글리치 버스트 (JS)
-   2.80  메타 라인 드로우 ─ 3.05 메타 텍스트
-   4.20  타이틀 상시 글리치 루프 시작
+   0.10  로딩 카운트 ─ 1.15 100% 도달, 링·숫자 레드로 '잠금'
+   1.25  중앙 시임 라인 드로우
+   1.30  로딩 UI 페이드아웃
+   1.60  셔터 상하 분리 (0.7s) ─ 2.30 부트 소멸
+   1.60  히어로 이미지 줌아웃 정착 (2.4s)
+   2.35  CESTUS 마스크 상승 + 디코딩 ─ 2.55 FIXER 자간 수렴
+   2.90  메타 라인 드로우 ─ 3.15 메타 텍스트
    ═══════════════════════════════════════════════ */
 
 /* ---------- TOKENS ---------- */
@@ -99,8 +98,8 @@
 .tt.en .gx{animation:fgTear var(--gp,3.4s) steps(1) var(--gd,0s) infinite}
 .tt.en .m+.m .gx{--gd:1.3s}
 .sv .m:first-child .gx{--gp:4.6s}
-.hero .m:first-child .gx{--gd:2.2s}
-.hero .m+.m .gx{--gd:2.4s;--gp:4.1s}
+.hero .m:first-child .gx{--gd:2.35s}
+.hero .m+.m .gx{--gd:2.55s;--gp:4.1s}
 /* 호버 / 착지 / SKIP 도착: 강한 단발 버스트 */
 .gx.hov::before{animation:fgHovR .6s steps(1) 1 both!important}
 .gx.hov::after{animation:fgHovC .6s steps(1) 1 both!important}
@@ -123,36 +122,40 @@
 .band.rev .tr b:nth-of-type(1){animation:fgNeonA 6.1s steps(1) 1.3s infinite}
 
 /* ---------- BOOT ---------- */
-.boot{position:fixed;inset:0;z-index:100001;background:#070707;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink);transform-origin:50% 50%;
-  animation:fgBootHit .32s steps(1) 1.45s forwards,fgBootOff .55s cubic-bezier(.7,0,.3,1) 1.8s forwards}
-.boot-ring{position:relative;width:min(170px,40%);aspect-ratio:1;margin-bottom:34px}
+/* 배경은 상·하 셔터 두 장. 로딩 UI가 빠지면 중앙 시임에서 갈라져 열린다 */
+.boot{position:fixed;inset:0;z-index:100001;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink);pointer-events:none;
+  animation:fgGone .01s linear 2.3s forwards}
+.boot::before,.boot::after{content:"";position:absolute;left:0;right:0;height:50.2%;background:#070707;z-index:0}
+.boot::before{top:0;animation:fgShutU .7s cubic-bezier(.86,0,.07,1) 1.6s forwards}
+.boot::after{bottom:0;animation:fgShutD .7s cubic-bezier(.86,0,.07,1) 1.6s forwards}
+.boot-seam{position:absolute;left:0;right:0;top:50%;height:1px;margin-top:-.5px;z-index:2;background:#fff;box-shadow:0 0 10px rgba(0,229,255,.7),0 0 24px rgba(0,229,255,.35);transform:scaleX(0);
+  animation:fgSeam .35s var(--ease) 1.25s forwards,fgSeamOut .45s linear 1.75s forwards}
+.boot-ring,.boot-bar{position:relative;z-index:1;animation:fgBootUI .3s var(--ease) 1.3s forwards}
+.boot-ring{width:min(150px,36%);aspect-ratio:1;margin-bottom:34px}
 .boot-ring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .boot-ring .r1{animation:fgSpin 3.2s linear infinite;transform-origin:50% 50%}
 .boot-ring .r2{animation:fgSpin 8s linear infinite reverse;transform-origin:50% 50%}
-.boot-ring .prog{stroke-dasharray:100;stroke-dashoffset:100;animation:fgDash 1.35s cubic-bezier(.45,0,.2,1) .1s forwards}
-.cnt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--sans);font-weight:700;font-size:clamp(26px,6.4vw,38px);letter-spacing:-.06em;counter-reset:p var(--p);animation:fgCount 1.35s cubic-bezier(.45,0,.2,1) .1s both}
+.boot-ring .prog{stroke-dasharray:100;stroke-dashoffset:100;animation:fgDash 1.05s cubic-bezier(.65,0,.35,1) .1s forwards,fgLockS .01s linear 1.15s forwards}
+.cnt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:400;font-size:clamp(20px,5vw,28px);letter-spacing:.02em;counter-reset:p var(--p);font-variant-numeric:tabular-nums;
+  animation:fgCount 1.05s cubic-bezier(.65,0,.35,1) .1s both,fgLockC .01s linear 1.15s forwards}
 .cnt::after{content:counter(p) "%"}
-.boot-bar{width:min(360px,72%)}
+.boot-bar{width:min(320px,68%)}
 .boot-bar .h{display:flex;justify-content:space-between;margin-bottom:10px}
-.seg{position:relative;height:2px;background:rgba(255,255,255,.12)}
-.seg::after{content:"";position:absolute;inset:0;background:currentColor;transform-origin:left;transform:scaleX(0);animation:fgBar 1.35s cubic-bezier(.45,0,.2,1) .1s forwards}
+.seg{position:relative;height:1px;background:rgba(255,255,255,.14)}
+.seg::after{content:"";position:absolute;inset:0;background:currentColor;transform-origin:left;transform:scaleX(0);animation:fgBar 1.05s cubic-bezier(.65,0,.35,1) .1s forwards}
 .boot-bar .f{display:flex;justify-content:space-between;margin-top:10px;color:rgba(242,241,238,.4)}
 
 /* ---------- HERO ---------- */
 .hero{position:relative;overflow:hidden}
 .hero-frame{position:relative;width:100%;padding-top:132%;background:radial-gradient(ellipse at 50% 40%,rgba(242,241,238,.06),transparent 65%),#0d0d0e}
-.hero-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.15) contrast(1.05);animation:fgImgIn 1.7s var(--out) 1.95s both}
-/* 셧다운 직후 플래시 + 스캔라인 */
-.hero-frame::before,.hero-frame::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none}
-.hero-frame::before{background:#fff;opacity:0;animation:fgFlash .6s ease-out 2.05s both}
-.hero-frame::after{background:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 1px,transparent 1px 3px);opacity:.3;animation:fgScan 1.6s steps(8) 1.95s both}
+.hero-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.15) contrast(1.05);animation:fgImgIn 2.4s cubic-bezier(.16,1,.3,1) 1.6s both}
 .hero-shade{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,0) 18%,rgba(10,10,10,0) 46%,rgba(10,10,10,.9) 78%,#0a0a0a 100%)}
 .hero-txt{position:absolute;z-index:3;left:26px;right:26px;bottom:28px}
-.hero .tt .m:nth-child(1)>span{animation:fgSlam .95s var(--out) 2.2s both,fgCa 1.3s var(--out) 2.2s both,fgTear var(--gp,3.4s) steps(1) var(--gd) infinite}
-.hero .tt .m:nth-child(2)>span{animation:fgSlam .95s var(--out) 2.4s both,fgTear var(--gp,3.4s) steps(1) var(--gd) infinite}
+.hero .tt .m:nth-child(1)>span{animation:fgUp .9s cubic-bezier(.16,1,.3,1) 2.35s both,fgTear var(--gp,3.4s) steps(1) var(--gd) infinite}
+.hero .tt .m:nth-child(2)>span{animation:fgTrack 1.1s cubic-bezier(.16,1,.3,1) 2.55s both,fgTear var(--gp,3.4s) steps(1) var(--gd) infinite}
 .hero-meta{position:relative;display:block;margin-top:22px;padding-top:14px;color:var(--dim)}
-.hero-meta::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--acc);transform-origin:left;animation:fgRuleT .9s var(--ease) 2.8s both,fgRuleCol .6s linear 3.7s forwards}
-.hero-meta span{color:var(--ink);opacity:0;animation:fgIn .5s linear 3.05s forwards}
+.hero-meta::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--acc);transform-origin:left;animation:fgRuleT .8s cubic-bezier(.86,0,.07,1) 2.9s both,fgRuleCol .6s linear 3.9s forwards}
+.hero-meta span{display:inline-block;color:var(--ink);opacity:0;animation:fgMeta .5s cubic-bezier(.16,1,.3,1) 3.15s forwards}
 
 /* ---------- STATEMENT (pinned) ---------- */
 .scene{position:relative}
@@ -347,7 +350,7 @@
 
   /* 히어로 이탈 — Out은 forwards만: 'both'면 인트로 애니메이션을 덮어써 버림 */
   .hero-txt{animation:fgHeroOut linear forwards;animation-timeline:view();animation-range:exit 0% exit 100%}
-  .hero-frame img{animation:fgImgIn 1.7s var(--out) 1.95s both,fgImgOut linear forwards;animation-timeline:auto,view();animation-range:normal,exit 0% exit 100%}
+  .hero-frame img{animation:fgImgIn 2.4s cubic-bezier(.16,1,.3,1) 1.6s both,fgImgOut linear forwards;animation-timeline:auto,view();animation-range:normal,exit 0% exit 100%}
 
   /* 명대사 핀 씬: 단어 순차 점등 → 글리치 */
   .scene.stmt{height:250vh;view-timeline-name:--st}
@@ -393,15 +396,20 @@
 @keyframes fgCount{from{--p:0}to{--p:100}}
 @keyframes fgDash{to{stroke-dashoffset:0}}
 @keyframes fgBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes fgBootHit{0%{color:var(--acc);transform:translate(-8px,0) skewX(-10deg)}20%{transform:translate(7px,3px) skewX(6deg)}40%{transform:translate(-4px,-2px)}60%{transform:translate(3px,1px) skewX(-3deg)}80%,100%{color:var(--acc);transform:none}}
-@keyframes fgBootOff{0%{transform:none;filter:none}45%{transform:scale(1,.004);filter:brightness(4)}78%{transform:scale(0,.004);filter:brightness(4);opacity:1}100%{transform:scale(0,0);opacity:0;visibility:hidden}}
-@keyframes fgImgIn{0%{transform:scale(1.35);filter:grayscale(1) brightness(2.6) blur(16px)}35%{filter:grayscale(.5) brightness(1.2) blur(3px)}100%{transform:none;filter:grayscale(.15) contrast(1.05)}}
-@keyframes fgFlash{0%{opacity:.7}100%{opacity:0}}
-@keyframes fgScan{0%{opacity:1;background-position:0 0}100%{opacity:.3;background-position:0 24px}}
+@keyframes fgLockS{to{stroke:var(--acc)}}
+@keyframes fgLockC{to{color:var(--acc)}}
+@keyframes fgSeam{to{transform:scaleX(1)}}
+@keyframes fgSeamOut{to{opacity:0}}
+@keyframes fgBootUI{to{opacity:0;transform:scale(.97)}}
+@keyframes fgShutU{to{transform:translateY(-100%)}}
+@keyframes fgShutD{to{transform:translateY(100%)}}
+@keyframes fgGone{to{visibility:hidden}}
+@keyframes fgImgIn{from{transform:scale(1.12)}to{transform:none}}
+@keyframes fgUp{from{transform:translateY(110%)}to{transform:none}}
+@keyframes fgTrack{from{opacity:0;letter-spacing:.7em}to{opacity:1;letter-spacing:.12em}}
+@keyframes fgMeta{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes fgSlam{0%{transform:translateY(115%) skewY(9deg);filter:blur(8px)}65%{filter:none}100%{transform:none;filter:none}}
-@keyframes fgCa{0%{text-shadow:-22px 0 rgba(255,42,85,.9),22px 0 rgba(0,229,255,.9)}100%{text-shadow:0 0 10px rgba(255,255,255,.3),0 0 40px rgba(0,229,255,.2),0 0 90px rgba(0,229,255,.08)}}
 @keyframes fgRuleCol{to{background:var(--rule)}}
-@keyframes fgIn{to{opacity:1}}
 /* 스크롤 */
 @keyframes fgHeroOut{from{transform:none;opacity:1}to{transform:translateY(-38%);opacity:0}}
 @keyframes fgImgOut{from{transform:none;filter:grayscale(.15) contrast(1.05)}to{transform:scale(1.14);filter:brightness(.35) grayscale(1)}}
@@ -476,6 +484,7 @@
     <div class="hero-meta mono"><span>세스터스 — 프리랜서 해결사</span></div>
   </div>
   <div class="boot">
+    <i class="boot-seam"></i>
     <div class="boot-ring">
       <svg viewBox="0 0 100 100" aria-hidden="true">
         <circle cx="50" cy="50" r="49" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width=".4"/>
@@ -662,7 +671,6 @@
   <p>세계관 문서라곤 하나 사실 그냥 자기만족용으로 만든 사이트라 안읽으셔도 플레이에 지장 없습니다.</p>
 </div>
 
-
 <div class="part" id="fg-play">
   <div class="mono"><span>PART 03</span><span>PLAY GUIDE</span></div>
   <h2 class="tt en t-en sv"><span class="m"><span class="gx" data-t="Play">Play</span></span><span class="m i2"><span class="sf gx" data-t="guide">guide</span></span><span class="kr-sub">도입부 · 추천 모델 · 기능 · 페르소나 가이드</span></h2>
@@ -803,7 +811,7 @@ if(!root)return;
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
 var fine=window.matchMedia&&matchMedia('(pointer:fine)').matches;
 var sda=window.CSS&&CSS.supports&&CSS.supports('animation-timeline: view()');
-var T_SLAM=2200,T_LAND=2750; /* CSS 인트로 타임라인과 맞춤 */
+var T_TITLE=2350; /* CSS 인트로 타임라인과 맞춤 */
 function $$(q,el){return Array.prototype.slice.call((el||root).querySelectorAll(q))}
 function glitch(el){if(!el)return;el.classList.remove('hov');void el.offsetWidth;el.classList.add('hov')}
 
@@ -832,9 +840,8 @@ function scramble(el){
 var hero=root.querySelector('.hero');
 var scr=$$('.tt.en .m>span').filter(function(e){return e.children.length===0});
 var heroScr=scr.filter(function(e){return hero&&hero.contains(e)});
-/* 히어로는 부트가 끝난 뒤 슬램과 동시에 (기존엔 부트 화면 뒤에서 이미 끝나 있었음) */
-heroScr.forEach(function(e,i){setTimeout(function(){scramble(e)},T_SLAM+i*200)});
-if(!reduce)setTimeout(function(){$$('.gx',hero).forEach(glitch)},T_LAND);
+/* 히어로: 셔터가 열린 뒤 타이틀 상승과 동시에 디코딩 */
+heroScr.forEach(function(e,i){setTimeout(function(){scramble(e)},T_TITLE+i*200)});
 var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){scramble(e.target);so.unobserve(e.target)}})},{threshold:.6});
 scr.forEach(function(e){if(heroScr.indexOf(e)<0)so.observe(e)});
 
