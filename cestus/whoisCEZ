@@ -722,8 +722,10 @@
     <div class="k mono">TEST ENV<b>테스트 환경</b></div>
     <p><span class="ln"><span class="wv r5">Gemini</span> <span class="wv r2">4</span> <span class="wv r4">Carbon</span> <span class="wv r6">+</span> <span class="wv r4">Argon</span></span><span class="ln"><span class="wv r4">Gemini</span> <span class="wv r4">Hydrogen</span> <span class="wv r7">+</span> <span class="wv r4">Opus</span> <span class="wv r4">5.5</span> <span class="wv r7">+</span> <span class="wv r5">Opus</span> <span class="wv r4">4.7</span></span><span class="ln"><span class="wv r5">세계관·로어북·NPC</span> <span class="wv r5">지침</span> <span class="wv r4">양이</span> <span class="wv r4">많은</span> <span class="wv r3">편이라</span> <span class="wv r1">고급</span> <span class="wv r0">모델</span> <span class="wv r6">사용</span> <span class="wv r7">추천드립니다.</span></span></p>
   </div>
-  <div class="mdl"><div class="mdl-h"><span class="n">Gemini 4 Carbon/Argon</span><span class="g best mono">BEST</span></div><div class="bar b5"><i></i></div><p>묘사도 대사도 다 좋습니다! 개인적으로 대사톤은 아르곤이 좀더 깐족대는 느낌, 카본은 침착한 느낌이었어요</p></div>
-  <div class="mdl"><div class="mdl-h"><span class="n">OPUS 5.5</span><span class="g good mono">GOOD</span></div><div class="bar b4"><i></i></div><p>묘사가 좋고 대사 톤이 제미나이계열에 비해 비교적 차분해 원래 생각했던 바에 가깝습니다...만 비쌉니다. 섞어드세요</p></div>
+  <div class="mdl"><div class="mdl-h"><span class="n">◆ Gemini 4 Carbon</span><span class="g best mono">MAIN · BEST</span></div><div class="bar b5"><i></i></div><p>주 테스트 모델입니다. 묘사가 만족스럽게 버석하고 좋습니다. 대사도 의도했던 바와 가깝습니다.<br>건조한 개남자의 느낌을 가장 잘 살려주는 것 같아요.</p></div>
+  <div class="mdl"><div class="mdl-h"><span class="n">◇ Gemini 4 Argon</span><span class="g best mono">BEST</span></div><div class="bar b5"><i></i></div><p>마찬가지로 좋습니다. 카본보다 좀 더 까불깐족대는 느낌입니다.<br>어쩐지 패고 싶은 느낌~입니다.</p></div>
+  <div class="mdl"><div class="mdl-h"><span class="n">OPUS 5.5</span><span class="g good mono">GOOD</span></div><div class="bar b4"><i></i></div><p>전개나 묘사가 좋습니다. 세계관이나 배경 묘사가 덜 하드한 느낌이 듭니다... 제미나이에 살짝 물 탄 느낌? 다만 비싸니 섞어드세요...</p></div>
+  <div class="mdl"><div class="mdl-h"><span class="n">Gemini 3.7 / 3.8 Flash</span><span class="g mono">OK</span></div><div class="bar b3"><i></i></div><p>나쁘지는 않습니다. 건조한 면보다는 능청~ 장난기~ 가 강화되는 느낌입니다.</p></div>
 </section>
 
 <!-- 04 COMMANDS -->
@@ -763,14 +765,18 @@
     <div><p><span class="ln"><span class="wv r5">뉴럴</span> <span class="wv r0">칩은</span> <span class="wv r7">전</span> <span class="wv r6">시민</span> <span class="wv r0">의무</span> <span class="wv r4">이식입니다.</span> <span class="wv r2">"칩</span> <span class="wv r5">없음"을</span> <span class="wv r0">고르시려면</span> <span class="wv r6">순수육체주의자거나,</span> <span class="wv r5">Grid-A</span> <span class="wv r3">출신</span> <span class="wv r3">초!상류층</span> <span class="wv r7">설정을</span> <span class="wv r7">주시면</span> <span class="wv r3">됩니다.</span></span></p></div>
   </div>
   <div class="grid2">
+    <div class="k mono">CHEMISTRY<b>상성</b></div>
+    <div><p>페르소나 성격에 따라 태도가 다소 달라집니다. 딱뚝콱/조용한 사람에게 부드럽고 왈가닥에겐 조금 무심한 정도의 온도차가 있읍니다..</p><p>똑똑한여자콤 강한여자콤이 있어보이나 그게 아니라도 친해지기는 쉽습니다! (아닐수도)</p></div>
+  </div>
+  <div class="grid2">
     <div class="k mono">RECOMMEND<b>추천 페르소나</b></div>
     <div class="list">
-      <div><span class="n mono">01</span><div><h4>동료해결사</h4><p>이래저래 엮이기 좋습니다... 군부물/센가물/기타등등 임무가 존재하는 세계관에서 싸우고 다니길 좋아하시는 분이라면 재미있게 플레이하실 것 같습니다. 또 그냥 고양이 찾아주기 같은 소소한 임무만 해도 재밌어요!</p></div></div>
+      <div><span class="n mono">01</span><div><h4>동료 해결사</h4><p>이래저래 엮이기 좋습니다...</p><p>군부물/센가물/기타등등 임무가 존재하는 세계관에서 싸우고 다니길 좋아하시는 분이라면 재미있게 플레이하실 것 같습니다.</p><p>소소한 임무만 해도 좋아요</p></div></div>
       <div><span class="n mono">02</span><div><h4>브로커</h4><p>일적으로 이래저래 엮이기 좋습니다22.</p></div></div>
-      <div><span class="n mono">03</span><div><h4>어릴적 구면</h4><p>그가 Grid-C에 살 적 알던 사람. 첫사랑,그냥 친구, 가족... 높은 확률로 세스터스는 처음엔 기억 못 합니다.</p></div></div>
-      <div><span class="n mono">04</span><div><h4>전/현직 펄스 대원</h4><p>이런저런 검문이나 소동을 스무스하게 넘길 수 있어 난이도가 낮습니다. 권력남용의 맛이 제법 좋더군요... 현직 대원이라면 감시라는 명목으로 붙어 있다는 설정도 좋습니다. 말단 요원에게 느그 선임 2구역 살제? 내가임마, 느그선임이랑 어저께도 같이 밥묵고 사우나도 같이가고 다 했어...를 시전할 수도 있습니다. 한 번 펄스는 영원한 펄스니까요.</p></div></div>
-      <div><span class="n mono">05</span><div><h4>순수육체주의자</h4><p>아무런 신체 개조가 없다면 자체 난이도가 제법 높다고 생각합니다. 개조인간과 개조인간을 배제하는 신념을 가진 인간이니 페르소나의 일방적혐관이 될 가능성이 높겠네요... 개인적으로 혐관일 시 정말 개빡치고 패고싶은 남자가 됩니다.</p></div></div>
-      <div><span class="n mono">06</span><div><h4>머리꽃밭 아가씨</h4><p>Grid-A 출신이겠죠. 페르소나가 민간인에 가까울수록 개인적으로 시리어스한 느낌이 좀 줄어드는 것 같습니다.</p></div></div>
+      <div><span class="n mono">03</span><div><h4>어릴 적 구면</h4><p>그가 Grid-C에 살 적 알던 사람. 첫사랑, 그냥 친구, 가족... 악연이었을지도요... 높은 확률로 세스터스는 처음엔 기억 못 합니다. (아닐수도)</p></div></div>
+      <div><span class="n mono">04</span><div><h4>머리꽃밭 부잣집 따님</h4><p>페르소나가 민간인에 가까울수록 개인적으로 시리어스한 느낌이 좀 줄어들고 가벼워지는 것 같습니다.</p></div></div>
+      <div><span class="n mono">05</span><div><h4>전/현직 펄스 대원</h4><p>이런저런 검문이나 소동을 스무스하게 넘길 수 있어 난이도가 낮습니다. 권력남용의 맛이 제법 좋더군요... 현직 대원이라면 감시라는 명목으로 붙어 있다는 설정도 좋습니다.</p><p>어쩌다 마주친 말단 요원에게 느그선임 2구역살제? 내가임마 느그선임이랑 어저께도 같이 밥묵고 사우나도 같이가고 다 했어 를 시전할 수도 있습니다. 한번 펄스는 영원한 펄스니까요.</p></div></div>
+      <div><span class="n mono">06</span><div><h4>순수육체주의자</h4><p>아무런 신체 개조가 없다면 자체 난이도가 제법 높다고 생각합니다. 개조인간과 개조인간을 배제하는 신념을 가진 인간이니 페르소나의 일방적 혐관이 될 가능성이 높겠네요...</p><p>개인적으로 혐관일 시 정말 개빡치고 패고 싶은 남자가 됩니다.</p></div></div>
     </div>
   </div>
 </section>
